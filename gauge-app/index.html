@@ -309,6 +309,7 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
 .sk-modelbar select { width: 100%; padding: 11px 12px; background: #0a0c10; color: #fff; border: 1px solid rgba(var(--acc-rgb), .6); border-radius: 8px; font-size: 15px; font-family: var(--f-num); font-weight: 700; }
 .sk-modelpick { margin-top: 10px; text-align: center; font-family: var(--f-num); font-weight: 800; font-size: 19px; color: #fff; }
 .sk-modelpick span:last-child { color: var(--acc); font-size: 14px; }
+.sk-modelhint { margin-top: 7px; text-align: center; font-size: 12.5px; color: #93a0b3; letter-spacing: .3px; }
 .sk-idbox { margin: 14px 16px 0; padding: 16px 12px 14px; background: radial-gradient(ellipse at top, rgba(var(--acc-rgb), .14), rgba(5,6,9,.55)); border: 1.5px solid rgba(var(--acc-rgb), .5); border-radius: 12px; }
 .sk-idlabel { text-align: center; font-family: var(--f-num); font-weight: 800; letter-spacing: 3px; color: var(--acc); margin-bottom: 12px; font-size: 14px; }
 .sk-idrow { display: flex; align-items: center; justify-content: center; gap: 12px; }
@@ -320,7 +321,6 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
 .sk-check.ok::after { content: '\2713'; color: #39d353; display: grid; place-items: center; height: 100%; font-size: 28px; font-weight: 900; }
 .sk-check.fail { border-color: #ff4d4d; box-shadow: 0 0 14px #ff4d4d88; }
 .sk-check.fail::after { content: '\2715'; color: #ff4d4d; display: grid; place-items: center; height: 100%; font-size: 26px; font-weight: 900; }
-.sk-raw { text-align: center; color: var(--muted); font: 12px ui-monospace, Menlo, Consolas, monospace; margin-top: 10px; letter-spacing: 1px; }
 .sk-meter { margin: 14px 16px 0; }
 .sk-pctrow { text-align: right; margin: 5px 16px 0; color: var(--muted); font-family: var(--f-num); font-weight: 700; font-size: 12px; }
 .sk-actions { display: flex; gap: 10px; margin: 14px 16px 0; }
@@ -517,7 +517,7 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
 <div class="app">
   <header class="bar">
     <div class="logo"><b>ZAR</b> RACING</div>
-    <span class="ver" id="appVer">v54</span>
+    <span class="ver" id="appVer">v55</span>
     <div class="chips">
       <span class="chip bad" id="cBle"><span class="dot"></span><span>BT OFF</span></span>
       <span class="chip" id="cEcu"><span class="dot"></span><span>ECU</span></span>
@@ -888,6 +888,7 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
       <div class="fl-panel sk-panel">
         <div class="sk-modelbar">
           <select id="skModel"><option value="">— เลือกรุ่นรถ / กล่อง ECM —</option></select>
+          <div class="sk-modelhint">เลือกรุ่นให้ตรงตาม cc ของรถ</div>
           <div class="sk-modelpick"><span id="skModelName">—</span> <span id="skModelPart"></span></div>
         </div>
         <div class="sk-idbox">
@@ -896,7 +897,6 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
             <div class="sk-digits" id="skDigits"></div>
             <div class="sk-check" id="skCheck"></div>
           </div>
-          <div class="sk-raw" id="skRaw">RAM : -- -- -- --</div>
         </div>
         <div class="meter rbar sk-meter"><i id="skBar"></i></div>
         <div class="sk-pctrow"><span id="skPct">0%</span></div>
@@ -2095,15 +2095,18 @@ function shDetectECU(bin) {
       rmProgress();
     } else if (u8[0] === 0xD0) {                      // K-line trace line(s) from the gauge (what it sent / what the ECU answered)
       // route to whichever op's log is live: SMART KEY, then ดูดไฟล์, else the flash log
-      let el;
-      if (SK.running || Date.now() - (SK.endedAt || 0) < 30000) { el = $('skTrace'); if ($('bSkLog')) $('bSkLog').hidden = false; }
-      else if (RD.running || Date.now() - RD.endedAt < 30000) { el = $('rdTrace'); if ($('bReadLog')) $('bReadLog').hidden = false; }
-      else el = $('rTrace');
-      el.hidden = false;
-      if (el.id === 'rdTrace' && $('bReadLog')) $('bReadLog').hidden = false;
-      el.textContent += new TextDecoder().decode(u8.subarray(1));
-      if (el.textContent.length > 6000) el.textContent = el.textContent.slice(-5000);
-      el.scrollTop = el.scrollHeight;
+      const trLine = new TextDecoder().decode(u8.subarray(1));
+      if (SK.running || Date.now() - (SK.endedAt || 0) < 30000) {   // SMART KEY: log kept off the web, buffered for debug only
+        SK.logbuf = (SK.logbuf || '') + trLine; if (SK.logbuf.length > 6000) SK.logbuf = SK.logbuf.slice(-5000);
+        try { console.log('[SMK] ' + trLine.replace(/\n$/, '')); } catch (e) {}
+      } else {
+        const el = (RD.running || Date.now() - RD.endedAt < 30000) ? $('rdTrace') : $('rTrace');
+        if (el === $('rdTrace') && $('bReadLog')) $('bReadLog').hidden = false;
+        el.hidden = false;
+        el.textContent += trLine;
+        if (el.textContent.length > 6000) el.textContent = el.textContent.slice(-5000);
+        el.scrollTop = el.scrollHeight;
+      }
     } else if (u8[0] === 0xD2) {                      // ดูดไฟล์: one decoded block [off32 LE][data...]
       rdOnData(u8);
     } else if (u8[0] === 0xF1) {                      // ดูดไฟล์ progress [phase, result, done32]
@@ -2423,7 +2426,9 @@ function shDetectECU(bin) {
     for (const ch of s) { const d = document.createElement('span'); d.className = 'sk-dig' + (ch === '-' ? ' off' : ''); d.textContent = ch; box.appendChild(d); }
   }
   function skBar(pct) { const i = $('skBar'); if (i) i.style.width = Math.max(0, Math.min(100, pct)) + '%'; if ($('skPct')) $('skPct').textContent = Math.round(pct) + '%'; }
-  function skLog(t) { const el = $('skTrace'); if (!el) return; el.hidden = false; el.textContent += 'APP ' + t + '\n'; const b = $('bSkLog'); if (b) b.hidden = false; }
+  // SMART KEY operation log is kept OFF the web UI (user request): buffer it in memory + browser console only,
+  // never shown on the page. Re-enable display by un-hiding $('skTrace')/$('bSkLog') if ever needed to debug.
+  function skLog(t) { SK.logbuf = (SK.logbuf || '') + 'APP ' + t + '\n'; if (SK.logbuf.length > 6000) SK.logbuf = SK.logbuf.slice(-5000); try { console.log('[SMK] ' + t); } catch (e) {} }
 
   function skDecode(m, buf) {
     const f0 = buf[m.f], f1 = buf[m.f + 1], s0 = buf[m.s], s1 = buf[m.s + 1];
@@ -2456,11 +2461,11 @@ function shDetectECU(bin) {
     SK.ackSent = false; SK.decoded = false; SK.backupSaved = false; SK.shownBusy = false; SK.sticky = false;
     SK.gaugeDone = false; SK.endMsg = '';
     SK.code = ''; SK.raw = ''; SK.allZero = false;
-    skDigits(''); skBar(0); $('skRaw').textContent = 'RAM : -- -- -- --';
+    skDigits(''); skBar(0);
     if ($('skCheck')) $('skCheck').className = 'sk-check';
     $('bSkSave').hidden = true; $('bSkAbort').hidden = false;
     $('skModelName').textContent = m.n; $('skModelPart').textContent = '(' + m.p + ')';
-    const tr = $('skTrace'); if (tr) { tr.hidden = false; tr.textContent = ''; }
+    SK.logbuf = '';   // log kept off the web (buffered only); reset for this run
     skCancelReset(); skAwake(true); skSetState();
   }
   async function skStart(job) {
@@ -2496,7 +2501,6 @@ function shDetectECU(bin) {
     const m = SK.model, d = skDecode(m, SK.buf);
     SK.code = d.code; SK.raw = d.raw; SK.allZero = d.allZero;
     skDigits(d.allZero ? '000000000' : d.code); skBar(100);
-    $('skRaw').textContent = 'RAM : ' + d.raw;
     skLog('read 512 bytes: ' + m.n + ' raw ' + d.raw + ' -> ' + (d.allZero ? '(empty / immo reset)' : d.code));
 
     if (SK.job === 1) {                                   // READ: done
@@ -2580,7 +2584,7 @@ function shDetectECU(bin) {
   });
   if ($('bSkSave')) $('bSkSave').addEventListener('click', () => { if (SK.buf && SK.name) skSaveBin(SK.buf, SK.name); });
   if ($('bSkAbort')) $('bSkAbort').addEventListener('click', skAbort);
-  if ($('bSkLog')) $('bSkLog').addEventListener('click', async () => { const t = ($('skTrace') && $('skTrace').textContent) || ''; try { await navigator.clipboard.writeText(t); toast('คัดลอก log แล้ว'); } catch (e) {} });
+  if ($('bSkLog')) $('bSkLog').addEventListener('click', async () => { const t = (typeof SK !== 'undefined' && SK.logbuf) || ''; try { await navigator.clipboard.writeText(t); toast('คัดลอก log แล้ว'); } catch (e) {} });
 
   // ---------- fault codes (DTC) ----------
   // Descriptions ported from src/data/honda_kline.h hkDtcDesc() (same table as the gauge's DTC page).
@@ -2974,7 +2978,7 @@ function shDetectECU(bin) {
   setTheme(store.get('zar.theme', 0));
   rmSetFile();                                            // hide the file rows until a .bin is picked
   histRender();                                           // paint the flash history
-  try { $('appVer').textContent = 'v54'; } catch (e) {}
+  try { $('appVer').textContent = 'v55'; } catch (e) {}
   syncGpsSource();
   (function loop() { drawTach(); requestAnimationFrame(loop); })();
   paintTiles(); paintDrag(); paintDragLive();
