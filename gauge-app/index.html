@@ -517,7 +517,7 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
 <div class="app">
   <header class="bar">
     <div class="logo"><b>ZAR</b> RACING</div>
-    <span class="ver" id="appVer">v53</span>
+    <span class="ver" id="appVer">v54</span>
     <div class="chips">
       <span class="chip bad" id="cBle"><span class="dot"></span><span>BT OFF</span></span>
       <span class="chip" id="cEcu"><span class="dot"></span><span>ECU</span></span>
@@ -2439,11 +2439,13 @@ function shDetectECU(bin) {
     return { raw, code, allZero };
   }
 
-  // tell the gauge what to show: [0x0D, status, model\0 id\0 raw\0]   status 1 busy, 2 OK, 3 FAIL, 4 EMPTY
+  // tell the gauge what to show: [0x0D, status, model\0 id\0 raw\0 part\0]   status 1 busy, 2 OK, 3 FAIL, 4 EMPTY
+  // part = the ECM part number for the gauge's model line ("VARIO 125 / (30400-K2VG-N42)"); older gauge firmware ignores it
   function skShow(status, model, id, raw) {
     if (!chFlash) return;
     const enc = s => Array.from(unescape(encodeURIComponent(s || '')), c => c.charCodeAt(0) & 0xFF);
-    const body = [].concat(enc(model), [0], enc(id), [0], enc(raw), [0]).slice(0, 90);
+    const part = (model && SK.model) ? SK.model.p : '';
+    const body = [].concat(enc(model), [0], enc(id), [0], enc(raw), [0], enc(part), [0]).slice(0, 90);
     gattWrite(chFlash, Uint8Array.of(0x0D, status & 255, ...body)).catch(() => {});
   }
 
@@ -2972,7 +2974,7 @@ function shDetectECU(bin) {
   setTheme(store.get('zar.theme', 0));
   rmSetFile();                                            // hide the file rows until a .bin is picked
   histRender();                                           // paint the flash history
-  try { $('appVer').textContent = 'v53'; } catch (e) {}
+  try { $('appVer').textContent = 'v54'; } catch (e) {}
   syncGpsSource();
   (function loop() { drawTach(); requestAnimationFrame(loop); })();
   paintTiles(); paintDrag(); paintDragLive();
