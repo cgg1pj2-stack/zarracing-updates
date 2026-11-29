@@ -517,7 +517,7 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
 <div class="app">
   <header class="bar">
     <div class="logo"><b>ZAR</b> RACING</div>
-    <span class="ver" id="appVer">v52</span>
+    <span class="ver" id="appVer">v53</span>
     <div class="chips">
       <span class="chip bad" id="cBle"><span class="dot"></span><span>BT OFF</span></span>
       <span class="chip" id="cEcu"><span class="dot"></span><span>ECU</span></span>
@@ -2452,6 +2452,7 @@ function shDetectECU(bin) {
     SK.buf = new Uint8Array(512); SK.seen = new Uint8Array(512); SK.have = 0; SK.phase = 0; SK.done = 0; SK.result = 0;
     SK.running = true; SK.live = false; SK.lastAt = 0; SK.statAt = Date.now(); SK.quiet = 0;
     SK.ackSent = false; SK.decoded = false; SK.backupSaved = false; SK.shownBusy = false; SK.sticky = false;
+    SK.gaugeDone = false; SK.endMsg = '';
     SK.code = ''; SK.raw = ''; SK.allZero = false;
     skDigits(''); skBar(0); $('skRaw').textContent = 'RAM : -- -- -- --';
     if ($('skCheck')) $('skCheck').className = 'sk-check';
@@ -2501,8 +2502,12 @@ function shDetectECU(bin) {
       skShow(d.allZero ? 4 : 2, m.n, d.allZero ? '000000000' : d.code, d.raw);
       SK.name = 'SMK_' + m.p.replace(/^30400-/, '') + '_' + (d.allZero ? 'EMPTY' : d.code) + '_' + new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14) + '.bin';
       $('bSkSave').hidden = false;                        // the raw 512-byte EEPROM can be saved too
-      skEnd(d.allZero ? '✅ อ่านสำเร็จ — กล่องนี้ยังไม่ผูกกุญแจ (รหัสว่าง) นำกล่องไป ON ใกล้กุญแจ จะผูกให้เอง'
-                      : '✅ อ่านรหัสสมาทคีย์สำเร็จ: ' + d.code + ' (รุ่น ' + m.n + ')');
+      SK.endMsg = d.allZero ? '✅ อ่านสำเร็จ — กล่องนี้ยังไม่ผูกกุญแจ (รหัสว่าง) นำกล่องไป ON ใกล้กุญแจ จะผูกให้เอง'
+                            : '✅ อ่านรหัสสมาทคีย์สำเร็จ: ' + d.code + ' (รุ่น ' + m.n + ')';
+      $('skMsg').textContent = SK.endMsg;
+      if (SK.gaugeDone) skEnd(SK.endMsg);                 // gauge already reported DONE -> finish now
+      // else: keep running and re-ACK on every resent 0xD3 pass until the gauge reports DONE
+      //       (breaks the stall where a lost 0x0C left the gauge stuck at READING 100%)
     } else {                                              // RENEW: save a backup FIRST, then let the gauge write
       skSaveBin(SK.buf, 'RENEW-BACKUP_' + m.p.replace(/^30400-/, '') + '_' + new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14) + '.bin');
       SK.backupSaved = true;
@@ -2526,7 +2531,7 @@ function shDetectECU(bin) {
         if ($('skCheck')) $('skCheck').className = 'sk-check ok';
         skShow(4, SK.model.n, '000000000', '');
         skEnd('✅ ลบรหัส (RENEW) สำเร็จ — นำกล่องไป ON ใกล้กล่องกุญแจ ECM จะผูกรหัสใหม่อัตโนมัติ · มีไฟล์สำรองในเครื่องแล้ว');
-      } else if (!SK.decoded) { /* read done on the gauge but data not all here yet: data path will finish it */ }
+      } else { SK.gaugeDone = true; if (SK.decoded) skEnd(SK.endMsg || '✅ อ่านรหัสสำเร็จ'); }   // gauge confirmed DONE -> finish (data path filled endMsg)
     }
     else if (ph === 5) {                                  // FAILED
       if ($('skCheck')) $('skCheck').className = 'sk-check fail';
@@ -2967,7 +2972,7 @@ function shDetectECU(bin) {
   setTheme(store.get('zar.theme', 0));
   rmSetFile();                                            // hide the file rows until a .bin is picked
   histRender();                                           // paint the flash history
-  try { $('appVer').textContent = 'v52'; } catch (e) {}
+  try { $('appVer').textContent = 'v53'; } catch (e) {}
   syncGpsSource();
   (function loop() { drawTach(); requestAnimationFrame(loop); })();
   paintTiles(); paintDrag(); paintDragLive();
