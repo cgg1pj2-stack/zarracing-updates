@@ -1,15 +1,26 @@
 {
- "generated": "2026-11-11",
+ "generated": "2026-11-30",
+ "rev": 2,
  "models": [
   {
-   "code": "K03-H01",
-   "name": "Wave 110i 2014-2017",
+   "code": "KWW-642",
+   "name": "Wave 110i (48K) KWW-642",
    "group": "gear",
-   "sizeKb": 64,
+   "sizeKb": 48,
    "tables": 35,
-   "flags": 5,
-   "bin": "lib/K03-H01/base.bin",
-   "xdf": "lib/K03-H01/def.xdf"
+   "flags": 3,
+   "bin": "lib/KWW-642/base.bin",
+   "xdf": "lib/KWW-642/def.xdf"
+  },
+  {
+   "code": "KWW-643",
+   "name": "Wave 110i (48K) KWW-643",
+   "group": "gear",
+   "sizeKb": 48,
+   "tables": 35,
+   "flags": 2,
+   "bin": "lib/KWW-643/base.bin",
+   "xdf": "lib/KWW-643/def.xdf"
   },
   {
    "code": "K03-T61",
@@ -22,6 +33,66 @@
    "xdf": "lib/K03-T61/def.xdf"
   },
   {
+   "code": "K03-H01",
+   "name": "Wave 110i 2014-2017",
+   "group": "gear",
+   "sizeKb": 64,
+   "tables": 35,
+   "flags": 5,
+   "bin": "lib/K03-H01/base.bin",
+   "xdf": "lib/K03-H01/def.xdf"
+  },
+  {
+   "code": "K58-T81",
+   "name": "Wave 110i 2017-2018",
+   "group": "gear",
+   "sizeKb": 64,
+   "tables": 34,
+   "flags": 5,
+   "bin": "lib/K58-T81/base.bin",
+   "xdf": "lib/K58-T81/def.xdf"
+  },
+  {
+   "code": "K58-TC0",
+   "name": "Wave 110i LED 2019",
+   "group": "gear",
+   "sizeKb": 64,
+   "tables": 35,
+   "flags": 5,
+   "bin": "lib/K58-TC0/base.bin",
+   "xdf": "lib/K58-TC0/def.xdf"
+  },
+  {
+   "code": "K58-TC2",
+   "name": "Wave 110i LED 2020",
+   "group": "gear",
+   "sizeKb": 64,
+   "tables": 35,
+   "flags": 5,
+   "bin": "lib/K58-TC2/base.bin",
+   "xdf": "lib/K58-TC2/def.xdf"
+  },
+  {
+   "code": "K58M-TC1",
+   "name": "Wave 110i (64K) K58M-TC1",
+   "group": "gear",
+   "sizeKb": 64,
+   "tables": 36,
+   "flags": 5,
+   "bin": "lib/K58M-TC1/base.bin",
+   "xdf": "lib/K58M-TC1/def.xdf"
+  },
+  {
+   "code": "K2J-T01",
+   "name": "Wave 110i LED 2021-2022",
+   "group": "gear",
+   "sizeKb": 64,
+   "tables": 39,
+   "flags": 3,
+   "bin": "lib/K2J-T01/base.bin",
+   "xdf": "lib/K2J-T01/def.xdf"
+  },
+  {
    "code": "K2J-TH1",
    "name": "Wave 110i 2024",
    "group": "gear",
@@ -32,6 +103,56 @@
    "xdf": "lib/K2J-TH1/def.xdf"
   },
   {
+   "code": "KYZ-T03",
+   "name": "Wave 125i 2012 (48K)",
+   "group": "gear",
+   "sizeKb": 48,
+   "tables": 35,
+   "flags": 2,
+   "bin": "lib/KYZ-T03/base.bin",
+   "xdf": "lib/KYZ-T03/def.xdf"
+  },
+  {
+   "code": "KYZ-T41",
+   "name": "Wave 125i (64K) KYZ-T41",
+   "group": "gear",
+   "sizeKb": 64,
+   "tables": 35,
+   "flags": 5,
+   "bin": "lib/KYZ-T41/base.bin",
+   "xdf": "lib/KYZ-T41/def.xdf"
+  },
+  {
+   "code": "K73-T32",
+   "name": "Wave 125i 2017",
+   "group": "gear",
+   "sizeKb": 64,
+   "tables": 35,
+   "flags": 5,
+   "bin": "lib/K73-T32/base.bin",
+   "xdf": "lib/K73-T32/def.xdf"
+  },
+  {
+   "code": "K73-M62",
+   "name": "Wave 125i LED 2019",
+   "group": "gear",
+   "sizeKb": 64,
+   "tables": 35,
+   "flags": 4,
+   "bin": "lib/K73-M62/base.bin",
+   "xdf": "lib/K73-M62/def.xdf"
+  },
+  {
+   "code": "K73-TC2",
+   "name": "Wave 125i LED",
+   "group": "gear",
+   "sizeKb": 64,
+   "tables": 35,
+   "flags": 5,
+   "bin": "lib/K73-TC2/base.bin",
+   "xdf": "lib/K73-TC2/def.xdf"
+  },
+  {
    "code": "K3F-T01",
    "name": "Wave 125i LED 2023",
    "group": "gear",
@@ -40,6 +161,246 @@
    "flags": 5,
    "bin": "lib/K3F-T01/base.bin",
    "xdf": "lib/K3F-T01/def.xdf"
+  },
+  {
+   "code": "K90-V03",
+   "name": "\u0e23\u0e16\u0e19\u0e2d\u0e01",
+   "group": "gear",
+   "sizeKb": 64,
+   "tables": 35,
+   "flags": 5,
+   "bin": "lib/K90-V03/base.bin",
+   "xdf": "lib/K90-V03/def.xdf"
+  },
+  {
+   "code": "KZV-A61",
+   "name": "Dream 110i 2017",
+   "group": "gear",
+   "sizeKb": 64,
+   "tables": 35,
+   "flags": 5,
+   "bin": "lib/KZV-A61/base.bin",
+   "xdf": "lib/KZV-A61/def.xdf"
+  },
+  {
+   "code": "K76-T61",
+   "name": "Dream 110i LED 2019",
+   "group": "gear",
+   "sizeKb": 64,
+   "tables": 35,
+   "flags": 5,
+   "bin": "lib/K76-T61/base.bin",
+   "xdf": "lib/K76-T61/def.xdf"
+  },
+  {
+   "code": "K1M-T01",
+   "name": "Super Cub / Dream 110i 2020-2021",
+   "group": "gear",
+   "sizeKb": 64,
+   "tables": 18,
+   "flags": 11,
+   "bin": "lib/K1M-T01/base.bin",
+   "xdf": "lib/K1M-T01/def.xdf"
+  },
+  {
+   "code": "K26-901",
+   "name": "MSX125 2013 (48K)",
+   "group": "gear",
+   "sizeKb": 48,
+   "tables": 34,
+   "flags": 2,
+   "bin": "lib/K26-901/base.bin",
+   "xdf": "lib/K26-901/def.xdf"
+  },
+  {
+   "code": "K26-911",
+   "name": "MSX125 2014 (48K)",
+   "group": "gear",
+   "sizeKb": 48,
+   "tables": 33,
+   "flags": 2,
+   "bin": "lib/K26-911/base.bin",
+   "xdf": "lib/K26-911/def.xdf"
+  },
+  {
+   "code": "K26-B02",
+   "name": "MSX125 2016",
+   "group": "gear",
+   "sizeKb": 64,
+   "tables": 34,
+   "flags": 4,
+   "bin": "lib/K26-B02/base.bin",
+   "xdf": "lib/K26-B02/def.xdf"
+  },
+  {
+   "code": "K26-B13",
+   "name": "MSX125 2017-2019",
+   "group": "gear",
+   "sizeKb": 64,
+   "tables": 34,
+   "flags": 5,
+   "bin": "lib/K26-B13/base.bin",
+   "xdf": "lib/K26-B13/def.xdf"
+  },
+  {
+   "code": "KPP-T03",
+   "name": "CBR150R (56K)",
+   "group": "gear",
+   "sizeKb": 56,
+   "tables": 14,
+   "flags": 0,
+   "bin": "lib/KPP-T03/base.bin",
+   "xdf": "lib/KPP-T03/def.xdf"
+  },
+  {
+   "code": "K94-T02",
+   "name": "CBR150R / CB150R (96K)",
+   "group": "gear",
+   "sizeKb": 96,
+   "tables": 32,
+   "flags": 0,
+   "bin": "lib/K94-T02/base.bin",
+   "xdf": "lib/K94-T02/def.xdf"
+  },
+  {
+   "code": "KVB-S53",
+   "name": "Click 110i (48K)",
+   "group": "auto",
+   "sizeKb": 48,
+   "tables": 35,
+   "flags": 3,
+   "bin": "lib/KVB-S53/base.bin",
+   "xdf": "lib/KVB-S53/def.xdf"
+  },
+  {
+   "code": "KYT-901",
+   "name": "Scoopy i (56K)",
+   "group": "auto",
+   "sizeKb": 56,
+   "tables": 11,
+   "flags": 0,
+   "bin": "lib/KYT-901/base.bin",
+   "xdf": "lib/KYT-901/def.xdf"
+  },
+  {
+   "code": "K20J-T21",
+   "name": "Zoomer-X 2015-2017",
+   "group": "auto",
+   "sizeKb": 256,
+   "tables": 19,
+   "flags": 11,
+   "bin": "lib/K20J-T21/base.bin",
+   "xdf": "lib/K20J-T21/def.xdf"
+  },
+  {
+   "code": "K60F-T01",
+   "name": "Click125i 2014-2015",
+   "group": "auto",
+   "sizeKb": 384,
+   "tables": 15,
+   "flags": 11,
+   "bin": "lib/K60F-T01/base.bin",
+   "xdf": "lib/K60F-T01/def.xdf"
+  },
+  {
+   "code": "K60S-T71",
+   "name": "Click125i 2016-2017",
+   "group": "auto",
+   "sizeKb": 384,
+   "tables": 21,
+   "flags": 14,
+   "bin": "lib/K60S-T71/base.bin",
+   "xdf": "lib/K60S-T71/def.xdf"
+  },
+  {
+   "code": "K59K-T11",
+   "name": "Click150i 2018-2020",
+   "group": "auto",
+   "sizeKb": 384,
+   "tables": 25,
+   "flags": 14,
+   "bin": "lib/K59K-T11/base.bin",
+   "xdf": "lib/K59K-T11/def.xdf"
+  },
+  {
+   "code": "K36F-T01",
+   "name": "PCX150 2014-2015",
+   "group": "auto",
+   "sizeKb": 384,
+   "tables": 34,
+   "flags": 13,
+   "bin": "lib/K36F-T01/base.bin",
+   "xdf": "lib/K36F-T01/def.xdf"
+  },
+  {
+   "code": "K36S-T31",
+   "name": "PCX150 2016-2017",
+   "group": "auto",
+   "sizeKb": 384,
+   "tables": 39,
+   "flags": 15,
+   "bin": "lib/K36S-T31/base.bin",
+   "xdf": "lib/K36S-T31/def.xdf"
+  },
+  {
+   "code": "K97F-T01",
+   "name": "PCX150 2017-2019",
+   "group": "auto",
+   "sizeKb": 384,
+   "tables": 36,
+   "flags": 17,
+   "bin": "lib/K97F-T01/base.bin",
+   "xdf": "lib/K97F-T01/def.xdf"
+  },
+  {
+   "code": "K0WF-T01",
+   "name": "ADV150 2017-2019",
+   "group": "auto",
+   "sizeKb": 384,
+   "tables": 17,
+   "flags": 15,
+   "bin": "lib/K0WF-T01/base.bin",
+   "xdf": "lib/K0WF-T01/def.xdf"
+  },
+  {
+   "code": "K1ZF-T01",
+   "name": "PCX160 2020-2021 (T01)",
+   "group": "auto",
+   "sizeKb": 384,
+   "tables": 34,
+   "flags": 12,
+   "bin": "lib/K1ZF-T01/base.bin",
+   "xdf": "lib/K1ZF-T01/def.xdf"
+  },
+  {
+   "code": "K1ZF-T11",
+   "name": "PCX160 2020-2021 (T11)",
+   "group": "auto",
+   "sizeKb": 384,
+   "tables": 34,
+   "flags": 13,
+   "bin": "lib/K1ZF-T11/base.bin",
+   "xdf": "lib/K1ZF-T11/def.xdf"
+  },
+  {
+   "code": "K1ZP-T51",
+   "name": "PCX160 2023",
+   "group": "auto",
+   "sizeKb": 384,
+   "tables": 40,
+   "flags": 11,
+   "bin": "lib/K1ZP-T51/base.bin",
+   "xdf": "lib/K1ZP-T51/def.xdf"
+  },
+  {
+   "code": "K1ZP-T71",
+   "name": "PCX160 2023 ABS",
+   "group": "auto",
+   "sizeKb": 384,
+   "tables": 40,
+   "flags": 11,
+   "bin": "lib/K1ZP-T71/base.bin",
+   "xdf": "lib/K1ZP-T71/def.xdf"
   },
   {
    "code": "K1ZT-TC1",
@@ -62,54 +423,34 @@
    "xdf": "lib/K1ZT-TF1/def.xdf"
   },
   {
-   "code": "K0WF-T01",
-   "name": "ADV150 2017-2019",
-   "group": "auto",
-   "sizeKb": 384,
-   "tables": 17,
-   "flags": 15,
-   "bin": "lib/K0WF-T01/base.bin",
-   "xdf": "lib/K0WF-T01/def.xdf"
-  },
-  {
-   "code": "K20J-T21",
-   "name": "Zoomer-X 2015-2017",
+   "code": "K2TA-T02",
+   "name": "Lead 125 4V",
    "group": "auto",
    "sizeKb": 256,
-   "tables": 19,
-   "flags": 11,
-   "bin": "lib/K20J-T21/base.bin",
-   "xdf": "lib/K20J-T21/def.xdf"
+   "tables": 45,
+   "flags": 27,
+   "bin": "lib/K2TA-T02/base.bin",
+   "xdf": "lib/K2TA-T02/def.xdf"
   },
   {
-   "code": "K59K-T11",
-   "name": "Click150i 2018-2020",
+   "code": "K2TG-T21",
+   "name": "Lead 125 2025",
    "group": "auto",
-   "sizeKb": 384,
-   "tables": 25,
-   "flags": 14,
-   "bin": "lib/K59K-T11/base.bin",
-   "xdf": "lib/K59K-T11/def.xdf"
+   "sizeKb": 256,
+   "tables": 32,
+   "flags": 3,
+   "bin": "lib/K2TG-T21/base.bin",
+   "xdf": "lib/K2TG-T21/def.xdf"
   },
   {
-   "code": "K60F-T01",
-   "name": "Click125i 2014-2015",
+   "code": "K3MF-T01",
+   "name": "Giorno 125",
    "group": "auto",
-   "sizeKb": 384,
-   "tables": 15,
-   "flags": 11,
-   "bin": "lib/K60F-T01/base.bin",
-   "xdf": "lib/K60F-T01/def.xdf"
-  },
-  {
-   "code": "K60S-T71",
-   "name": "Click125i 2016-2017",
-   "group": "auto",
-   "sizeKb": 384,
-   "tables": 21,
-   "flags": 14,
-   "bin": "lib/K60S-T71/base.bin",
-   "xdf": "lib/K60S-T71/def.xdf"
+   "sizeKb": 256,
+   "tables": 45,
+   "flags": 24,
+   "bin": "lib/K3MF-T01/base.bin",
+   "xdf": "lib/K3MF-T01/def.xdf"
   },
   {
    "code": "K1T-T01",
