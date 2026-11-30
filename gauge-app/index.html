@@ -374,6 +374,23 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
 .tn-sec { font-family: var(--f-num); font-style: italic; font-weight: 800; letter-spacing: 1px; font-size: 15px; color: var(--muted); margin-bottom: 8px; }
 .tn-search { width: 100%; background: rgba(4,6,9,.9); border: 1px solid var(--line); border-radius: 7px; color: var(--fg); padding: 8px 10px; font: inherit; font-size: 14px; margin-bottom: 8px; }
 .tn-lib { display: grid; gap: 5px; max-height: 360px; overflow: auto; }
+/* model library: box codes as big tiles, group chips, tall until a model is picked */
+.tn-chips { display: flex; gap: 6px; margin: 0 0 8px; overflow-x: auto; scrollbar-width: none; }
+.tn-chip { flex: none; background: rgba(6,9,13,.6); border: 1px solid var(--line); border-radius: 999px; color: var(--muted); padding: 6px 12px; font-size: 13px; }
+.tn-chip.on { border-color: var(--acc); color: var(--fg); background: rgba(var(--acc-rgb), .18); }
+.tn-lib.codes { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; max-height: min(60vh, 560px); overscroll-behavior: contain; }
+.tn-lib.codes .tn-grp { grid-column: 1 / -1; font-size: 12px; margin: 6px 2px 0; position: sticky; top: 0; background: var(--tile); padding: 3px 0; z-index: 1; }
+.tn-lib.codes .tn-m { position: relative; display: block; padding: 8px 9px 7px; min-height: 58px; }
+.tn-lib.codes .tn-m b { display: block; font-size: 18px; letter-spacing: .3px; line-height: 1.15; color: var(--fg); }
+.tn-lib.codes .tn-m small { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.3; margin-top: 2px; font-size: 11.5px; }
+.tn-lib.codes .tn-m i { position: absolute; top: 6px; right: 7px; font-size: 11px; }
+.tn-lib.codes .tn-m.on b { color: var(--acc); }
+.tn-cur { display: none; align-items: center; justify-content: space-between; gap: 10px; background: rgba(var(--acc-rgb), .12); border: 1px solid var(--acc); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
+.tn-cur b { font-family: var(--f-num); font-weight: 800; font-size: 22px; letter-spacing: .5px; }
+.tn-cur small { display: block; color: var(--muted); font-size: 12px; }
+.tn-cur button { flex: none; background: rgba(6,9,13,.7); border: 1px solid var(--line); border-radius: 7px; color: var(--fg); padding: 8px 12px; font-size: 13px; }
+#tnLibPanel.folded .tn-cur { display: flex; }
+#tnLibPanel.folded .tn-search, #tnLibPanel.folded .tn-chips, #tnLibPanel.folded #tnLib, #tnLibPanel.folded .tn-own { display: none; }
 .tn-grp { font-size: 11px; letter-spacing: 1px; color: var(--muted); margin: 8px 2px 2px; text-transform: uppercase; }
 .tn-m { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left; background: rgba(6,9,13,.6); border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; color: var(--fg); }
 .tn-m:hover { border-color: rgba(var(--acc-rgb), .6); }
@@ -463,6 +480,8 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
   .tn-grid { grid-template-columns: 1fr; }
   .tn-side { position: sticky; top: 0; z-index: 4; }
   .tn-lib { max-height: 128px; }              /* compact so it doesn't eat the screen; editor sits right below */
+  .tn-lib.codes { max-height: 58vh; }         /* model picker: tall while choosing; it folds to one line once a model is open */
+  .tn-side { position: static; }
   .tn-file { margin-left: 0; text-align: left; }
   .tn-bar { gap: 8px; padding: 8px 10px; }
   .tn-head { font-size: 18px; }
@@ -476,6 +495,7 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
 }
 @media (max-height: 560px) and (orientation: landscape) {
   .tn-lib { max-height: 96px; }
+  .tn-lib.codes { max-height: 62vh; }
   .tn-tablewrap { max-height: 74vh; }
   .tn-block { padding: 9px 12px; margin-bottom: 7px; }
 }
@@ -517,7 +537,7 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
 <div class="app">
   <header class="bar">
     <div class="logo"><b>ZAR</b> RACING</div>
-    <span class="ver" id="appVer">v56</span>
+    <span class="ver" id="appVer">v57</span>
     <div class="chips">
       <span class="chip bad" id="cBle"><span class="dot"></span><span>BT OFF</span></span>
       <span class="chip" id="cEcu"><span class="dot"></span><span>ECU</span></span>
@@ -659,8 +679,10 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
           <button class="tn-collapse" id="tnCollapse" type="button" title="ย่อแผงนี้">«</button>
           <div id="tnLibPanel">
             <div class="tn-sec">คลังรุ่น · BIN + XDF</div>
-            <input class="tn-search" id="tnSearch" type="search" placeholder="ค้นหารุ่น เช่น K03, PCX, CRF" autocomplete="off">
-            <div class="tn-lib" id="tnLib"><div class="tn-empty">กำลังโหลดคลัง…</div></div>
+            <div class="tn-cur" id="tnCur"><span><b id="tnCurCode">—</b><small id="tnCurName"></small></span><button type="button" id="tnChange">เปลี่ยนรุ่น ▾</button></div>
+            <input class="tn-search" id="tnSearch" type="search" placeholder="พิมพ์รหัสกล่อง เช่น K03, K1ZF, PCX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+            <div class="tn-chips" id="tnChips"><button type="button" class="tn-chip on" data-g="">ทั้งหมด</button><button type="button" class="tn-chip" data-g="gear">เกียร์</button><button type="button" class="tn-chip" data-g="auto">ออโต้</button><button type="button" class="tn-chip" data-g="crf">CRF</button></div>
+            <div class="tn-lib codes" id="tnLib"><div class="tn-empty">กำลังโหลดคลัง…</div></div>
             <label class="tn-own" for="tnBin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>เปิดไฟล์เอง (.bin + .xdf)</label>
             <input type="file" id="tnBin" accept=".bin" hidden>
             <input type="file" id="tnXdf" accept=".xdf" hidden>
@@ -2978,7 +3000,7 @@ function shDetectECU(bin) {
   setTheme(store.get('zar.theme', 0));
   rmSetFile();                                            // hide the file rows until a .bin is picked
   histRender();                                           // paint the flash history
-  try { $('appVer').textContent = 'v56'; } catch (e) {}
+  try { $('appVer').textContent = 'v57'; } catch (e) {}
   syncGpsSource();
   (function loop() { drawTach(); requestAnimationFrame(loop); })();
   paintTiles(); paintDrag(); paintDragLive();
@@ -3056,12 +3078,15 @@ function shDetectECU(bin) {
     // best-effort refresh in the background so a newer list (if we ship one) is picked up without blocking.
     // "rev" guards the other direction: right after an app update the previous version's offline cache can still
     // answer this request with its older list, which must not replace the one built into this page.
-    fetchTimeout('lib/manifest.json?v=56', 8000).then(r => r.ok ? r.json() : null).then(m => { if (m && m.models && m.models.length && (m.rev || 0) >= LIB_MANIFEST.rev) { TN.man = m; renderLib($('tnSearch') ? $('tnSearch').value : ''); } }).catch(() => {});
+    fetchTimeout('lib/manifest.json?v=57', 8000).then(r => r.ok ? r.json() : null).then(m => { if (m && m.models && m.models.length && (m.rev || 0) >= LIB_MANIFEST.rev) { TN.man = m; renderLib($('tnSearch') ? $('tnSearch').value : ''); } }).catch(() => {});
   }
   window.tuneInit = async function () {
     if (TN.inited) return; TN.inited = true;
     loadManifest();
     $('tnSearch').addEventListener('input', e => renderLib(e.target.value));
+    $('tnChips').addEventListener('click', e => { const c = e.target.closest('.tn-chip'); if (!c) return; TN.grp = c.dataset.g;
+      document.querySelectorAll('#tnChips .tn-chip').forEach(x => x.classList.toggle('on', x === c)); renderLib($('tnSearch').value); $('tnLib').scrollTop = 0; });
+    $('tnChange').addEventListener('click', () => libFold(false));
     $('tnTreeSearch').addEventListener('input', e => buildTree(e.target.value));
     document.querySelectorAll('#tnModes .tn-mode').forEach(b => b.addEventListener('click', () => setMode(b.dataset.md)));
     $('tnBin').addEventListener('change', onOwnBin); $('tnXdf').addEventListener('change', onOwnXdf);
@@ -3081,19 +3106,26 @@ function shDetectECU(bin) {
     $('tnLibPanel').hidden = pro; $('tnTreePanel').hidden = !pro;
     if (pro) buildTree($('tnTreeSearch').value);
   }
+  // fold the library to one line (the open model + "change") once a model is open; unfold to choose another
+  function libFold(on) {
+    $('tnLibPanel').classList.toggle('folded', on);
+    if (TN.model) { $('tnCurCode').textContent = TN.model.code; $('tnCurName').textContent = TN.model.name + ' · ' + TN.model.sizeKb + 'K'; }
+    if (!on) { const c = document.querySelector('#tnLib .tn-m.on'); if (c) c.scrollIntoView({ block: 'nearest' }); }
+  }
   function renderLib(q) {
     if (!TN.man) return;
-    q = (q || '').trim().toUpperCase();
+    q = (q || '').trim().toUpperCase(); const qn = q.replace(/[\s-]/g, '');
     const box = $('tnLib'); box.innerHTML = '';
     const groups = { gear: [], auto: [], crf: [] };
-    TN.man.models.forEach(m => { if (!q || (m.code + ' ' + m.name).toUpperCase().includes(q)) (groups[m.group] || groups.gear).push(m); });
+    TN.man.models.forEach(m => { if (TN.grp && m.group !== TN.grp) return;
+      if (!q || (m.code + ' ' + m.name).toUpperCase().includes(q) || m.code.replace(/-/g, '').includes(qn)) (groups[m.group] || groups.gear).push(m); });
     let any = false;
     ['gear', 'auto', 'crf'].forEach(g => {
       if (!groups[g].length) return; any = true;
       const h = document.createElement('div'); h.className = 'tn-grp'; h.textContent = GRP[g] + ' · ' + groups[g].length + ' รุ่น'; box.appendChild(h);
       groups[g].forEach(m => {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'tn-m' + (TN.model && TN.model.code === m.code ? ' on' : '');
-        b.innerHTML = '<span><b>' + m.code + '</b><small>' + m.name + '</small></span><i>' + m.sizeKb + 'K</i>';
+        b.innerHTML = '<span><b>' + m.code + '</b><small>' + (m.name.replace(m.code, '').trim() || m.name) + '</small></span><i>' + m.sizeKb + 'K</i>';   // the code is already the big text
         b.addEventListener('click', () => loadModel(m)); box.appendChild(b);
       });
     });
@@ -3109,6 +3141,7 @@ function shDetectECU(bin) {
     } catch (e) { $('tnModelName').textContent = 'โหลดรุ่นไม่ได้'; $('tnModelSub').textContent = (e.name === 'AbortError' ? 'เน็ตช้า — แตะรุ่นอีกครั้ง' : e.message); return; }
     TN.undo = []; TN.proT = null; TN.sideView = 'tree'; afterLoad();
     document.querySelectorAll('#tnLib .tn-m').forEach(x => x.classList.toggle('on', x.querySelector('b').textContent === m.code));
+    libFold(true);
   }
   function is2D(t) { const g = geom(t); return g && g.rc > 1 && g.cc > 1; }
   function afterLoad() {
@@ -3333,7 +3366,7 @@ function shDetectECU(bin) {
   async function onOwnXdf(ev) { const f = ev.target.files && ev.target.files[0]; if (!f || !TN.orig) { $('tnOwnMsg').hidden = false; $('tnOwnMsg').textContent = 'เลือก .bin ก่อน แล้วค่อยเลือก .xdf'; return; }
     try { TN.xdf = parseXdf(await f.text()); } catch (e) { $('tnOwnMsg').hidden = false; $('tnOwnMsg').textContent = 'อ่าน XDF ไม่ได้ (อาจเป็นไฟล์ล็อกรหัส): ' + e.message; return; }
     TN.model = { code: TN._ownName || 'ไฟล์ของคุณ', name: 'เปิดเอง', sizeKb: Math.round(TN.orig.length / 1024) }; TN.undo = []; TN.proT = null; TN.sideView = 'tree';
-    document.querySelectorAll('#tnLib .tn-m').forEach(x => x.classList.remove('on')); $('tnOwnMsg').hidden = false; $('tnOwnMsg').textContent = 'พร้อมแก้ไข'; afterLoad();
+    document.querySelectorAll('#tnLib .tn-m').forEach(x => x.classList.remove('on')); libFold(false); $('tnOwnMsg').hidden = false; $('tnOwnMsg').textContent = 'พร้อมแก้ไข'; afterLoad();
   }
 
   // ---------- hand the edited buffer to the existing flash panel ----------
