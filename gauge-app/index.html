@@ -376,7 +376,8 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
 .tn-lib { display: grid; gap: 5px; max-height: 360px; overflow: auto; }
 /* model library: box codes as big tiles, group chips, tall until a model is picked */
 .tn-chips { display: flex; gap: 6px; margin: 0 0 8px; overflow-x: auto; scrollbar-width: none; }
-.tn-chip { flex: none; background: rgba(6,9,13,.6); border: 1px solid var(--line); border-radius: 999px; color: var(--muted); padding: 6px 12px; font-size: 13px; }
+.tn-gchip { flex: none; background: rgba(6,9,13,.7); border: 1px solid var(--line); border-radius: 6px; color: var(--muted); padding: 5px 10px; font-size: 13px; }
+.tn-gchip.on { border-color: var(--acc); color: var(--fg); background: rgba(var(--acc-rgb), .18); }
 .tn-chip.on { border-color: var(--acc); color: var(--fg); background: rgba(var(--acc-rgb), .18); }
 .tn-lib.codes { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; max-height: min(60vh, 560px); overscroll-behavior: contain; }
 .tn-lib.codes .tn-grp { grid-column: 1 / -1; font-size: 12px; margin: 6px 2px 0; position: sticky; top: 0; background: var(--tile); padding: 3px 0; z-index: 1; }
@@ -507,7 +508,7 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
   .tn-side .tn-sec { margin-bottom: 4px; }
   .tn-search { margin-bottom: 6px; padding: 6px 10px; }
   .tn-chips { margin-bottom: 4px; }
-  .tn-chip { padding: 4px 12px; }
+  .tn-gchip { padding: 4px 12px; }
   .tn-tablewrap { max-height: 74vh; }
   .tn-block { padding: 9px 12px; margin-bottom: 7px; }
 }
@@ -539,7 +540,78 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
 .tn-zoom { display: inline-flex; gap: 2px; background: rgba(4,6,9,.9); border: 1px solid var(--line); border-radius: 7px; padding: 3px; }
 .tn-zoom button { width: 34px; height: 30px; border: 0; background: rgba(6,9,13,.7); color: var(--fg); border-radius: 5px; font-family: var(--f-num); font-weight: 800; font-size: 17px; line-height: 1; }
 .tn-zoom button:hover { background: rgba(var(--acc-rgb),.22); }
-@media (min-width: 821px) { .tn-treebtn { display: none !important; } }
+/* ===== pro editor: slim sticky header + tool strip / grid sized to the screen / adjust dock ===== */
+.tnwrap.promode > .tn-reopen { display: none !important; }      /* the table name in the header opens the list */
+.tn-pro-top { position: sticky; top: 0; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; background: var(--bg); padding: 6px 0; margin-bottom: 0; }
+.tn-tname { flex: 1 1 150px; min-width: 0; }
+.tn-treebtn { display: flex; align-items: center; gap: 7px; width: 100%; min-width: 0; height: 38px; padding: 0 10px; text-align: left; color: var(--fg); }
+.tn-treebtn i { font-style: normal; color: var(--acc); flex: none; font-size: 15px; }
+.tn-treebtn u { text-decoration: none; color: var(--muted); flex: none; font-size: 12px; }
+.tn-treebtn b { flex: 1; min-width: 0; font-family: var(--f-num); font-weight: 800; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tn-tools { flex: 1 1 100%; min-width: 0; display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.tn-tools::-webkit-scrollbar { display: none; }
+.tn-tools > * { flex: none; white-space: nowrap; }
+.tn-tools .tn-chip { padding: 7px 11px; font-size: 13px; }
+.tn-tools .tn-cmp { gap: 6px; }
+.tn-tablewrap { max-height: 60vh; overscroll-behavior: contain; }
+.tn-table { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.tn-table td { touch-action: pan-x pan-y; }                      /* drag = scroll the table; tap / hold / the round handle select */
+.tn-table th { touch-action: auto; cursor: pointer; }
+.tn-table tbody th { z-index: 2; } .tn-table thead th { z-index: 3; } .tn-table th.corner { z-index: 4; }
+.tn-table td.sel { outline: 1px solid rgba(var(--acc-rgb), .95); outline-offset: -1px; box-shadow: inset 0 0 0 99px rgba(var(--acc-rgb), .30); }
+.tn-table th.hl { color: #fff; background: linear-gradient(rgba(var(--acc-rgb), .5), rgba(var(--acc-rgb), .5)), #0b0e13; }
+.tn-handle { position: absolute; width: 36px; height: 36px; margin: -18px 0 0 -18px; z-index: 1; touch-action: none; display: flex; align-items: center; justify-content: center; cursor: nwse-resize; }
+.tn-handle::after { content: ''; width: 13px; height: 13px; border-radius: 50%; background: var(--acc); border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.65), 0 0 8px var(--glow); }
+.tn-tablewrap.seldrag .tn-handle { pointer-events: none; }
+.tn-dock { position: sticky; bottom: 0; z-index: 6; margin-top: 6px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; background: #070a0e; border: 1px solid rgba(var(--acc-rgb), .6); border-radius: 10px; padding: 7px 8px calc(7px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -10px 18px -8px rgba(0,0,0,.85); }
+.tn-dock-info { display: flex; align-items: center; gap: 6px; min-height: 35px; }                 /* room for two lines, so the dock does not change height as the selection changes */
+.tn-dock-info > span { flex: 1; min-width: 0; font-size: 12.5px; line-height: 1.35; color: var(--muted); }
+.tn-dock-info > span b { color: var(--fg); font-family: var(--f-num); font-weight: 800; font-size: 14px; }
+.tn-dock-info .h-short { display: none; }
+.tn-dbtn { flex: none; min-height: 34px; padding: 0 10px; background: rgba(6,9,13,.8); border: 1px solid var(--line); border-radius: 7px; color: var(--fg); font-size: 13px; white-space: nowrap; }
+.tn-dbtn.on { border-color: var(--acc); background: rgba(var(--acc-rgb), .2); }
+.tn-dbtn:disabled { opacity: .35; }
+.tn-dock-row { display: flex; align-items: stretch; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.tn-dock .tn-adjmode { flex: none; }
+.tn-dock-btns { display: flex; gap: 6px; margin-left: auto; }
+.tn-dock-btns .tn-dbtn { min-height: 42px; padding: 0 12px; }
+.tn-dock .tn-adjmode button { min-height: 42px; min-width: 38px; padding: 0 10px; font-size: 16px; }
+.tn-dock .tn-quick { flex: 1 1 100%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
+.tn-dock .tn-quick:empty { display: none; }
+.tn-dock .tn-q { min-height: 44px; padding: 0 2px; font-size: 15px; white-space: nowrap; }
+.tn-q.q-neg { color: #9ad4ff; } .tn-q.q-pos { color: #ffcf9e; }
+.tn-custom { flex: 1 1 100%; display: flex; gap: 6px; align-items: stretch; min-width: 0; }
+.tn-custom.off { display: none; }
+.tn-custom .tn-num { flex: 1 1 0; min-width: 0; width: 0; min-height: 42px; font-size: 16px; }       /* width 0 + grow: the box takes the room that is left, never more; 16px: iOS does not zoom the page on focus */
+.tn-custom .tn-apply { min-height: 42px; padding: 0 16px; font-size: 15px; white-space: nowrap; }
+.tn-dock.idle .tn-q, .tn-dock.idle .tn-apply { opacity: .4; }
+@media (min-width: 821px) and (min-height: 561px) {              /* desktop / tablet landscape: the dock is a toolbar above the grid, one line each */
+  .tn-pro-body { display: flex; flex-direction: column; } .tn-pro-main { display: contents; }
+  .tn-pro-top { order: 0; flex-wrap: nowrap; } .tn-tname { flex: 0 1 300px; } .tn-tools { flex: 1 1 0; }
+  .tn-dock { order: 1; position: static; margin: 0 0 8px; box-shadow: none; } .tn-tablewrap, .tn-3dwrap { order: 2; }
+  .tn-dock-info { min-height: 0; }
+  .tn-dock-row { flex-wrap: nowrap; } .tn-dock .tn-quick { flex: 0 1 380px; }
+  .tn-custom, .tn-custom.off { display: flex; flex: 1 1 220px; } #prCustom { display: none; }
+  .tn-dock-btns { order: 9; margin-left: 0; }
+}
+@media (max-height: 560px) and (orientation: landscape) {       /* landscape phone: height is scarce, so the dock stands beside the grid */
+  .tn-pro-body { display: grid; grid-template-columns: minmax(0, 1fr) 136px; column-gap: 8px; align-items: start; }
+  .tn-pro-top { flex-wrap: nowrap; padding: 4px 0; }
+  .tn-tname { flex: 0 1 190px; } .tn-tools { flex: 1 1 0; } .tn-treebtn { height: 34px; }
+  .tn-tools .tn-zoom { order: 5; }                                 /* little room up here: the selection tools come first, zoom is a pinch (its buttons are at the end of the strip) */
+  .tn-table { font-size: 11.5px; }
+  .tn-dock { top: 4px; bottom: auto; margin-top: 4px; padding: 6px; gap: 5px; box-shadow: none; max-height: calc(100vh - 8px); overflow-y: auto; }
+  .tn-dock-info { min-height: 50px; align-items: flex-start; }
+  .tn-dock-info > span { font-size: 12px; } .tn-dock-info > span b { font-size: 13px; }
+  .tn-dock-info .h-long { display: none; } .tn-dock-info .h-short { display: inline; }
+  .tn-dock-row { flex-direction: column; flex-wrap: nowrap; }
+  .tn-dock-btns { order: -1; margin-left: 0; } .tn-dock-btns .tn-dbtn { flex: 1; padding: 0 4px; min-height: 30px; font-size: 12.5px; }
+  .tn-dock .tn-adjmode { display: flex; } .tn-dock .tn-adjmode button { flex: 1; min-height: 32px; padding: 0; }
+  .tn-dock .tn-quick { flex: none; grid-template-columns: 1fr 1fr; }
+  .tn-dock.custom .tn-quick { display: none; }                      /* typing a value of one's own: its box takes the place of the step buttons (both do not fit this height) */
+  .tn-dock .tn-q { order: var(--o, 0); min-height: 34px; }
+  .tn-custom { flex: none; flex-wrap: wrap; } .tn-custom .tn-num { flex: 1 1 0; min-height: 34px; } .tn-custom .tn-dbtn { min-height: 34px; padding: 0 8px; } .tn-custom .tn-apply { flex: 1 1 100%; min-height: 34px; padding: 0; }
+}
 </style>
 </head>
 <body>
@@ -549,7 +621,7 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
 <div class="app">
   <header class="bar">
     <div class="logo"><b>ZAR</b> RACING</div>
-    <span class="ver" id="appVer">v58</span>
+    <span class="ver" id="appVer">v59</span>
     <div class="chips">
       <span class="chip bad" id="cBle"><span class="dot"></span><span>BT OFF</span></span>
       <span class="chip" id="cEcu"><span class="dot"></span><span>ECU</span></span>
@@ -693,7 +765,7 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
             <div class="tn-sec">คลังรุ่น · BIN + XDF</div>
             <div class="tn-cur" id="tnCur"><span><b id="tnCurCode">—</b><small id="tnCurName"></small></span><button type="button" id="tnChange">เปลี่ยนรุ่น ▾</button></div>
             <input class="tn-search" id="tnSearch" type="search" placeholder="พิมพ์รหัสกล่อง เช่น K03, K1ZF, PCX" autocomplete="off" autocapitalize="characters" spellcheck="false">
-            <div class="tn-chips" id="tnChips"><button type="button" class="tn-chip on" data-g="">ทั้งหมด</button><button type="button" class="tn-chip" data-g="gear">เกียร์</button><button type="button" class="tn-chip" data-g="auto">ออโต้</button><button type="button" class="tn-chip" data-g="crf">CRF</button></div>
+            <div class="tn-chips" id="tnChips"><button type="button" class="tn-gchip on" data-g="">ทั้งหมด</button><button type="button" class="tn-gchip" data-g="gear">เกียร์</button><button type="button" class="tn-gchip" data-g="auto">ออโต้</button><button type="button" class="tn-gchip" data-g="crf">CRF</button></div>
             <div class="tn-lib codes" id="tnLib"><div class="tn-empty">กำลังโหลดคลัง…</div></div>
             <label class="tn-own" for="tnBin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>เปิดไฟล์เอง (.bin + .xdf)</label>
             <input type="file" id="tnBin" accept=".bin" hidden>
@@ -742,20 +814,31 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
 
           <!-- PRO MODE -->
           <div class="tn-pro" id="tnPro" hidden>
-            <div class="tn-pro-top">
-              <div class="tn-tname"><button class="tn-treebtn" id="prTreeBtn" type="button" title="รายการตาราง">▦</button><b id="prTName">—</b></div>
-              <div class="tn-viewtog" id="prView"><button class="on" data-v="grid" type="button">ตาราง</button><button data-v="g3d" type="button">3D</button></div>
-              <div class="tn-zoom" id="prZoom"><button data-z="out" type="button" title="ย่อ">－</button><button data-z="fit" type="button" title="พอดีจอ">⤢</button><button data-z="in" type="button" title="ขยาย">＋</button></div>
-              <div class="tn-adj">
-                <div class="tn-adjmode" id="prAdjMode"><button class="on" data-a="pct" type="button">%</button><button data-a="add" type="button">+/-</button><button data-a="set" type="button">=</button></div>
-                <div class="tn-quick" id="prQuick"></div>
-                <input class="tn-num" id="prNum" type="number" step="any" placeholder="ค่า" inputmode="decimal">
-                <button class="tn-apply" id="prApply" type="button">ใส่ค่า</button>
+            <div class="tn-pro-body" id="prBody">
+              <div class="tn-pro-main">
+                <div class="tn-pro-top" id="prTop">
+                  <div class="tn-tname"><button class="tn-treebtn" id="prTreeBtn" type="button" title="เปลี่ยนตาราง"><i>▦</i><b id="prTName">—</b><u>▾</u></button></div>
+                  <div class="tn-viewtog" id="prView"><button class="on" data-v="grid" type="button">ตาราง</button><button data-v="g3d" type="button">3D</button></div>
+                  <div class="tn-tools" id="prTools">
+                    <div class="tn-zoom" id="prZoom"><button data-z="out" type="button" title="ย่อ">－</button><button data-z="fit" type="button" title="พอดีจอ">⤢</button><button data-z="in" type="button" title="ขยาย">＋</button></div>
+                    <button class="tn-chip" id="prRange" type="button" title="แตะช่องแรก แล้วแตะช่องสุดท้าย">เลือกช่วง</button><button class="tn-chip" id="prSelRow" type="button">ทั้งแถว</button><button class="tn-chip" id="prSelCol" type="button">ทั้งคอลัมน์</button><button class="tn-chip" id="prSelAll" type="button">ทั้งตาราง</button>
+                    <button class="tn-chip" id="prRT" type="button">⚡ เรียลไทม์</button><label class="tn-chip tn-cmp"><input type="checkbox" id="prCmp">เทียบไฟล์เดิม</label>
+                    <button class="tn-chip" id="prSaveT" type="button">💾 บันทึกตาราง</button><button class="tn-chip" id="prResetT" type="button">คืนตารางนี้</button>
+                  </div>
+                </div>
+                <div class="tn-tablewrap" id="prWrap"><table class="tn-table" id="prGrid"></table><div class="tn-handle" id="prHandle" hidden></div><div class="tn-xline" id="prXline" hidden></div><div class="tn-yline" id="prYline" hidden></div><div class="tn-cursor" id="prCursor" hidden></div></div>
+                <div class="tn-3dwrap" id="pr3dWrap" hidden><div class="tn-3dlbl"><span>← คันเร่ง (TPS) →</span><span id="pr3dsel">—</span><span>← รอบ (RPM) →</span></div><canvas id="pr3d"></canvas></div>
+              </div>
+              <div class="tn-dock idle" id="prDock">
+                <div class="tn-dock-info"><span id="prSel"></span></div>
+                <div class="tn-dock-row">
+                  <div class="tn-adjmode" id="prAdjMode"><button class="on" data-a="pct" type="button">%</button><button data-a="add" type="button">±</button><button data-a="set" type="button">=</button></div>
+                  <div class="tn-dock-btns"><button class="tn-dbtn" id="prCustom" type="button">ค่าเอง</button><button class="tn-dbtn" id="prUndo" type="button" disabled>↶ ย้อน</button></div>
+                  <div class="tn-quick" id="prQuick"></div>
+                  <div class="tn-custom off" id="prCustomRow"><button class="tn-dbtn" id="prSign" type="button" title="สลับบวก/ลบ">+/−</button><input class="tn-num" id="prNum" type="text" inputmode="decimal" autocomplete="off" placeholder="ค่า"><button class="tn-apply" id="prApply" type="button">ใส่ค่า</button></div>
+                </div>
               </div>
             </div>
-            <div class="tn-selinfo"><span id="prSel">ยังไม่ได้เลือกช่อง</span><button class="tn-chip" id="prSelAll" type="button">ทั้งตาราง</button><button class="tn-chip" id="prSelRow" type="button">แถว</button><button class="tn-chip" id="prSelCol" type="button">คอลัมน์</button><button class="tn-chip" id="prRT" type="button">⚡ เรียลไทม์</button><label class="tn-cmp"><input type="checkbox" id="prCmp">เทียบไฟล์เดิม</label><button class="tn-chip" id="prUndo" type="button">ย้อนกลับ</button><button class="tn-chip" id="prSaveT" type="button">💾 บันทึกตาราง</button><button class="tn-chip" id="prResetT" type="button">คืนตารางนี้</button></div>
-            <div class="tn-tablewrap" id="prWrap"><table class="tn-table" id="prGrid"></table><div class="tn-xline" id="prXline" hidden></div><div class="tn-yline" id="prYline" hidden></div><div class="tn-cursor" id="prCursor" hidden></div></div>
-            <div class="tn-3dwrap" id="pr3dWrap" hidden><div class="tn-3dlbl"><span>← คันเร่ง (TPS) →</span><span id="pr3dsel">—</span><span>← รอบ (RPM) →</span></div><canvas id="pr3d"></canvas></div>
             <div class="tn-sendrow">
               <button class="btn tn-send tn-save" id="prSave" type="button">💾 บันทึก .bin</button>
               <button class="btn tn-send" id="prSend" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>ไปหน้าอัดไฟล์</button>
@@ -3012,7 +3095,7 @@ function shDetectECU(bin) {
   setTheme(store.get('zar.theme', 0));
   rmSetFile();                                            // hide the file rows until a .bin is picked
   histRender();                                           // paint the flash history
-  try { $('appVer').textContent = 'v58'; } catch (e) {}
+  try { $('appVer').textContent = 'v59'; } catch (e) {}
   syncGpsSource();
   (function loop() { drawTach(); requestAnimationFrame(loop); })();
   paintTiles(); paintDrag(); paintDragLive();
@@ -3038,7 +3121,7 @@ function shDetectECU(bin) {
     for (let i = 0; i < ts.length; i++) {
       const t = ts[i], o = { id: t.getAttribute('uniqueid'), title: thaiFix(_ct(t, 'title')), ax: {} };
       const ax = t.getElementsByTagName('XDFAXIS');
-      for (let k = 0; k < ax.length; k++) { const a = ax[k], e = _ca(a, 'EMBEDDEDDATA'), m = a.getElementsByTagName('MATH')[0], ei = _ca(a, 'embedinfo'); const labels = [], ls = a.getElementsByTagName('LABEL'); for (let j = 0; j < ls.length; j++) labels.push(Number(ls[j].getAttribute('value'))); o.ax[a.getAttribute('id')] = { eq: m ? m.getAttribute('equation') : null, e, embed: ei, labels }; }
+      for (let k = 0; k < ax.length; k++) { const a = ax[k], e = _ca(a, 'EMBEDDEDDATA'), m = a.getElementsByTagName('MATH')[0], ei = _ca(a, 'embedinfo'); const labels = [], ls = a.getElementsByTagName('LABEL'); for (let j = 0; j < ls.length; j++) { const lv = ls[j].getAttribute('value'), ln = Number(lv); labels.push(lv !== null && lv.trim() !== '' && !isNaN(ln) ? ln : thaiFix(String(lv || '')).trim()); } o.ax[a.getAttribute('id')] = { eq: m ? m.getAttribute('equation') : null, e, embed: ei, labels, units: thaiFix(_ct(a, 'units')) }; }
       tables.push(o); byId[o.id] = o;
     }
     return { tables, byId };
@@ -3061,10 +3144,13 @@ function shDetectECU(bin) {
   }
   const coff = (g, r, c) => g.addr + r * g.rstep + c * g.cstep;
   function rawAt(buf, g, o) { if (g.bytes === 1) { let v = buf[o]; return g.signed && v > 127 ? v - 256 : v; } let v = g.le ? buf[o] | (buf[o + 1] << 8) : (buf[o] << 8) | buf[o + 1]; if (g.signed && v > 32767) v -= 65536; return v; }
-  function setRaw(buf, g, o, raw) { raw = Math.round(raw); if (g.bytes === 1) { if (raw < 0) raw += 256; buf[o] = raw & 0xFF; return; } if (raw < 0) raw += 65536; raw &= 0xFFFF; if (g.le) { buf[o] = raw & 0xFF; buf[o + 1] = (raw >> 8) & 0xFF; } else { buf[o] = (raw >> 8) & 0xFF; buf[o + 1] = raw & 0xFF; } }
+  // a value past what the cell can hold stops at the limit (it used to wrap around: 255 -> +5% -> 12)
+  function rawLim(g) { const bits = g.bytes * 8; return g.signed ? [-Math.pow(2, bits - 1), Math.pow(2, bits - 1) - 1] : [0, Math.pow(2, bits) - 1]; }
+  function clampRaw(g, x) { const l = rawLim(g); return Math.max(l[0], Math.min(l[1], Math.round(x))); }
+  function setRaw(buf, g, o, raw) { if (!isFinite(raw)) return; raw = clampRaw(g, raw); if (g.bytes === 1) { if (raw < 0) raw += 256; buf[o] = raw & 0xFF; return; } if (raw < 0) raw += 65536; raw &= 0xFFFF; if (g.le) { buf[o] = raw & 0xFF; buf[o + 1] = (raw >> 8) & 0xFF; } else { buf[o] = (raw >> 8) & 0xFF; buf[o + 1] = raw & 0xFF; } }
 
   const TN = { man: null, inited: false, model: null, orig: null, work: null, xdf: null, mode: 'easy',
-    fuelT: null, ignT: null, revTs: [], proT: null, sel: new Set(), adj: 'pct', undo: [], ez: null, _ownName: '', sideView: 'lib' };
+    fuelT: null, ignT: null, revTs: [], proT: null, sel: new Set(), adj: 'pct', undo: [], ez: null, _ownName: '', sideView: 'lib', shadow: new Map(), custom: false, steps: [1, 2, 5], range: 0 };
   const GRP = { gear: 'เกียร์', auto: 'ออโต้', crf: 'CRF' };
   // model list embedded so the library shows instantly — no network wait (BIN/XDF still load when a model is picked)
   const LIB_MANIFEST = {"rev":2,"models":[{"code":"KWW-642","name":"Wave 110i (48K) KWW-642","group":"gear","sizeKb":48,"bin":"lib/KWW-642/base.bin","xdf":"lib/KWW-642/def.xdf"},{"code":"KWW-643","name":"Wave 110i (48K) KWW-643","group":"gear","sizeKb":48,"bin":"lib/KWW-643/base.bin","xdf":"lib/KWW-643/def.xdf"},{"code":"K03-T61","name":"Wave 110i 2014 (48K)","group":"gear","sizeKb":48,"bin":"lib/K03-T61/base.bin","xdf":"lib/K03-T61/def.xdf"},{"code":"K03-H01","name":"Wave 110i 2014-2017","group":"gear","sizeKb":64,"bin":"lib/K03-H01/base.bin","xdf":"lib/K03-H01/def.xdf"},{"code":"K58-T81","name":"Wave 110i 2017-2018","group":"gear","sizeKb":64,"bin":"lib/K58-T81/base.bin","xdf":"lib/K58-T81/def.xdf"},{"code":"K58-TC0","name":"Wave 110i LED 2019","group":"gear","sizeKb":64,"bin":"lib/K58-TC0/base.bin","xdf":"lib/K58-TC0/def.xdf"},{"code":"K58-TC2","name":"Wave 110i LED 2020","group":"gear","sizeKb":64,"bin":"lib/K58-TC2/base.bin","xdf":"lib/K58-TC2/def.xdf"},{"code":"K58M-TC1","name":"Wave 110i (64K) K58M-TC1","group":"gear","sizeKb":64,"bin":"lib/K58M-TC1/base.bin","xdf":"lib/K58M-TC1/def.xdf"},{"code":"K2J-T01","name":"Wave 110i LED 2021-2022","group":"gear","sizeKb":64,"bin":"lib/K2J-T01/base.bin","xdf":"lib/K2J-T01/def.xdf"},{"code":"K2J-TH1","name":"Wave 110i 2024","group":"gear","sizeKb":64,"bin":"lib/K2J-TH1/base.bin","xdf":"lib/K2J-TH1/def.xdf"},{"code":"KYZ-T03","name":"Wave 125i 2012 (48K)","group":"gear","sizeKb":48,"bin":"lib/KYZ-T03/base.bin","xdf":"lib/KYZ-T03/def.xdf"},{"code":"KYZ-T41","name":"Wave 125i (64K) KYZ-T41","group":"gear","sizeKb":64,"bin":"lib/KYZ-T41/base.bin","xdf":"lib/KYZ-T41/def.xdf"},{"code":"K73-T32","name":"Wave 125i 2017","group":"gear","sizeKb":64,"bin":"lib/K73-T32/base.bin","xdf":"lib/K73-T32/def.xdf"},{"code":"K73-M62","name":"Wave 125i LED 2019","group":"gear","sizeKb":64,"bin":"lib/K73-M62/base.bin","xdf":"lib/K73-M62/def.xdf"},{"code":"K73-TC2","name":"Wave 125i LED","group":"gear","sizeKb":64,"bin":"lib/K73-TC2/base.bin","xdf":"lib/K73-TC2/def.xdf"},{"code":"K3F-T01","name":"Wave 125i LED 2023","group":"gear","sizeKb":64,"bin":"lib/K3F-T01/base.bin","xdf":"lib/K3F-T01/def.xdf"},{"code":"K90-V03","name":"รถนอก","group":"gear","sizeKb":64,"bin":"lib/K90-V03/base.bin","xdf":"lib/K90-V03/def.xdf"},{"code":"KZV-A61","name":"Dream 110i 2017","group":"gear","sizeKb":64,"bin":"lib/KZV-A61/base.bin","xdf":"lib/KZV-A61/def.xdf"},{"code":"K76-T61","name":"Dream 110i LED 2019","group":"gear","sizeKb":64,"bin":"lib/K76-T61/base.bin","xdf":"lib/K76-T61/def.xdf"},{"code":"K1M-T01","name":"Super Cub / Dream 110i 2020-2021","group":"gear","sizeKb":64,"bin":"lib/K1M-T01/base.bin","xdf":"lib/K1M-T01/def.xdf"},{"code":"K26-901","name":"MSX125 2013 (48K)","group":"gear","sizeKb":48,"bin":"lib/K26-901/base.bin","xdf":"lib/K26-901/def.xdf"},{"code":"K26-911","name":"MSX125 2014 (48K)","group":"gear","sizeKb":48,"bin":"lib/K26-911/base.bin","xdf":"lib/K26-911/def.xdf"},{"code":"K26-B02","name":"MSX125 2016","group":"gear","sizeKb":64,"bin":"lib/K26-B02/base.bin","xdf":"lib/K26-B02/def.xdf"},{"code":"K26-B13","name":"MSX125 2017-2019","group":"gear","sizeKb":64,"bin":"lib/K26-B13/base.bin","xdf":"lib/K26-B13/def.xdf"},{"code":"KPP-T03","name":"CBR150R (56K)","group":"gear","sizeKb":56,"bin":"lib/KPP-T03/base.bin","xdf":"lib/KPP-T03/def.xdf"},{"code":"K94-T02","name":"CBR150R / CB150R (96K)","group":"gear","sizeKb":96,"bin":"lib/K94-T02/base.bin","xdf":"lib/K94-T02/def.xdf"},{"code":"KVB-S53","name":"Click 110i (48K)","group":"auto","sizeKb":48,"bin":"lib/KVB-S53/base.bin","xdf":"lib/KVB-S53/def.xdf"},{"code":"KYT-901","name":"Scoopy i (56K)","group":"auto","sizeKb":56,"bin":"lib/KYT-901/base.bin","xdf":"lib/KYT-901/def.xdf"},{"code":"K20J-T21","name":"Zoomer-X 2015-2017","group":"auto","sizeKb":256,"bin":"lib/K20J-T21/base.bin","xdf":"lib/K20J-T21/def.xdf"},{"code":"K60F-T01","name":"Click125i 2014-2015","group":"auto","sizeKb":384,"bin":"lib/K60F-T01/base.bin","xdf":"lib/K60F-T01/def.xdf"},{"code":"K60S-T71","name":"Click125i 2016-2017","group":"auto","sizeKb":384,"bin":"lib/K60S-T71/base.bin","xdf":"lib/K60S-T71/def.xdf"},{"code":"K59K-T11","name":"Click150i 2018-2020","group":"auto","sizeKb":384,"bin":"lib/K59K-T11/base.bin","xdf":"lib/K59K-T11/def.xdf"},{"code":"K36F-T01","name":"PCX150 2014-2015","group":"auto","sizeKb":384,"bin":"lib/K36F-T01/base.bin","xdf":"lib/K36F-T01/def.xdf"},{"code":"K36S-T31","name":"PCX150 2016-2017","group":"auto","sizeKb":384,"bin":"lib/K36S-T31/base.bin","xdf":"lib/K36S-T31/def.xdf"},{"code":"K97F-T01","name":"PCX150 2017-2019","group":"auto","sizeKb":384,"bin":"lib/K97F-T01/base.bin","xdf":"lib/K97F-T01/def.xdf"},{"code":"K0WF-T01","name":"ADV150 2017-2019","group":"auto","sizeKb":384,"bin":"lib/K0WF-T01/base.bin","xdf":"lib/K0WF-T01/def.xdf"},{"code":"K1ZF-T01","name":"PCX160 2020-2021 (T01)","group":"auto","sizeKb":384,"bin":"lib/K1ZF-T01/base.bin","xdf":"lib/K1ZF-T01/def.xdf"},{"code":"K1ZF-T11","name":"PCX160 2020-2021 (T11)","group":"auto","sizeKb":384,"bin":"lib/K1ZF-T11/base.bin","xdf":"lib/K1ZF-T11/def.xdf"},{"code":"K1ZP-T51","name":"PCX160 2023","group":"auto","sizeKb":384,"bin":"lib/K1ZP-T51/base.bin","xdf":"lib/K1ZP-T51/def.xdf"},{"code":"K1ZP-T71","name":"PCX160 2023 ABS","group":"auto","sizeKb":384,"bin":"lib/K1ZP-T71/base.bin","xdf":"lib/K1ZP-T71/def.xdf"},{"code":"K1ZT-TC1","name":"PCX160 2025 ABS","group":"auto","sizeKb":384,"bin":"lib/K1ZT-TC1/base.bin","xdf":"lib/K1ZT-TC1/def.xdf"},{"code":"K1ZT-TF1","name":"PCX160 2025 CBS","group":"auto","sizeKb":384,"bin":"lib/K1ZT-TF1/base.bin","xdf":"lib/K1ZT-TF1/def.xdf"},{"code":"K2TA-T02","name":"Lead 125 4V","group":"auto","sizeKb":256,"bin":"lib/K2TA-T02/base.bin","xdf":"lib/K2TA-T02/def.xdf"},{"code":"K2TG-T21","name":"Lead 125 2025","group":"auto","sizeKb":256,"bin":"lib/K2TG-T21/base.bin","xdf":"lib/K2TG-T21/def.xdf"},{"code":"K3MF-T01","name":"Giorno 125","group":"auto","sizeKb":256,"bin":"lib/K3MF-T01/base.bin","xdf":"lib/K3MF-T01/def.xdf"},{"code":"K1T-T01","name":"CRF (96K) K1T-T01","group":"crf","sizeKb":96,"bin":"lib/K1T-T01/base.bin","xdf":"lib/K1T-T01/def.xdf"},{"code":"KZZJ-J01","name":"CRF (96K) KZZJ-J01","group":"crf","sizeKb":96,"bin":"lib/KZZJ-J01/base.bin","xdf":"lib/KZZJ-J01/def.xdf"},{"code":"K33-951","name":"CBR300F","group":"crf","sizeKb":128,"bin":"lib/K33-951/base.bin","xdf":"lib/K33-951/def.xdf"},{"code":"KZZ-902","name":"CRF250 KZZ-902","group":"crf","sizeKb":128,"bin":"lib/KZZ-902/base.bin","xdf":"lib/KZZ-902/def.xdf"},{"code":"KZZ-903","name":"CRF250 KZZ-903","group":"crf","sizeKb":128,"bin":"lib/KZZ-903/base.bin","xdf":"lib/KZZ-903/def.xdf"},{"code":"KZZ-A22","name":"CRF250 KZZ-A22","group":"crf","sizeKb":128,"bin":"lib/KZZ-A22/base.bin","xdf":"lib/KZZ-A22/def.xdf"}]};
@@ -3090,14 +3176,14 @@ function shDetectECU(bin) {
     // best-effort refresh in the background so a newer list (if we ship one) is picked up without blocking.
     // "rev" guards the other direction: right after an app update the previous version's offline cache can still
     // answer this request with its older list, which must not replace the one built into this page.
-    fetchTimeout('lib/manifest.json?v=58', 8000).then(r => r.ok ? r.json() : null).then(m => { if (m && m.models && m.models.length && (m.rev || 0) >= LIB_MANIFEST.rev) { TN.man = m; renderLib($('tnSearch') ? $('tnSearch').value : ''); } }).catch(() => {});
+    fetchTimeout('lib/manifest.json?v=59', 8000).then(r => r.ok ? r.json() : null).then(m => { if (m && m.models && m.models.length && (m.rev || 0) >= LIB_MANIFEST.rev) { TN.man = m; renderLib($('tnSearch') ? $('tnSearch').value : ''); } }).catch(() => {});
   }
   window.tuneInit = async function () {
     if (TN.inited) return; TN.inited = true;
     loadManifest();
     $('tnSearch').addEventListener('input', e => renderLib(e.target.value));
-    $('tnChips').addEventListener('click', e => { const c = e.target.closest('.tn-chip'); if (!c) return; TN.grp = c.dataset.g;
-      document.querySelectorAll('#tnChips .tn-chip').forEach(x => x.classList.toggle('on', x === c)); renderLib($('tnSearch').value); $('tnLib').scrollTop = 0; });
+    $('tnChips').addEventListener('click', e => { const c = e.target.closest('.tn-gchip'); if (!c) return; TN.grp = c.dataset.g;
+      document.querySelectorAll('#tnChips .tn-gchip').forEach(x => x.classList.toggle('on', x === c)); renderLib($('tnSearch').value); $('tnLib').scrollTop = 0; });
     $('tnChange').addEventListener('click', () => libFold(false));
     $('tnTreeSearch').addEventListener('input', e => buildTree(e.target.value));
     document.querySelectorAll('#tnModes .tn-mode').forEach(b => b.addEventListener('click', () => setMode(b.dataset.md)));
@@ -3106,7 +3192,12 @@ function shDetectECU(bin) {
     $('tnReopen').addEventListener('click', () => sideCollapse(false));
     $('tnBackLib').addEventListener('click', () => { TN.sideView = 'lib'; updateSide(); });
     $('tnRestore').addEventListener('click', () => restoreDraft());
-    $('prTreeBtn').addEventListener('click', () => { if ($('tnGrid').classList.contains('collapsed')) sideCollapse(false); TN.sideView = 'tree'; updateSide(); });
+    $('prTreeBtn').addEventListener('click', () => {
+      const shut = $('tnGrid').classList.contains('collapsed');
+      if (!shut && TN.sideView === 'tree' && smallScreen()) { sideCollapse(true); return; }       // second tap on a phone = close the list again
+      if (shut) sideCollapse(false); TN.sideView = 'tree'; updateSide();
+      if (smallScreen()) requestAnimationFrame(() => { try { $('tnSide').scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (_) {} });
+    });
     bindEasy(); bindPro();
   };
   // The app reopens on the tab it was left on, and that show() runs before tuneInit exists: left on this tab,
@@ -3151,7 +3242,7 @@ function shDetectECU(bin) {
       const [bb, xx] = await Promise.all([br.arrayBuffer(), xr.text()]);
       TN.orig = new Uint8Array(bb); TN.work = TN.orig.slice(); TN.xdf = parseXdf(xx); TN.model = m;
     } catch (e) { $('tnModelName').textContent = 'โหลดรุ่นไม่ได้'; $('tnModelSub').textContent = (e.name === 'AbortError' ? 'เน็ตช้า — แตะรุ่นอีกครั้ง' : e.message); return; }
-    TN.undo = []; TN.proT = null; TN.sideView = 'tree'; afterLoad();
+    TN.undo = []; TN.shadow.clear(); TN.sel.clear(); TN.proT = null; TN.sideView = 'tree'; afterLoad();
     document.querySelectorAll('#tnLib .tn-m').forEach(x => x.classList.toggle('on', x.querySelector('b').textContent === m.code));
     libFold(true);
   }
@@ -3174,11 +3265,12 @@ function shDetectECU(bin) {
   function setMode(md) {
     TN.mode = md; document.querySelectorAll('#tnModes .tn-mode').forEach(b => b.classList.toggle('on', b.dataset.md === md));
     const have = !!TN.model;
-    if (!have) { $('tnPick').hidden = false; $('tnEasy').hidden = true; $('tnPro').hidden = true; updateSide(); return; }
+    if (!have) { $('tnPick').hidden = false; $('tnEasy').hidden = true; $('tnPro').hidden = true; const w0 = document.querySelector('#vTune .tnwrap'); if (w0) w0.classList.remove('promode'); updateSide(); return; }
     $('tnPick').hidden = true; $('tnEasy').hidden = md !== 'easy'; $('tnPro').hidden = md !== 'pro';
+    const wrapEl = document.querySelector('#vTune .tnwrap'); if (wrapEl) wrapEl.classList.toggle('promode', md === 'pro');
     if (md === 'pro') { if (TN.sideView === 'lib') TN.sideView = 'tree'; buildPro(); }
     else buildEasy();
-    updateSide();
+    updateSide(); if (md === 'pro') fitPro();
   }
   function diffBytes() { let n = 0; const a = TN.orig, b = TN.work; if (!a) return 0; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) n++; return n; }
   function refreshEdits() { const n = diffBytes(); const e = $('tnEdits'); e.hidden = !TN.model; $('tnBytes').textContent = n; e.style.opacity = n ? 1 : .55; markTree(); }
@@ -3222,51 +3314,115 @@ function shDetectECU(bin) {
   }
 
   // ---------- PRO MODE ----------
-  const QUICK = { pct: [-5, -2, -1, 1, 2, 5], add: [-5, -2, -1, 1, 2, 5] };
+  // Layout: slim sticky header (table name = "change table", view, tool strip) / the grid, sized to what is left of
+  // the screen / the adjust dock (stays at the bottom of the screen; stands beside the grid on a landscape phone).
+  const smallScreen = () => window.matchMedia('(max-width:820px), (max-height:560px)').matches;
+  const escH = x => String(x).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  const niceUp = x => { if (!(x > 0)) return 1; const p = Math.pow(10, Math.floor(Math.log10(x) + 1e-9)), m = x / p; return (m <= 1.0001 ? 1 : m <= 2.0001 ? 2 : m <= 5.0001 ? 5 : 10) * p; };
+  const fmtStep = v => { const a = Math.abs(v); return a >= 100 ? String(Math.round(a)) : a >= 1 ? String(+a.toFixed(2)) : String(+a.toPrecision(2)); };
+  const curG = () => TN.proT ? geom(TN.proT) : null;
+  const numVal = () => parseFloat(String($('prNum').value).replace(',', '.').replace('−', '-'));
+  // +/- steps that suit the open table: one raw count where the table is coarse (ignition: 0.36 deg), otherwise
+  // round numbers about 0.5 % / 1 % / 2.5 % of its values (fuel ms: 0.02 / 0.05 / 0.1, rev limits: 50 / 100 / 500)
+  function addSteps(g, eq) {
+    const vs = []; for (let r = 0; r < g.rc; r++) for (let c = 0; c < g.cc; c++) { const v = Math.abs(eq.fwd(rawAt(TN.work, g, coff(g, r, c)))); if (v > 1e-9) vs.push(v); }
+    vs.sort((a, b) => a - b); const mag = vs.length ? vs[Math.floor(vs.length / 2)] : 0;      // the table's typical value (median of the non-zero cells)
+    const lsb = Math.abs(eq.fwd(1) - eq.fwd(0)) || 1;
+    const s1 = lsb >= mag * 0.002 ? lsb : niceUp(mag * 0.004);
+    let s2 = niceUp(s1 * 2); if (s2 <= s1 * 1.0001) s2 = s1 * 2;
+    let s3 = niceUp(Math.max(s1 * 5, s2 * 2)); if (s3 <= s2 * 1.0001) s3 = s2 * 2.5;
+    return [s1, s2, s3];
+  }
   function bindPro() {
     document.querySelectorAll('#prAdjMode button').forEach(b => b.addEventListener('click', () => { TN.adj = b.dataset.a; document.querySelectorAll('#prAdjMode button').forEach(x => x.classList.toggle('on', x === b)); renderQuick(); }));
-    $('prApply').addEventListener('click', () => applyAdj(+$('prNum').value));
+    $('prApply').addEventListener('click', () => { applyAdj(numVal()); $('prNum').blur(); });      // blur: the phone keyboard gets out of the way so the result shows
+    $('prNum').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); applyAdj(numVal()); $('prNum').blur(); } });
+    $('prNum').addEventListener('blur', () => setTimeout(fitPro, 250));
+    $('prSign').addEventListener('click', () => { const el = $('prNum'), v = el.value.trim().replace('−', '-'); el.value = v.charAt(0) === '-' ? v.slice(1) : '-' + v; });
+    $('prCustom').addEventListener('click', () => { TN.custom = !TN.custom; renderQuick(); });
     $('prCmp').addEventListener('change', renderGrid);
-    $('prUndo').addEventListener('click', () => { if (!TN.undo.length) return; TN.work.set(TN.undo.pop()); renderGrid(); refreshEdits(); });
-    $('prResetT').addEventListener('click', () => { if (!TN.proT) return; pushUndo(); const g = geom(TN.proT); for (let r = 0; r < g.rc; r++) for (let c = 0; c < g.cc; c++) { const o = coff(g, r, c); TN.work[o] = TN.orig[o]; if (g.bytes === 2) TN.work[o + 1] = TN.orig[o + 1]; } renderGrid(); refreshEdits(); });
-    $('prSelAll').addEventListener('click', () => { if (!TN.proT) return; const g = geom(TN.proT); TN.sel.clear(); for (let r = 0; r < g.rc; r++) for (let c = 0; c < g.cc; c++) TN.sel.add(r * g.cc + c); paintSel(g); updateSelInfo(g, compileEq(g.eq)); });
+    $('prUndo').addEventListener('click', () => { if (!TN.undo.length) return; TN.shadow.clear(); TN.work.set(TN.undo.pop()); paintCells(); refreshEdits(); });
+    $('prResetT').addEventListener('click', () => { if (!TN.proT) return; pushUndo(); TN.shadow.clear(); const g = geom(TN.proT); for (let r = 0; r < g.rc; r++) for (let c = 0; c < g.cc; c++) { const o = coff(g, r, c); TN.work[o] = TN.orig[o]; if (g.bytes === 2) TN.work[o + 1] = TN.orig[o + 1]; } paintCells(); refreshEdits(); });
+    $('prSelAll').addEventListener('click', () => { const g = curG(); if (!g) return; TN.range = 0; selAnchor = { r: 0, c: 0 }; selApply(selAnchor, { r: g.rc - 1, c: g.cc - 1 }); });
     $('prSelRow').addEventListener('click', () => selLine('row'));
     $('prSelCol').addEventListener('click', () => selLine('col'));
+    // a block with two taps (no dragging): [เลือกช่วง] -> first cell -> last cell. With cells already chosen the next tap is the last cell.
+    $('prRange').addEventListener('click', () => { const g = curG(); if (!g) return; TN.range = TN.range ? 0 : (TN.sel.size && selAnchor ? 1 : 2); updateSelInfo(g); });
     $('prSend').addEventListener('click', () => sendToFlash());
     $('prSave').addEventListener('click', () => saveBin());
     $('prSaveT').addEventListener('click', () => saveDraft(false));
-    document.querySelectorAll('#prView button').forEach(b => b.addEventListener('click', () => setView(b.dataset.v)));
+    document.querySelectorAll('#prView button').forEach(b => b.addEventListener('click', () => { setView(b.dataset.v); placeHandle(); fitPro(); }));
     $('prRT').addEventListener('click', () => toggleRT());
     document.querySelectorAll('#prZoom button').forEach(b => b.addEventListener('click', () => { const z = b.dataset.z; if (z === 'in') tzoom(1.15); else if (z === 'out') tzoom(1 / 1.15); else tfit(); }));
-    bindPinch();
+    bindPinch(); bindSel();
+    addEventListener('resize', fitPro); if (window.visualViewport) window.visualViewport.addEventListener('resize', fitPro);
   }
+  // the grid gets exactly the height left between the sticky header and the dock, so header + grid + dock = one screen
+  function fitPro() {
+    if ($('vTune').hidden || $('tnPro').hidden) return;
+    const ae = document.activeElement; if (ae && ae.id === 'prNum') return;            // on-screen keyboard is up: leave the layout alone
+    const vh = window.visualViewport ? window.visualViewport.height : innerHeight;
+    const side = getComputedStyle($('prBody')).display === 'grid';
+    const h = vh - $('prTop').offsetHeight - (side ? 0 : $('prDock').offsetHeight + 6) - 3;
+    $('prWrap').style.maxHeight = Math.max(150, Math.round(h)) + 'px';
+    placeHandle();
+  }
+  function focusPro() { requestAnimationFrame(() => { try { $('tnPro').scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (_) { $('tnPro').scrollIntoView(true); } }); }
   // ---- table zoom (pinch + buttons), so a big table fits a phone ----
   let gridFont = 0;
-  function applyGridFont() { $('prGrid').style.fontSize = gridFont ? gridFont.toFixed(2) + 'px' : ''; }
+  function applyGridFont() { $('prGrid').style.fontSize = gridFont ? gridFont.toFixed(2) + 'px' : ''; placeHandle(); }
   function tzoom(mult) { const cur = gridFont || parseFloat(getComputedStyle($('prGrid')).fontSize) || 12; gridFont = Math.max(6, Math.min(26, cur * mult)); applyGridFont(); }
-  function tfit() { const wrap = $('prWrap'), gx = $('prGrid'); const cur = gridFont || parseFloat(getComputedStyle(gx).fontSize) || 12; const avail = wrap.clientWidth - 2, need = gx.scrollWidth; if (need > 10) { gridFont = Math.max(5, Math.min(26, cur * avail / need)); applyGridFont(); } }
+  function tfit() { const wrap = $('prWrap'), gx = $('prGrid'); const cur = gridFont || parseFloat(getComputedStyle(gx).fontSize) || 12; const avail = wrap.clientWidth - 2, need = gx.scrollWidth; if (need > 10) { gridFont = Math.max(8, Math.min(26, cur * avail / need)); applyGridFont(); } }   // never below 8 px: a 25-column map does not fit a phone at a readable size - it scrolls instead
+  // Fingers are followed with touch events wherever the browser has them (every phone browser does): hold a cell or
+  // take the round handle, then drag = a block; two fingers = zoom. The pointer events in bindSel() serve the mouse,
+  // the pen, and a touch screen on a browser without touch events.
+  const TOUCH_EV = 'ontouchstart' in window;
+  const holdOff = () => { clearTimeout(selHold); selHold = 0; selDown = null; };
   function bindPinch() {
-    const wrap = $('prWrap'), tp = new Map(); let d0 = 0;
-    wrap.addEventListener('pointerdown', e => { tp.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (tp.size === 2) { selDrag = false; d0 = 0; } }, true);
-    wrap.addEventListener('pointermove', e => { if (!tp.has(e.pointerId)) return; tp.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (tp.size >= 2) { selDrag = false; const a = [...tp.values()], d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); if (d0) tzoom(Math.pow(d / d0, 0.9)); d0 = d; } }, true);
-    const up = e => { tp.delete(e.pointerId); if (tp.size < 2) d0 = 0; };
-    wrap.addEventListener('pointerup', up, true); wrap.addEventListener('pointercancel', up, true);
+    const wrap = $('prWrap'), grid = $('prGrid'); let d0 = 0;
+    const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    wrap.addEventListener('touchstart', e => {
+      if (!TOUCH_EV) return;
+      if (e.touches.length !== 1) { if (e.touches.length === 2) d0 = dist(e.touches); selStop(); return; }   // a second finger: zoom, not a selection
+      if (selDrag) selStop(); selEat = false;
+      const t = e.touches[0], el = e.target;
+      if (el.closest && el.closest('.tn-handle')) { selStart(null, true); selPt = { x: t.clientX, y: t.clientY }; return; }
+      const td = el.closest ? el.closest('td') : null; if (!td || td.dataset.r === undefined || !grid.contains(td)) return;
+      const cell = { r: +td.dataset.r, c: +td.dataset.c };
+      holdOff(); selDown = { x: t.clientX, y: t.clientY };
+      selHold = setTimeout(() => { selHold = 0; if (selDown) selStart(cell); }, 320);           // held still: from here a drag selects a block
+    }, { passive: true });
+    wrap.addEventListener('touchmove', e => {
+      if (!TOUCH_EV) return;
+      if (e.touches.length === 2 && d0) { if (e.cancelable) e.preventDefault(); const d = dist(e.touches); if (d > 0) { tzoom(Math.pow(d / d0, 0.9)); d0 = d; } return; }
+      const t = e.touches[0]; if (!t) return;
+      if (selDrag) {                                                                  // a block is being selected: the table must not scroll under the finger
+        if (e.cancelable) e.preventDefault();
+        selPt = { x: t.clientX, y: t.clientY }; selMoveTo(t.clientX, t.clientY); if (!selRaf) selRaf = requestAnimationFrame(selAuto);
+      } else if (selHold && selDown && Math.hypot(t.clientX - selDown.x, t.clientY - selDown.y) > 9) holdOff();   // moved first: it is a scroll
+    }, { passive: false });
+    wrap.addEventListener('touchend', e => { if (!TOUCH_EV) return; if (e.touches.length < 2) d0 = 0; if (!e.touches.length) selStop(); }, { passive: true });
+    wrap.addEventListener('touchcancel', () => { if (!TOUCH_EV) return; d0 = 0; selStop(); }, { passive: true });
+    // the table (or the page) began to move under a finger that was only resting: that touch is a scroll, never a selection
+    const moved = () => { if (selHold && !selDrag) holdOff(); };
+    wrap.addEventListener('scroll', moved, { passive: true }); addEventListener('scroll', moved, { passive: true });
     wrap.addEventListener('wheel', e => { if (e.ctrlKey) { e.preventDefault(); tzoom(e.deltaY < 0 ? 1.1 : 1 / 1.1); } }, { passive: false });   // desktop: ctrl+wheel
   }
   function selLine(kind) {
-    if (!TN.proT || !TN.sel.size) return; const g = geom(TN.proT), rows = new Set(), cols = new Set();
+    const g = curG(); if (!g) return; if (!TN.sel.size) { toast('แตะเลือกช่องก่อน แล้วกดปุ่มนี้เพื่อขยายเป็นทั้ง' + (kind === 'row' ? 'แถว' : 'คอลัมน์')); return; }
+    const rows = new Set(), cols = new Set();
     TN.sel.forEach(k => { rows.add(Math.floor(k / g.cc)); cols.add(k % g.cc); });
     const ns = new Set();
     if (kind === 'row') rows.forEach(r => { for (let c = 0; c < g.cc; c++) ns.add(r * g.cc + c); });
     else cols.forEach(c => { for (let r = 0; r < g.rc; r++) ns.add(r * g.cc + c); });
-    TN.sel = ns; paintSel(g); updateSelInfo(g, compileEq(g.eq));
+    TN.range = 0; TN.sel = ns; paintSel(g); updateSelInfo(g, compileEq(g.eq));
   }
   function buildPro() {
     const list = TN.xdf.tables.filter(geom);
     const ci = t => CATS.findIndex(c => c.re.test(t.title));
     list.sort((a, b) => { const ia = ci(a), ib = ci(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
-    if (!TN.proT || !list.includes(TN.proT)) TN.proT = list[0] || null;
-    buildTree(''); renderQuick(); renderGrid();
+    if (!TN.proT || !list.includes(TN.proT)) { TN.proT = list[0] || null; TN.sel.clear(); selAnchor = null; TN.range = 0; }
+    buildTree(''); renderGrid();
   }
   // grouped XDF-style table tree in the left panel
   function buildTree(q) {
@@ -3283,101 +3439,212 @@ function shDetectECU(bin) {
       grp.items.forEach(t => {
         const g = geom(t), b = document.createElement('button'); b.type = 'button';
         b.className = 'tn-t' + (TN.proT && TN.proT.id === t.id ? ' on' : '') + (tableChanged(t) ? ' tuned' : ''); b.style.setProperty('--c', grp.c); b.dataset.id = t.id;
-        b.innerHTML = '<span>' + t.title + '</span><i>' + g.rc + '×' + g.cc + '</i>';
-        b.addEventListener('click', () => { TN.proT = t; TN.sel.clear(); renderGrid(); document.querySelectorAll('#tnTree .tn-t').forEach(x => x.classList.toggle('on', x.dataset.id === t.id)); if (window.matchMedia('(max-width:820px)').matches) sideCollapse(true); });
+        const sp = document.createElement('span'); sp.textContent = t.title; const dim = document.createElement('i'); dim.textContent = g.rc + '×' + g.cc; b.appendChild(sp); b.appendChild(dim);
+        b.addEventListener('click', () => { TN.proT = t; TN.sel.clear(); selAnchor = null; TN.range = 0; renderGrid(); document.querySelectorAll('#tnTree .tn-t').forEach(x => x.classList.toggle('on', x.dataset.id === t.id)); if (smallScreen()) { sideCollapse(true); focusPro(); } });
         box.appendChild(b);
       });
     });
     if (!any) box.innerHTML = '<div class="tn-empty">ไม่พบตาราง</div>';
   }
   function renderQuick() {
-    const q = $('prQuick'); q.innerHTML = ''; if (TN.adj === 'set') return;
-    QUICK[TN.adj].forEach(v => { const b = document.createElement('button'); b.className = 'tn-q'; b.type = 'button'; b.textContent = (v > 0 ? '+' : '') + v + (TN.adj === 'pct' ? '%' : ''); b.addEventListener('click', () => applyAdj(v)); q.appendChild(b); });
+    const q = $('prQuick'), set = TN.adj === 'set'; q.innerHTML = '';
+    $('prCustomRow').classList.toggle('off', !(set || TN.custom)); $('prCustom').classList.toggle('on', !!TN.custom && !set); $('prCustom').disabled = set;
+    $('prNum').placeholder = set ? 'ค่าใหม่' : TN.adj === 'pct' ? 'กี่ %' : 'เท่าไร'; $('prDock').classList.toggle('custom', !!TN.custom && !set);
+    $('prApply').textContent = set ? 'ใส่ค่า' : TN.adj === 'pct' ? 'ปรับ %' : 'บวก/ลบ';
+    if (!set) {
+      const st = TN.adj === 'pct' ? [1, 2, 5] : (TN.steps || [1, 2, 5]);
+      [[-1, 2], [-1, 1], [-1, 0], [1, 0], [1, 1], [1, 2]].forEach(k => { const v = k[0] * st[k[1]], b = document.createElement('button'); b.className = 'tn-q ' + (v < 0 ? 'q-neg' : 'q-pos'); b.type = 'button';
+        b.style.setProperty('--o', k[1] * 2 + (v > 0 ? 1 : 0));                         // side dock: one row per step size, minus on the left
+        b.textContent = (v > 0 ? '+' : '−') + fmtStep(v) + (TN.adj === 'pct' ? '%' : ''); b.addEventListener('click', () => applyAdj(v)); q.appendChild(b); });
+    }
+    fitPro();
   }
   function tnFmt(v) { const a = Math.abs(v); return a === 0 ? '0' : a < 1 ? v.toFixed(3) : a < 100 ? v.toFixed(2) : Math.round(v).toString(); }
   function axisVals(t, which) {
     const a = t.ax[which]; if (!a) return null;
     if (a.embed && a.embed.linkobjid) { const lt = TN.xdf.byId[a.embed.linkobjid], g = lt ? geom(lt) : null; if (g) { const eq = compileEq(g.eq), out = []; const n = g.rc * g.cc; for (let i = 0; i < n; i++) out.push(eq.fwd(rawAt(TN.orig, g, coff(g, Math.floor(i / g.cc), i % g.cc)))); return out; } }
-    if (a.labels && a.labels.length) return a.labels;
+    if (a.labels && a.labels.length && a.labels.some(v => v !== a.labels[0])) return a.labels;      // labels left at their default (all the same) are not an axis; a label may be a word (HIGH / LOW)
     return null;
   }
+  const axLab = v => typeof v === 'number' ? tnFmt(v) : String(v == null ? '' : v);
+  function axisNum(t, which) { const a = axisVals(t, which); return a && a.every(v => typeof v === 'number' && isFinite(v)) ? a : null; }
+  function axName(t, which, dflt) { const u = ((t.ax[which] && t.ax[which].units) || '').trim(); return u && u.length <= 8 && /[A-Za-z฀-๿]/.test(u) ? u.toUpperCase() : dflt; }
   function heat(t01) {
     t01 = Math.max(0, Math.min(1, t01));
     const stops = [[40, 110, 210], [40, 180, 120], [235, 200, 60], [220, 70, 50]];
     const seg = t01 * 3, i = Math.min(2, Math.floor(seg)), f = seg - i, a = stops[i], b = stops[i + 1];
     return 'rgba(' + Math.round(a[0] + (b[0] - a[0]) * f) + ',' + Math.round(a[1] + (b[1] - a[1]) * f) + ',' + Math.round(a[2] + (b[2] - a[2]) * f) + ',.26)';
   }
+  // builds the table once per table / view change; paintCells() then refreshes values in place (scroll position,
+  // selection and the finger's grip on a cell survive an adjustment)
   function renderGrid() {
-    const t = TN.proT, grid = $('prGrid'); grid.innerHTML = ''; if (!t) { $('prTName').textContent = '—'; return; }
-    const g = geom(t), eq = compileEq(g.eq), cmp = $('prCmp').checked, src = cmp ? TN.orig : TN.work;
+    const t = TN.proT, grid = $('prGrid'); grid.innerHTML = ''; if (!t) { $('prTName').textContent = '—'; $('prHandle').hidden = true; return; }
+    const g = geom(t), eq = compileEq(g.eq), cmp = $('prCmp').checked, two = g.rc > 1 && g.cc > 1;
     $('prTName').textContent = t.title + ' · ' + g.rc + '×' + g.cc;
     const curBtn = document.querySelector('#tnTree .tn-t[data-id="' + t.id + '"]'); if (curBtn) document.querySelectorAll('#tnTree .tn-t').forEach(x => x.classList.toggle('on', x === curBtn));
     const xs = axisVals(t, 'x'), ys = axisVals(t, 'y');
-    let vmin = Infinity, vmax = -Infinity;
-    if (g.rc * g.cc > 2) for (let r = 0; r < g.rc; r++) for (let c = 0; c < g.cc; c++) { const v = eq.fwd(rawAt(src, g, coff(g, r, c))); if (v < vmin) vmin = v; if (v > vmax) vmax = v; }
-    const span = vmax - vmin, heatOn = span > 1e-9;
     const thead = document.createElement('thead'), hr = document.createElement('tr');
-    const corner = document.createElement('th'); corner.className = 'corner'; corner.textContent = cmp ? 'เดิม' : 'RPM\\TPS'; hr.appendChild(corner);
-    for (let c = 0; c < g.cc; c++) { const th = document.createElement('th'); th.textContent = xs ? tnFmt(xs[c]) : c; hr.appendChild(th); }
+    const corner = document.createElement('th'); corner.className = 'corner'; corner.textContent = cmp ? 'เดิม' : two ? axName(t, 'y', 'RPM') + '\\' + axName(t, 'x', 'TPS') : '#'; hr.appendChild(corner);
+    for (let c = 0; c < g.cc; c++) { const th = document.createElement('th'); th.textContent = xs && xs[c] !== undefined ? axLab(xs[c]) : c + 1; hr.appendChild(th); }
     thead.appendChild(hr); grid.appendChild(thead);
     const tb = document.createElement('tbody');
     for (let r = 0; r < g.rc; r++) {
-      const tr = document.createElement('tr'); const rh = document.createElement('th'); rh.textContent = ys ? tnFmt(ys[r]) : r; tr.appendChild(rh);
-      for (let c = 0; c < g.cc; c++) {
-        const o = coff(g, r, c), td = document.createElement('td'); td.dataset.r = r; td.dataset.c = c;
-        const ev = eq.fwd(rawAt(src, g, o)); td.textContent = tnFmt(ev);
-        if (heatOn) td.style.background = heat((ev - vmin) / span);
-        const changed = TN.work[o] !== TN.orig[o] || (g.bytes === 2 && TN.work[o + 1] !== TN.orig[o + 1]);
-        if (changed && !cmp) td.classList.add('chg');
-        if (TN.sel.has(r * g.cc + c)) td.classList.add('sel');
-        tr.appendChild(td);
-      }
+      const tr = document.createElement('tr'); const rh = document.createElement('th'); rh.textContent = ys && ys[r] !== undefined ? axLab(ys[r]) : r + 1; tr.appendChild(rh);
+      for (let c = 0; c < g.cc; c++) { const td = document.createElement('td'); td.dataset.r = r; td.dataset.c = c; tr.appendChild(td); }
       tb.appendChild(tr);
     }
-    grid.appendChild(tb); bindGridSel(g); updateSelInfo(g, eq);
+    grid.appendChild(tb); TN.steps = addSteps(g, eq);
+    paintCells(g, eq, true); renderQuick();
     lastRC = -1; rtHide();                                    // reset live cursor for the new table
+  }
+  function paintCells(g, eq, fresh) {
+    const t = TN.proT, grid = $('prGrid'); if (!t) return; if (!grid.tBodies.length) { renderGrid(); return; }
+    g = g || geom(t); eq = eq || compileEq(g.eq);
+    const cmp = $('prCmp').checked, src = cmp ? TN.orig : TN.work, rows = grid.tBodies[0].rows;
+    let vmin = Infinity, vmax = -Infinity;
+    if (g.rc * g.cc > 2) for (let r = 0; r < g.rc; r++) for (let c = 0; c < g.cc; c++) { const v = eq.fwd(rawAt(src, g, coff(g, r, c))); if (v < vmin) vmin = v; if (v > vmax) vmax = v; }
+    const span = vmax - vmin, heatOn = span > 1e-9; let flashed = 0;
+    for (let r = 0; r < g.rc; r++) for (let c = 0; c < g.cc; c++) {
+      const o = coff(g, r, c), td = rows[r].cells[c + 1], ev = eq.fwd(rawAt(src, g, o)), txt = tnFmt(ev);
+      if (td.textContent !== txt) { td.textContent = txt; if (!fresh && td.animate && flashed++ < 150) td.animate([{ filter: 'brightness(2.4)' }, { filter: 'none' }], 320); }   // a changed value blinks once
+      td.style.background = heatOn ? heat((ev - vmin) / span) : '';
+      const changed = TN.work[o] !== TN.orig[o] || (g.bytes === 2 && TN.work[o + 1] !== TN.orig[o + 1]);
+      td.classList.toggle('chg', changed && !cmp);
+      td.classList.toggle('sel', TN.sel.has(r * g.cc + c));
+    }
+    updateSelInfo(g, eq);
     if (view3d) render3D(rtOn ? rtCell() : null);
   }
-  let selDrag = false, selAnchor = null;
+  // ---- choosing cells ----
+  // touch: drag = scroll the table, tap = one cell, drag the round handle (or hold a cell, then drag) = a block,
+  //        tap an RPM / TPS header = that whole row / column, tap the corner = everything.
+  // mouse: drag = a block, shift+click = extend, headers the same.
+  let selDrag = false, selAnchor = null, selHold = 0, selSkip = 0, selEat = false, selPt = null, selRaf = 0, selDown = null;
   function rectSel(a, b, g) { TN.sel.clear(); const r0 = Math.min(a.r, b.r), r1 = Math.max(a.r, b.r), c0 = Math.min(a.c, b.c), c1 = Math.max(a.c, b.c); for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) TN.sel.add(r * g.cc + c); }
   function paintSel(g) { $('prGrid').querySelectorAll('td').forEach(td => td.classList.toggle('sel', TN.sel.has((+td.dataset.r) * g.cc + (+td.dataset.c)))); }
-  function cellAt(x, y, g) { const el = document.elementFromPoint(x, y); return el && el.tagName === 'TD' && el.dataset.r !== undefined && $('prGrid').contains(el) ? { r: +el.dataset.r, c: +el.dataset.c } : null; }
-  function bindGridSel(g) {
-    const eq = compileEq(g.eq);
-    $('prGrid').querySelectorAll('td').forEach(td => {
-      td.addEventListener('pointerdown', e => {
-        e.preventDefault(); selDrag = true; selAnchor = { r: +td.dataset.r, c: +td.dataset.c };
-        rectSel(selAnchor, selAnchor, g); paintSel(g); updateSelInfo(g, eq);
-        try { td.setPointerCapture(e.pointerId); } catch (_) {}
-      });
-      td.addEventListener('pointermove', e => { if (!selDrag) return; const cur = cellAt(e.clientX, e.clientY, g); if (cur) { rectSel(selAnchor, cur, g); paintSel(g); updateSelInfo(g, eq); } });
-      td.addEventListener('pointerup', () => { selDrag = false; });
-      td.addEventListener('pointercancel', () => { selDrag = false; });
+  function selApply(a, b) { const g = curG(); if (!g) return; rectSel(a, b, g); paintSel(g); updateSelInfo(g, compileEq(g.eq)); }
+  function selBounds(g) { let r0 = 1e9, r1 = -1, c0 = 1e9, c1 = -1; TN.sel.forEach(k => { const r = Math.floor(k / g.cc), c = k % g.cc; if (r < r0) r0 = r; if (r > r1) r1 = r; if (c < c0) c0 = c; if (c > c1) c1 = c; }); return r1 < 0 ? null : { r0, r1, c0, c1 }; }
+  function cellAt(x, y) { const el = document.elementFromPoint(x, y), td = el && el.closest ? el.closest('td') : null; return td && td.dataset.r !== undefined && $('prGrid').contains(td) ? { r: +td.dataset.r, c: +td.dataset.c } : null; }
+  function selMoveTo(x, y) {
+    const wrap = $('prWrap'), wr = wrap.getBoundingClientRect(), corner = $('prGrid').querySelector('th.corner');
+    const hw = corner ? corner.offsetWidth : 0, hh = corner ? corner.offsetHeight : 0;
+    x = Math.max(wr.left + hw + 3, Math.min(Math.min(wr.right, innerWidth) - 4, x)); y = Math.max(wr.top + hh + 3, Math.min(Math.min(wr.bottom, innerHeight) - 4, y));
+    const cell = cellAt(x, y); if (cell && selAnchor) selApply(selAnchor, cell);
+  }
+  function selAuto() {                                           // finger near an edge while selecting: the table scrolls under it
+    selRaf = 0; if (!selDrag || !selPt) return;
+    const wrap = $('prWrap'), wr = wrap.getBoundingClientRect(), E = 28; let dx = 0, dy = 0;
+    if (selPt.x > wr.right - E) dx = 9; else if (selPt.x < wr.left + E + 40) dx = -9;
+    if (selPt.y > Math.min(wr.bottom, innerHeight) - E) dy = 9; else if (selPt.y < wr.top + E + 22) dy = -9;
+    if (dx || dy) { const sl = wrap.scrollLeft, st = wrap.scrollTop; wrap.scrollLeft += dx; wrap.scrollTop += dy; if (wrap.scrollLeft !== sl || wrap.scrollTop !== st) selMoveTo(selPt.x, selPt.y); selRaf = requestAnimationFrame(selAuto); }
+  }
+  function selStart(cell, fromHandle) {
+    const g = curG(); if (!g) return; clearTimeout(selHold); selHold = 0; selDrag = true; selSkip = Date.now(); TN.range = 0;
+    if (fromHandle) { const b = selBounds(g); if (b) selAnchor = { r: b.r0, c: b.c0 }; } else { selAnchor = cell; selApply(cell, cell); }
+    $('prWrap').classList.add('seldrag'); try { if (!fromHandle && navigator.vibrate) navigator.vibrate(10); } catch (_) {}
+  }
+  function selStop() {
+    clearTimeout(selHold); selHold = 0; selDown = null; selPt = null; if (selRaf) { cancelAnimationFrame(selRaf); selRaf = 0; }
+    if (selDrag) { selDrag = false; selEat = true; selSkip = Date.now(); $('prWrap').classList.remove('seldrag'); }   // the click this same gesture may still send is not a tap
+  }
+  function bindSel() {
+    const wrap = $('prWrap'), grid = $('prGrid');
+    const finger = e => TOUCH_EV && e.pointerType === 'touch';              // fingers are handled by the touch listeners in bindPinch()
+    wrap.addEventListener('pointerdown', e => {
+      if (finger(e)) return;
+      selEat = false;
+      if (e.target.closest && e.target.closest('.tn-handle')) { e.preventDefault(); selStart(null, true); try { wrap.setPointerCapture(e.pointerId); } catch (_) {} return; }
+      // a pen, or a finger on a browser without touch events: taps, the handle and "เลือกช่วง" (a hold-then-drag could not be kept from scrolling the table there)
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      const td = e.target.closest ? e.target.closest('td') : null; if (!td || td.dataset.r === undefined || !grid.contains(td)) return;
+      const cell = { r: +td.dataset.r, c: +td.dataset.c }; e.preventDefault();
+      if (e.shiftKey && selAnchor) { selApply(selAnchor, cell); selSkip = Date.now(); } else { selStart(cell); try { wrap.setPointerCapture(e.pointerId); } catch (_) {} }
+    });
+    wrap.addEventListener('pointermove', e => {
+      if (finger(e) || !selDrag) return;
+      selPt = { x: e.clientX, y: e.clientY }; selMoveTo(e.clientX, e.clientY); if (!selRaf) selRaf = requestAnimationFrame(selAuto);
+    });
+    // a finger's pointercancel = the browser took the touch for scrolling: a pending hold is dropped; a block already being dragged ends with its touchend
+    const pEnd = e => { if (finger(e)) { if (!selDrag) holdOff(); return; } selStop(); };
+    addEventListener('pointerup', pEnd); addEventListener('pointercancel', pEnd);
+    wrap.addEventListener('contextmenu', e => { if (selDrag || selHold || Date.now() - selSkip < 900) e.preventDefault(); });
+    grid.addEventListener('click', e => {
+      const g = curG(); if (!g || !e.target.closest) return; const td = e.target.closest('td'), th = td ? null : e.target.closest('th');
+      if (td && td.dataset.r !== undefined) {
+        if (selEat) { selEat = false; return; }                                          // the end of a block drag is not a tap
+        const cell = { r: +td.dataset.r, c: +td.dataset.c };
+        if (TN.range === 1 && selAnchor) { TN.range = 0; selApply(selAnchor, cell); }     // "เลือกช่วง": this tap is the last cell of the block
+        else if (TN.range === 2) { TN.range = 1; selAnchor = cell; selApply(cell, cell); }  // ... and this one the first
+        else if (e.shiftKey && selAnchor) selApply(selAnchor, cell); else { TN.range = 0; selAnchor = cell; selApply(cell, cell); }
+        return;
+      }
+      if (!th) return; TN.range = 0;
+      if (th.classList.contains('corner')) { selAnchor = { r: 0, c: 0 }; selApply(selAnchor, { r: g.rc - 1, c: g.cc - 1 }); }
+      else if (th.parentNode.parentNode.tagName === 'THEAD') { const c = th.cellIndex - 1; selAnchor = { r: 0, c: e.shiftKey && selAnchor ? selAnchor.c : c }; selApply(selAnchor, { r: g.rc - 1, c }); }
+      else { const r = th.parentNode.rowIndex - 1; selAnchor = { r: e.shiftKey && selAnchor ? selAnchor.r : r, c: 0 }; selApply(selAnchor, { r, c: g.cc - 1 }); }
     });
   }
-  addEventListener('pointerup', () => { if (selDrag) { selDrag = false; if (TN.proT) { const g = geom(TN.proT); updateSelInfo(g, compileEq(g.eq)); } } });
+  function placeHandle(g, b) {
+    const h = $('prHandle'); if (!h) return; g = g || curG(); if (b === undefined) b = g ? selBounds(g) : null;
+    const grid = $('prGrid');
+    if (!g || !b || $('prWrap').hidden || $('prCmp').checked || !grid.tBodies.length || g.rc * g.cc < 2) { h.hidden = true; return; }
+    const tr = grid.tBodies[0].rows[b.r1], td = tr && tr.cells[b.c1 + 1]; if (!td) { h.hidden = true; return; }
+    const wrap = $('prWrap'), wr = wrap.getBoundingClientRect(), cr = td.getBoundingClientRect();
+    h.style.left = Math.round(cr.right - wr.left - wrap.clientLeft + wrap.scrollLeft) + 'px'; h.style.top = Math.round(cr.bottom - wr.top - wrap.clientTop + wrap.scrollTop) + 'px'; h.hidden = false;
+  }
+  // the dock's info line: where the selection is (RPM / TPS of its rows and columns), its values, what they were
   function updateSelInfo(g, eq) {
-    const n = TN.sel.size; if (!n) { $('prSel').textContent = 'ยังไม่ได้เลือกช่อง'; return; }
-    let mn = Infinity, mx = -Infinity, sum = 0; TN.sel.forEach(k => { const r = Math.floor(k / g.cc), c = k % g.cc, v = eq.fwd(rawAt(TN.work, g, coff(g, r, c))); mn = Math.min(mn, v); mx = Math.max(mx, v); sum += v; });
-    $('prSel').textContent = 'เลือก ' + n + ' ช่อง · ต่ำ ' + tnFmt(mn) + ' / สูง ' + tnFmt(mx) + ' / เฉลี่ย ' + tnFmt(sum / n);
+    g = g || curG(); if (!g) return; eq = eq || compileEq(g.eq);
+    const n = TN.sel.size, el = $('prSel'), cmp = $('prCmp').checked, b = selBounds(g), grid = $('prGrid');
+    $('prDock').classList.toggle('idle', !n || cmp); $('prUndo').disabled = !TN.undo.length;
+    grid.querySelectorAll('th.hl').forEach(x => x.classList.remove('hl'));
+    if (b && grid.tHead && grid.tBodies.length) {
+      for (let c = b.c0; c <= b.c1; c++) { const th = grid.tHead.rows[0].cells[c + 1]; if (th) th.classList.add('hl'); }
+      for (let r = b.r0; r <= b.r1; r++) { const tr = grid.tBodies[0].rows[r]; if (tr) tr.cells[0].classList.add('hl'); }
+    }
+    placeHandle(g, b); $('prRange').classList.toggle('on', !!TN.range);
+    if (cmp) { el.innerHTML = 'กำลังดู <b>ไฟล์เดิม</b> · ปิด “เทียบไฟล์เดิม” ก่อนแก้ค่า'; return; }
+    if (TN.range) { el.innerHTML = '<b>เลือกช่วง</b> · แตะช่อง' + (TN.range === 2 ? 'แรก' : 'สุดท้าย') + 'ของช่วง' + (TN.range === 1 ? ' <span class="h-long">(เลื่อนตารางไปหาได้)</span>' : ''); return; }
+    if (!n) { el.innerHTML = '<span class="h-long"><b>แตะช่อง</b>เพื่อเลือก · ลากจุด ● หรือกดค้างแล้วลาก = หลายช่อง · แตะหัวแถว/คอลัมน์ = ทั้งแถว</span><span class="h-short"><b>แตะช่อง</b>เพื่อเลือก · ลากจุด ● = หลายช่อง</span>'; return; }
+    let mn = Infinity, mx = -Infinity, sum = 0, osum = 0;
+    TN.sel.forEach(k => { const o = coff(g, Math.floor(k / g.cc), k % g.cc), v = eq.fwd(rawAt(TN.work, g, o)); if (v < mn) mn = v; if (v > mx) mx = v; sum += v; osum += eq.fwd(rawAt(TN.orig, g, o)); });
+    const t = TN.proT, xs = axisVals(t, 'x'), ys = axisVals(t, 'y'), two = g.rc > 1 && g.cc > 1;
+    const span = (a, i0, i1) => escH(axLab(a[i0])) + (i1 !== i0 ? '–' + escH(axLab(a[i1])) : ''), idx = (i0, i1) => (i0 + 1) + (i1 !== i0 ? '–' + (i1 + 1) : '');
+    const where = [];
+    if (g.rc > 1) where.push(ys ? (two ? escH(axName(t, 'y', 'RPM')) + ' ' : '') + '<b>' + span(ys, b.r0, b.r1) + '</b>' : 'แถว <b>' + idx(b.r0, b.r1) + '</b>');
+    if (g.cc > 1) where.push(xs ? (two ? escH(axName(t, 'x', 'TPS')) + ' ' : '') + '<b>' + span(xs, b.c0, b.c1) + '</b>' : 'ช่อง <b>' + idx(b.c0, b.c1) + '</b>');
+    const val = n === 1 ? 'ค่า <b>' + tnFmt(mn) + '</b>' : n + ' ช่อง <b>' + tnFmt(mn) + '–' + tnFmt(mx) + '</b>';
+    const d = sum - osum, was = Math.abs(d) > 1e-9 ? ' · เดิม ' + tnFmt(osum / n) + (Math.abs(osum) > 1e-9 ? ' (' + (d > 0 ? '+' : '') + (100 * d / Math.abs(osum)).toFixed(1) + '%)' : '') : '';
+    el.innerHTML = (where.length ? where.join(' · ') + ' · ' : '') + val + was;
   }
   function pushUndo() { TN.undo.push(TN.work.slice()); if (TN.undo.length > 12) TN.undo.shift(); }
   function applyAdj(v) {
-    if (!TN.proT || !TN.sel.size || isNaN(v)) return; pushUndo();
-    const g = geom(TN.proT), eq = compileEq(g.eq);
-    TN.sel.forEach(k => { const r = Math.floor(k / g.cc), c = k % g.cc, o = coff(g, r, c);
-      if (TN.adj === 'pct') setRaw(TN.work, g, o, rawAt(TN.work, g, o) * (1 + v / 100));
-      else if (TN.adj === 'add') setRaw(TN.work, g, o, eq.inv(eq.fwd(rawAt(TN.work, g, o)) + v));
-      else setRaw(TN.work, g, o, eq.inv(v));
+    if (!TN.proT) return;
+    if (isNaN(v)) { toast('พิมพ์ตัวเลขก่อน'); return; }
+    if ($('prCmp').checked) { toast('กำลังดูไฟล์เดิม — ปิด "เทียบไฟล์เดิม" ก่อนแก้ค่า'); return; }
+    if (!TN.sel.size) { toast('แตะเลือกช่องในตารางก่อน'); return; }
+    pushUndo();
+    const g = geom(TN.proT), eq = compileEq(g.eq), sh = TN.shadow, lim = rawLim(g);
+    const offs = Math.abs(eq.fwd(0)) > 1e-9;                                             // equation with an offset (ignition, temperature): % must act on the value shown, not on the raw count
+    let moved = 0, hit = 0;
+    TN.sel.forEach(k => { const o = coff(g, Math.floor(k / g.cc), k % g.cc), cur = rawAt(TN.work, g, o);
+      const base = sh.has(o) && clampRaw(g, sh.get(o)) === cur ? sh.get(o) : cur;        // the fraction a coarse cell could not store is carried, so +1 % five times really adds up to +5 %
+      let nv = TN.adj === 'pct' ? (offs ? eq.inv(eq.fwd(base) * (1 + v / 100)) : base * (1 + v / 100)) : TN.adj === 'add' ? eq.inv(eq.fwd(base) + v) : eq.inv(v);
+      if (!isFinite(nv)) return;
+      if (nv < lim[0] - 0.5 || nv > lim[1] + 0.5) { hit++; nv = Math.max(lim[0], Math.min(lim[1], nv)); }
+      sh.set(o, nv); const cl = clampRaw(g, nv); if (cl !== cur) { setRaw(TN.work, g, o, cl); moved++; }
     });
-    renderGrid(); refreshEdits();
+    if (!moved) TN.undo.pop();
+    paintCells(g, eq); refreshEdits();
+    if (hit) toast('มี ' + hit + ' ช่องชนขีดจำกัดของตารางนี้ (' + tnFmt(Math.min(eq.fwd(lim[0]), eq.fwd(lim[1]))) + ' ถึง ' + tnFmt(Math.max(eq.fwd(lim[0]), eq.fwd(lim[1]))) + ')');
+    else if (!moved && TN.adj !== 'set') toast('ยังไม่ถึง 1 ขั้นของตารางนี้ — กดซ้ำได้ ระบบสะสมให้');
   }
 
   // ---------- own file ----------
   async function onOwnBin(ev) { const f = ev.target.files && ev.target.files[0]; if (!f) return; TN.orig = new Uint8Array(await f.arrayBuffer()); TN.work = TN.orig.slice(); TN._ownName = f.name.replace(/\.bin$/i, ''); $('tnOwnMsg').hidden = false; $('tnOwnMsg').textContent = 'โหลด BIN แล้ว (' + Math.round(f.size / 1024) + 'K) — เลือกไฟล์ .xdf ของรุ่นนี้ด้วย'; $('tnXdf').click(); }
   async function onOwnXdf(ev) { const f = ev.target.files && ev.target.files[0]; if (!f || !TN.orig) { $('tnOwnMsg').hidden = false; $('tnOwnMsg').textContent = 'เลือก .bin ก่อน แล้วค่อยเลือก .xdf'; return; }
     try { TN.xdf = parseXdf(await f.text()); } catch (e) { $('tnOwnMsg').hidden = false; $('tnOwnMsg').textContent = 'อ่าน XDF ไม่ได้ (อาจเป็นไฟล์ล็อกรหัส): ' + e.message; return; }
-    TN.model = { code: TN._ownName || 'ไฟล์ของคุณ', name: 'เปิดเอง', sizeKb: Math.round(TN.orig.length / 1024) }; TN.undo = []; TN.proT = null; TN.sideView = 'tree';
+    TN.model = { code: TN._ownName || 'ไฟล์ของคุณ', name: 'เปิดเอง', sizeKb: Math.round(TN.orig.length / 1024) }; TN.undo = []; TN.shadow.clear(); TN.sel.clear(); TN.proT = null; TN.sideView = 'tree';
     document.querySelectorAll('#tnLib .tn-m').forEach(x => x.classList.remove('on')); libFold(false); $('tnGrid').classList.remove('picking'); $('tnOwnMsg').hidden = false; $('tnOwnMsg').textContent = 'พร้อมแก้ไข'; afterLoad();
   }
 
@@ -3422,7 +3689,7 @@ function shDetectECU(bin) {
   function restoreDraft() {
     const d = getDraft(); if (!d || !TN.orig || d.size !== TN.orig.length) return;
     const u = b64u8(d.data); if (u.length !== TN.work.length) return;
-    pushUndo(); TN.work.set(u); if (TN.mode === 'pro') renderGrid(); else buildEasy(); refreshEdits(); toast('กู้ร่างที่บันทึกไว้แล้ว');
+    pushUndo(); TN.shadow.clear(); TN.work.set(u); if (TN.mode === 'pro') renderGrid(); else buildEasy(); refreshEdits(); toast('กู้ร่างที่บันทึกไว้แล้ว');
   }
   // ---- view toggle: table / 3D ----
   let view3d = false;
@@ -3512,7 +3779,7 @@ function shDetectECU(bin) {
   function toggleRT() { rtOn = !rtOn; $('prRT').classList.toggle('on', rtOn); if (!rtOn) { rtHide(); lastRC = -1; } else if (!S.live || S.live.rpm == null) toast('เปิดเรียลไทม์แล้ว — ต่อบลูทูธเกจเพื่อให้เคอร์เซอร์วิ่ง'); }
   function rtCell() {
     if (!TN.proT || !S.live || S.live.rpm == null) return null;
-    const xs = axisVals(TN.proT, 'x'), ys = axisVals(TN.proT, 'y'); if (!xs || !ys) return null;
+    const xs = axisNum(TN.proT, 'x'), ys = axisNum(TN.proT, 'y'); if (!xs || !ys) return null;
     return { r: nearestIdx(ys, S.live.rpm), c: nearestIdx(xs, S.live.tps == null ? 0 : S.live.tps) };
   }
   function rtTick() {
