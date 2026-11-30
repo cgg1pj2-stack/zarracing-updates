@@ -612,6 +612,72 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
   .tn-dock .tn-q { order: var(--o, 0); min-height: 34px; }
   .tn-custom { flex: none; flex-wrap: wrap; } .tn-custom .tn-num { flex: 1 1 0; min-height: 34px; } .tn-custom .tn-dbtn { min-height: 34px; padding: 0 8px; } .tn-custom .tn-apply { flex: 1 1 100%; min-height: 34px; padding: 0; }
 }
+
+/* ---------- file library (คลังไฟล์) ---------- */
+.lb-wrap { display: grid; gap: 10px; max-width: 980px; margin: 0 auto; }
+.lb-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--tile); border: 1.5px solid rgba(var(--acc-rgb), .85); border-radius: 10px; padding: 10px 14px; }
+.lb-bar .tn-head { flex: 1 1 auto; flex-wrap: wrap; }
+.lb-bar .tn-head small { font-family: var(--f-body, inherit); font-style: normal; font-weight: 400; font-size: 13px; letter-spacing: 0; color: var(--muted); }
+.lb-imp { cursor: pointer; padding: 7px 12px; font-size: 14px; }
+.lb-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.lb-tools .tn-search { flex: 1 1 200px; margin: 0; font-size: 16px; }
+.lb-tools .tn-chips { margin: 0; flex: 0 1 auto; }
+.lb-tools .tn-gchip { padding: 7px 12px; }
+.lb-list { display: grid; gap: 8px; }
+.lb-item { border: 1px solid var(--line); border-radius: 9px; background: rgba(6,9,13,.72); min-width: 0; }
+.lb-item.open { border-color: var(--acc); box-shadow: 0 0 12px -4px var(--glow); }
+.lb-row { display: flex; align-items: center; gap: 10px; width: 100%; background: none; border: 0; color: var(--fg); text-align: left; padding: 9px 12px; min-height: 54px; font: inherit; cursor: pointer; }
+.lb-kind { flex: none; font-family: var(--f-num); font-weight: 800; font-style: normal; font-size: 12.5px; padding: 3px 0; width: 50px; text-align: center; border-radius: 5px; border: 1px solid var(--line); color: var(--muted); }
+.lb-kind.k-tune { color: var(--fg); border-color: rgba(var(--acc-rgb), .8); background: rgba(var(--acc-rgb), .2); }
+.lb-kind.k-dump { color: #46e06a; border-color: #2f7d4e; background: rgba(70,224,106,.09); }
+.lb-main { flex: 1 1 auto; min-width: 0; }
+.lb-main b { display: block; font-family: var(--f-num); font-weight: 800; font-size: 15.5px; line-height: 1.25; word-break: break-all; }
+.lb-main small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.lb-row u { text-decoration: none; color: var(--muted); flex: none; font-size: 13px; transition: transform .15s; }
+.lb-item.open .lb-row u { transform: rotate(180deg); }
+.lb-body { padding: 0 12px 12px; display: grid; gap: 8px; }
+.lb-info { color: #c9d2e0; font-size: 12.5px; line-height: 1.65; word-break: break-word; }
+.lb-info b { font-family: var(--f-num); font-weight: 700; color: var(--fg); }
+.lb-info .warn { color: var(--amber); }
+.lb-acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 8px; }
+.lb-act { min-height: 42px; border-radius: 8px; border: 1px solid rgba(var(--acc-rgb), .6); background: rgba(var(--acc-rgb), .08); color: var(--fg); font: inherit; font-size: 14px; padding: 6px 8px; cursor: pointer; }
+.lb-act.main { background: rgba(var(--acc-rgb), .24); border-color: var(--acc); font-weight: 700; }
+.lb-act.danger { border-color: #8a2b2b; color: #ff9aa0; background: rgba(255,42,47,.07); }
+.lb-act.arm { background: rgba(255,42,47,.3); color: #fff; }
+.lb-act:disabled { opacity: .42; cursor: default; }
+.lb-pick { display: grid; gap: 6px; padding: 8px 10px; border: 1px dashed rgba(var(--acc-rgb), .6); border-radius: 8px; font-size: 13px; color: var(--muted); }
+.lb-pick .lb-act { text-align: left; padding: 6px 10px; }
+.lb-edit { display: flex; gap: 8px; flex-wrap: wrap; }
+.lb-edit input { flex: 1 1 160px; min-width: 0; background: rgba(4,6,9,.95); border: 1px solid var(--acc); border-radius: 8px; color: var(--fg); padding: 8px 10px; font: inherit; font-size: 16px; }
+.lb-edit .lb-act { flex: 0 0 auto; min-width: 76px; }
+.lb-empty { padding: 22px 14px; text-align: center; color: var(--muted); font-size: 14px; line-height: 1.7; border: 1px dashed var(--line); border-radius: 9px; }
+.lb-empty b { color: var(--fg); }
+.lb-note { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.6; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: rgba(10,12,16,.6); }
+.lb-note b { color: var(--fg); font-weight: 600; }
+.rd-tip { margin: 0; padding: 10px 14px; border: 1px solid rgba(var(--acc-rgb), .5); border-left: 3px solid var(--acc); border-radius: 8px; background: rgba(var(--acc-rgb), .07); color: var(--fg); font-size: 13.5px; line-height: 1.65; }
+.rd-tip b { font-weight: 700; }
+/* links into the library from the other pages */
+.fl-fromlib { margin-top: -4px; margin-bottom: 12px; }
+button.tn-own { width: 100%; background: none; text-align: left; font: inherit; font-size: 13px; cursor: pointer; }
+.rd-lib { flex: 1 1 100%; border: 0; background: none; padding: 2px 0 0; color: #46e06a; font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.rd-lib:empty { display: none; }
+.rd-lib.bad { color: var(--amber); }
+#bReadSave[hidden] ~ .rd-lib { display: none; }
+/* "name it" sheet: sits at the top so the phone keyboard does not cover it */
+.lb-ask { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 40; display: flex; align-items: flex-start; justify-content: center; background: rgba(0,0,0,.66);
+  padding: max(14px, env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) 14px max(14px, env(safe-area-inset-left, 0px)); overflow-y: auto; }
+.lb-ask[hidden] { display: none; }
+.lb-askbox { width: 100%; max-width: 520px; margin-top: 6vh; background: #0a0e14; border: 1.5px solid var(--acc); border-radius: 12px; padding: 14px; display: grid; gap: 10px; box-shadow: 0 16px 40px -10px #000, 0 0 20px -6px var(--glow); }
+.lb-askbox > b { font-family: var(--f-num); font-style: italic; font-weight: 800; font-size: 18px; letter-spacing: .5px; }
+.lb-askrow { display: flex; align-items: center; gap: 6px; }
+.lb-askrow input { flex: 1 1 0; min-width: 0; background: rgba(4,6,9,.95); border: 1px solid var(--line); border-radius: 8px; color: var(--fg); padding: 10px; font: inherit; font-size: 16px; }
+.lb-askrow input:focus { border-color: var(--acc); outline: none; }
+.lb-askrow span { color: var(--muted); font-family: var(--f-num); flex: none; }
+.lb-askbtns { display: flex; gap: 8px; flex-wrap: wrap; }
+.lb-askbtns .lb-act { flex: 1 1 130px; }
+.lb-askbtns #lbAskNo { flex: 0 1 90px; border-color: var(--line); background: none; color: var(--muted); }
+.lb-askbox small { color: var(--muted); font-size: 12.5px; line-height: 1.55; }
+@media (max-height: 560px) and (orientation: landscape) { .lb-askbox { margin-top: 0; padding: 10px 12px; gap: 7px; } .lb-askbox small { display: none; } }
 </style>
 </head>
 <body>
@@ -621,7 +687,7 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
 <div class="app">
   <header class="bar">
     <div class="logo"><b>ZAR</b> RACING</div>
-    <span class="ver" id="appVer">v59</span>
+    <span class="ver" id="appVer">v60</span>
     <div class="chips">
       <span class="chip bad" id="cBle"><span class="dot"></span><span>BT OFF</span></span>
       <span class="chip" id="cEcu"><span class="dot"></span><span>ECU</span></span>
@@ -669,6 +735,7 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
       <button class="tab" role="tab" id="tTune" aria-selected="false" type="button">จูน</button>
       <button class="tab" role="tab" id="tRemap" aria-selected="false" type="button">อัดรีแมพ</button>
       <button class="tab" role="tab" id="tRead" aria-selected="false" type="button">ดูดไฟล์</button>
+      <button class="tab" role="tab" id="tFiles" aria-selected="false" type="button">คลังไฟล์</button>
       <button class="tab" role="tab" id="tDtc" aria-selected="false" type="button">เช็คโค๊ด</button>
       <button class="tab" role="tab" id="tSmk" aria-selected="false" type="button">SMART KEY</button>
     </div>
@@ -770,6 +837,7 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
             <label class="tn-own" for="tnBin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>เปิดไฟล์เอง (.bin + .xdf)</label>
             <input type="file" id="tnBin" accept=".bin" hidden>
             <input type="file" id="tnXdf" accept=".xdf" hidden>
+            <button class="tn-own" id="tnFromLib" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>เปิดจากคลังไฟล์ (ไฟล์ที่บันทึก / ดูดไว้)</button>
             <div class="tn-ownmsg" id="tnOwnMsg" hidden></div>
           </div>
           <div id="tnTreePanel" hidden>
@@ -883,6 +951,7 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
           <div class="fl-head"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>FLASH CONTROL</div>
           <label class="fl-file" for="rFile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span id="rFileName">เลือกไฟล์ .bin</span></label>
           <input type="file" id="rFile" accept=".bin,application/octet-stream" hidden>
+          <button class="fl-readbtn fl-fromlib" id="bFromLib" type="button">📁 เลือกจากคลังไฟล์</button>
           <div class="fl-modes" id="rModes">
             <div class="fl-mode" data-m="K"><i class="r"></i><div><b>Fast Keihin</b><small>กล่อง Keihin · ตรวจอัตโนมัติ</small></div></div>
             <div class="fl-mode" data-m="S"><i class="r"></i><div><b>Fast Shindengen</b><small>กล่อง Shindengen · คำนวณ KEY อัตโนมัติ</small></div></div>
@@ -922,6 +991,7 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
         <span class="fl-sub2">อ่านไฟล์เดิมจากกล่องผ่านเกจ · อ่านอย่างเดียว ไม่เขียนทับ</span>
         <span class="fl-link" id="rdKline"><i class="d"></i><b>ยังไม่เชื่อม</b></span>
       </div>
+      <p class="rd-tip" id="rdTip">💡 <b>รีแมพไม่จำเป็นต้องดูดไฟล์ทุกครั้ง</b> — ดูดเฉพาะคันที่จูนมาดีแล้วและอยากแก้บางย่าน · ถ้าคันที่จูนมาแล้วอาการไม่ดี แนะนำให้<b>เปิดไฟล์เดิมแล้วจูนใหม่</b> (หน้า “จูน” → เลือกรุ่นจากคลังรุ่น)</p>
       <div class="fl-grid">
         <div class="fl-panel">
           <div class="fl-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>เลือกชนิดกล่อง</div>
@@ -940,7 +1010,7 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
             <li>กด <b>เริ่มดูดไฟล์</b></li>
             <li><b>ดับกุญแจ รอ 3 วินาที แล้วเปิดใหม่</b> 1 ครั้ง — เกจจะเริ่มอ่านเองทันทีที่ไฟเข้า</li>
             <li>รอ 2 ช่วง: เกจอ่านจากกล่อง (48KB ราว 5 นาที) แล้วส่งไฟล์เข้ามือถือ — ห้ามดับกุญแจ ห้ามปิดแอป</li>
-            <li>ขึ้นเสร็จแล้วกด <b>บันทึกไฟล์ .bin</b> · ก่อนสตาร์ทรถให้ดับ-เปิดกุญแจอีก 1 ครั้ง</li>
+            <li>ขึ้นเสร็จ ไฟล์จะเข้า <b>คลังไฟล์</b> เอง · กด <b>บันทึกไฟล์ .bin</b> ถ้าจะเก็บสำเนาไว้นอกแอป · ก่อนสตาร์ทรถให้ดับ-เปิดกุญแจอีก 1 ครั้ง</li>
           </ol>
           <button class="btn fl-flash" id="bRead" type="button" disabled><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 16l-5-5h3V4h4v7h3z"/><path d="M4 18h16v2H4z"/></svg><span id="rdLbl">เริ่มดูดไฟล์</span></button>
           <div class="meter rbar"><i id="rdBar"></i></div>
@@ -948,6 +1018,7 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
           <div class="rd-actions">
             <button class="fl-readbtn" id="bReadSave" type="button" hidden>💾 บันทึกไฟล์ .bin</button>
             <button class="fl-readbtn dtc-clear" id="bReadAbort" type="button" hidden>ยกเลิก</button>
+            <button class="rd-lib" id="rdLib" type="button"></button>
           </div>
           <pre id="rdTrace" class="rtrace" hidden></pre>
           <div class="rd-actions">
@@ -961,6 +1032,21 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
         <span>📊 ความคืบหน้า <b id="rdPct">0%</b></span>
       </div>
       <p class="rwarn">ℹ️ การดูดไฟล์เป็นการอ่านอย่างเดียว ไม่แก้ไขข้อมูลในกล่อง · 256/384KB ใช้เวลานาน (หลายนาที) ห้ามดับกุญแจระหว่างอ่าน</p>
+    </div>
+  </section>
+  <section id="vFiles" hidden>
+    <div class="lb-wrap">
+      <div class="lb-bar">
+        <div class="tn-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>คลังไฟล์<small id="lbCount"></small></div>
+        <label class="btn lb-imp" for="lbImport">＋ นำเข้า .bin</label>
+        <input type="file" id="lbImport" accept=".bin,application/octet-stream" multiple hidden>
+      </div>
+      <div class="lb-tools">
+        <input class="tn-search" id="lbSearch" type="search" placeholder="ค้นชื่อไฟล์ / รหัสกล่อง" autocomplete="off" spellcheck="false">
+        <div class="tn-chips" id="lbChips"><button type="button" class="tn-gchip on" data-k="">ทั้งหมด</button><button type="button" class="tn-gchip" data-k="tune">ไฟล์จูน</button><button type="button" class="tn-gchip" data-k="dump">ไฟล์ดูด</button><button type="button" class="tn-gchip" data-k="file">นำเข้า</button></div>
+      </div>
+      <div class="lb-list" id="lbList"></div>
+      <p class="lb-note">ไฟล์ในคลังเก็บอยู่ใน<b>แอป/เบราว์เซอร์ของเครื่องนี้เท่านั้น</b> ไม่ได้ขึ้นคลาวด์ — ล้างข้อมูลเว็บ ลบแอป หรือเปลี่ยนเครื่อง ไฟล์จะหาย · ไฟล์สำคัญ (เช่น ไฟล์เดิมของรถลูกค้า) กด <b>ส่งออก</b> เก็บสำเนาไว้นอกแอปด้วย</p>
     </div>
   </section>
   <section id="vDtc" hidden>
@@ -1042,6 +1128,15 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
     </div>
   </section>
 
+</div>
+
+<div class="lb-ask" id="lbAsk" hidden>
+  <div class="lb-askbox" role="dialog" aria-modal="true" aria-labelledby="lbAskT">
+    <b id="lbAskT">ตั้งชื่อไฟล์</b>
+    <div class="lb-askrow"><input id="lbAskName" type="text" maxlength="80" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="ชื่อไฟล์"><span>.bin</span></div>
+    <div class="lb-askbtns"><button class="lb-act" id="lbAskNo" type="button">ยกเลิก</button><button class="lb-act main" id="lbAskKeep" type="button">💾 เก็บเข้าคลังไฟล์</button><button class="lb-act" id="lbAskOut" type="button">เก็บ + ส่งออกไฟล์</button></div>
+    <small id="lbAskHint"></small>
+  </div>
 </div>
 
 <script>
@@ -2408,7 +2503,7 @@ function shDetectECU(bin) {
     RD.name = 'ZAR_dump_' + kb + 'KB_' + (part ? part.replace(/^38770-/, '') + '_' : '') + crcHex + '_' + ts + '.bin';
     RD.done = true;
     rdBar(100); $('rdGot').textContent = kb + ' KB';
-    $('bReadSave').hidden = false;
+    $('bReadSave').hidden = false; libKeepDump(note);          // into the file library straight away: the copy in this page is gone with the next reload
     rdEnd('✅ ดูดไฟล์เสร็จ' + (RD.crc !== null ? ' ตรวจแล้วตรงกับในเกจทุกไบต์' : '') + ' (CRC ' + crcHex + ')' + note + ' — กดบันทึกไฟล์ .bin · ก่อนสตาร์ทรถให้ดับ-เปิดกุญแจ 1 ครั้ง');
   }
   function rdOnProgress(u8) {
@@ -2467,13 +2562,9 @@ function shDetectECU(bin) {
     if (Date.now() - RD.statAt < 15000) { RD.quiet = 0; return; }
     if (++RD.quiet >= 3) rdEnd('⚠️ เกจไม่ได้อยู่ในโหมดดูดไฟล์แล้ว (หมดเวลา ถูกยกเลิก หรือเกจเปิดใหม่) — กดเริ่มดูดใหม่อีกครั้ง');
   }, 2000);
-  function rdSave() {
+  function rdSave() {                                      // a copy outside the app (the read itself is already in the file library)
     if (!RD.buf || !RD.done) return;
-    const name = RD.name || ('ZAR_dump_' + (RD.size / 1024) + 'KB.bin');
-    const blob = new Blob([RD.buf], { type: 'application/octet-stream' });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
-    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-    toast('บันทึก ' + name);
+    exportBin(RD.buf, RD.name || ('ZAR_dump_' + (RD.size / 1024) + 'KB.bin'));
   }
   // Cancel takes two taps: it sits among other buttons, and one stray tap must not end a 5-minute read
   let rdCancelT = 0;
@@ -3071,7 +3162,7 @@ function shDetectECU(bin) {
     try { if (!document.fullscreenElement) { await document.documentElement.requestFullscreen(); try { await screen.orientation.lock('landscape'); } catch (e) {} } else await document.exitFullscreen(); } catch (e) {}
   });
   function show(tab) {
-    const v = { gauge: 'vGauge', drag: 'vDrag', log: 'vLog', tune: 'vTune', remap: 'vRemap', read: 'vRead', dtc: 'vDtc', smk: 'vSmk' }, t = { gauge: 'tGauge', drag: 'tDrag', log: 'tLog', tune: 'tTune', remap: 'tRemap', read: 'tRead', dtc: 'tDtc', smk: 'tSmk' };
+    const v = { gauge: 'vGauge', drag: 'vDrag', log: 'vLog', tune: 'vTune', remap: 'vRemap', read: 'vRead', files: 'vFiles', dtc: 'vDtc', smk: 'vSmk' }, t = { gauge: 'tGauge', drag: 'tDrag', log: 'tLog', tune: 'tTune', remap: 'tRemap', read: 'tRead', files: 'tFiles', dtc: 'tDtc', smk: 'tSmk' };
     if (!v[tab]) tab = 'gauge';
     for (const k in v) { $(v[k]).hidden = k !== tab; $(t[k]).setAttribute('aria-selected', k === tab); }
     store.set('zar.tab', tab);
@@ -3081,6 +3172,7 @@ function shDetectECU(bin) {
     if (tab === 'dtc' && typeof dtcRender === 'function') dtcRender();
     if (tab === 'smk') skSetState();
     if (tab === 'tune' && window.tuneInit) window.tuneInit();
+    if (tab === 'files' && window.filesInit) window.filesInit();
   }
   $('tGauge').addEventListener('click', () => show('gauge'));
   $('tDrag').addEventListener('click', () => show('drag'));
@@ -3088,6 +3180,7 @@ function shDetectECU(bin) {
   $('tTune').addEventListener('click', () => show('tune'));
   $('tRemap').addEventListener('click', () => show('remap'));
   $('tRead').addEventListener('click', () => show('read'));
+  $('tFiles').addEventListener('click', () => show('files'));
   $('tDtc').addEventListener('click', () => show('dtc'));
   $('tSmk').addEventListener('click', () => show('smk'));
   show(store.get('zar.tab', 'gauge'));
@@ -3095,7 +3188,7 @@ function shDetectECU(bin) {
   setTheme(store.get('zar.theme', 0));
   rmSetFile();                                            // hide the file rows until a .bin is picked
   histRender();                                           // paint the flash history
-  try { $('appVer').textContent = 'v59'; } catch (e) {}
+  try { $('appVer').textContent = 'v60'; } catch (e) {}
   syncGpsSource();
   (function loop() { drawTach(); requestAnimationFrame(loop); })();
   paintTiles(); paintDrag(); paintDragLive();
@@ -3153,9 +3246,9 @@ function shDetectECU(bin) {
     fuelT: null, ignT: null, revTs: [], proT: null, sel: new Set(), adj: 'pct', undo: [], ez: null, _ownName: '', sideView: 'lib', shadow: new Map(), custom: false, steps: [1, 2, 5], range: 0 };
   const GRP = { gear: 'เกียร์', auto: 'ออโต้', crf: 'CRF' };
   // model list embedded so the library shows instantly — no network wait (BIN/XDF still load when a model is picked)
-  const LIB_MANIFEST = {"rev":2,"models":[{"code":"KWW-642","name":"Wave 110i (48K) KWW-642","group":"gear","sizeKb":48,"bin":"lib/KWW-642/base.bin","xdf":"lib/KWW-642/def.xdf"},{"code":"KWW-643","name":"Wave 110i (48K) KWW-643","group":"gear","sizeKb":48,"bin":"lib/KWW-643/base.bin","xdf":"lib/KWW-643/def.xdf"},{"code":"K03-T61","name":"Wave 110i 2014 (48K)","group":"gear","sizeKb":48,"bin":"lib/K03-T61/base.bin","xdf":"lib/K03-T61/def.xdf"},{"code":"K03-H01","name":"Wave 110i 2014-2017","group":"gear","sizeKb":64,"bin":"lib/K03-H01/base.bin","xdf":"lib/K03-H01/def.xdf"},{"code":"K58-T81","name":"Wave 110i 2017-2018","group":"gear","sizeKb":64,"bin":"lib/K58-T81/base.bin","xdf":"lib/K58-T81/def.xdf"},{"code":"K58-TC0","name":"Wave 110i LED 2019","group":"gear","sizeKb":64,"bin":"lib/K58-TC0/base.bin","xdf":"lib/K58-TC0/def.xdf"},{"code":"K58-TC2","name":"Wave 110i LED 2020","group":"gear","sizeKb":64,"bin":"lib/K58-TC2/base.bin","xdf":"lib/K58-TC2/def.xdf"},{"code":"K58M-TC1","name":"Wave 110i (64K) K58M-TC1","group":"gear","sizeKb":64,"bin":"lib/K58M-TC1/base.bin","xdf":"lib/K58M-TC1/def.xdf"},{"code":"K2J-T01","name":"Wave 110i LED 2021-2022","group":"gear","sizeKb":64,"bin":"lib/K2J-T01/base.bin","xdf":"lib/K2J-T01/def.xdf"},{"code":"K2J-TH1","name":"Wave 110i 2024","group":"gear","sizeKb":64,"bin":"lib/K2J-TH1/base.bin","xdf":"lib/K2J-TH1/def.xdf"},{"code":"KYZ-T03","name":"Wave 125i 2012 (48K)","group":"gear","sizeKb":48,"bin":"lib/KYZ-T03/base.bin","xdf":"lib/KYZ-T03/def.xdf"},{"code":"KYZ-T41","name":"Wave 125i (64K) KYZ-T41","group":"gear","sizeKb":64,"bin":"lib/KYZ-T41/base.bin","xdf":"lib/KYZ-T41/def.xdf"},{"code":"K73-T32","name":"Wave 125i 2017","group":"gear","sizeKb":64,"bin":"lib/K73-T32/base.bin","xdf":"lib/K73-T32/def.xdf"},{"code":"K73-M62","name":"Wave 125i LED 2019","group":"gear","sizeKb":64,"bin":"lib/K73-M62/base.bin","xdf":"lib/K73-M62/def.xdf"},{"code":"K73-TC2","name":"Wave 125i LED","group":"gear","sizeKb":64,"bin":"lib/K73-TC2/base.bin","xdf":"lib/K73-TC2/def.xdf"},{"code":"K3F-T01","name":"Wave 125i LED 2023","group":"gear","sizeKb":64,"bin":"lib/K3F-T01/base.bin","xdf":"lib/K3F-T01/def.xdf"},{"code":"K90-V03","name":"รถนอก","group":"gear","sizeKb":64,"bin":"lib/K90-V03/base.bin","xdf":"lib/K90-V03/def.xdf"},{"code":"KZV-A61","name":"Dream 110i 2017","group":"gear","sizeKb":64,"bin":"lib/KZV-A61/base.bin","xdf":"lib/KZV-A61/def.xdf"},{"code":"K76-T61","name":"Dream 110i LED 2019","group":"gear","sizeKb":64,"bin":"lib/K76-T61/base.bin","xdf":"lib/K76-T61/def.xdf"},{"code":"K1M-T01","name":"Super Cub / Dream 110i 2020-2021","group":"gear","sizeKb":64,"bin":"lib/K1M-T01/base.bin","xdf":"lib/K1M-T01/def.xdf"},{"code":"K26-901","name":"MSX125 2013 (48K)","group":"gear","sizeKb":48,"bin":"lib/K26-901/base.bin","xdf":"lib/K26-901/def.xdf"},{"code":"K26-911","name":"MSX125 2014 (48K)","group":"gear","sizeKb":48,"bin":"lib/K26-911/base.bin","xdf":"lib/K26-911/def.xdf"},{"code":"K26-B02","name":"MSX125 2016","group":"gear","sizeKb":64,"bin":"lib/K26-B02/base.bin","xdf":"lib/K26-B02/def.xdf"},{"code":"K26-B13","name":"MSX125 2017-2019","group":"gear","sizeKb":64,"bin":"lib/K26-B13/base.bin","xdf":"lib/K26-B13/def.xdf"},{"code":"KPP-T03","name":"CBR150R (56K)","group":"gear","sizeKb":56,"bin":"lib/KPP-T03/base.bin","xdf":"lib/KPP-T03/def.xdf"},{"code":"K94-T02","name":"CBR150R / CB150R (96K)","group":"gear","sizeKb":96,"bin":"lib/K94-T02/base.bin","xdf":"lib/K94-T02/def.xdf"},{"code":"KVB-S53","name":"Click 110i (48K)","group":"auto","sizeKb":48,"bin":"lib/KVB-S53/base.bin","xdf":"lib/KVB-S53/def.xdf"},{"code":"KYT-901","name":"Scoopy i (56K)","group":"auto","sizeKb":56,"bin":"lib/KYT-901/base.bin","xdf":"lib/KYT-901/def.xdf"},{"code":"K20J-T21","name":"Zoomer-X 2015-2017","group":"auto","sizeKb":256,"bin":"lib/K20J-T21/base.bin","xdf":"lib/K20J-T21/def.xdf"},{"code":"K60F-T01","name":"Click125i 2014-2015","group":"auto","sizeKb":384,"bin":"lib/K60F-T01/base.bin","xdf":"lib/K60F-T01/def.xdf"},{"code":"K60S-T71","name":"Click125i 2016-2017","group":"auto","sizeKb":384,"bin":"lib/K60S-T71/base.bin","xdf":"lib/K60S-T71/def.xdf"},{"code":"K59K-T11","name":"Click150i 2018-2020","group":"auto","sizeKb":384,"bin":"lib/K59K-T11/base.bin","xdf":"lib/K59K-T11/def.xdf"},{"code":"K36F-T01","name":"PCX150 2014-2015","group":"auto","sizeKb":384,"bin":"lib/K36F-T01/base.bin","xdf":"lib/K36F-T01/def.xdf"},{"code":"K36S-T31","name":"PCX150 2016-2017","group":"auto","sizeKb":384,"bin":"lib/K36S-T31/base.bin","xdf":"lib/K36S-T31/def.xdf"},{"code":"K97F-T01","name":"PCX150 2017-2019","group":"auto","sizeKb":384,"bin":"lib/K97F-T01/base.bin","xdf":"lib/K97F-T01/def.xdf"},{"code":"K0WF-T01","name":"ADV150 2017-2019","group":"auto","sizeKb":384,"bin":"lib/K0WF-T01/base.bin","xdf":"lib/K0WF-T01/def.xdf"},{"code":"K1ZF-T01","name":"PCX160 2020-2021 (T01)","group":"auto","sizeKb":384,"bin":"lib/K1ZF-T01/base.bin","xdf":"lib/K1ZF-T01/def.xdf"},{"code":"K1ZF-T11","name":"PCX160 2020-2021 (T11)","group":"auto","sizeKb":384,"bin":"lib/K1ZF-T11/base.bin","xdf":"lib/K1ZF-T11/def.xdf"},{"code":"K1ZP-T51","name":"PCX160 2023","group":"auto","sizeKb":384,"bin":"lib/K1ZP-T51/base.bin","xdf":"lib/K1ZP-T51/def.xdf"},{"code":"K1ZP-T71","name":"PCX160 2023 ABS","group":"auto","sizeKb":384,"bin":"lib/K1ZP-T71/base.bin","xdf":"lib/K1ZP-T71/def.xdf"},{"code":"K1ZT-TC1","name":"PCX160 2025 ABS","group":"auto","sizeKb":384,"bin":"lib/K1ZT-TC1/base.bin","xdf":"lib/K1ZT-TC1/def.xdf"},{"code":"K1ZT-TF1","name":"PCX160 2025 CBS","group":"auto","sizeKb":384,"bin":"lib/K1ZT-TF1/base.bin","xdf":"lib/K1ZT-TF1/def.xdf"},{"code":"K2TA-T02","name":"Lead 125 4V","group":"auto","sizeKb":256,"bin":"lib/K2TA-T02/base.bin","xdf":"lib/K2TA-T02/def.xdf"},{"code":"K2TG-T21","name":"Lead 125 2025","group":"auto","sizeKb":256,"bin":"lib/K2TG-T21/base.bin","xdf":"lib/K2TG-T21/def.xdf"},{"code":"K3MF-T01","name":"Giorno 125","group":"auto","sizeKb":256,"bin":"lib/K3MF-T01/base.bin","xdf":"lib/K3MF-T01/def.xdf"},{"code":"K1T-T01","name":"CRF (96K) K1T-T01","group":"crf","sizeKb":96,"bin":"lib/K1T-T01/base.bin","xdf":"lib/K1T-T01/def.xdf"},{"code":"KZZJ-J01","name":"CRF (96K) KZZJ-J01","group":"crf","sizeKb":96,"bin":"lib/KZZJ-J01/base.bin","xdf":"lib/KZZJ-J01/def.xdf"},{"code":"K33-951","name":"CBR300F","group":"crf","sizeKb":128,"bin":"lib/K33-951/base.bin","xdf":"lib/K33-951/def.xdf"},{"code":"KZZ-902","name":"CRF250 KZZ-902","group":"crf","sizeKb":128,"bin":"lib/KZZ-902/base.bin","xdf":"lib/KZZ-902/def.xdf"},{"code":"KZZ-903","name":"CRF250 KZZ-903","group":"crf","sizeKb":128,"bin":"lib/KZZ-903/base.bin","xdf":"lib/KZZ-903/def.xdf"},{"code":"KZZ-A22","name":"CRF250 KZZ-A22","group":"crf","sizeKb":128,"bin":"lib/KZZ-A22/base.bin","xdf":"lib/KZZ-A22/def.xdf"}]};
+  const LIB_MANIFEST = {"rev":3,"models":[{"code":"KWW-642","name":"Wave 110i (48K) KWW-642","group":"gear","sizeKb":48,"bin":"lib/KWW-642/base.bin","xdf":"lib/KWW-642/def.xdf"},{"code":"KWW-643","name":"Wave 110i (48K) KWW-643","group":"gear","sizeKb":48,"bin":"lib/KWW-643/base.bin","xdf":"lib/KWW-643/def.xdf","id":"0100CE0D02"},{"code":"K03-T61","name":"Wave 110i 2014 (48K)","group":"gear","sizeKb":48,"bin":"lib/K03-T61/base.bin","xdf":"lib/K03-T61/def.xdf","id":"0101610D01"},{"code":"K03-H01","name":"Wave 110i 2014-2017","group":"gear","sizeKb":64,"bin":"lib/K03-H01/base.bin","xdf":"lib/K03-H01/def.xdf","id":"0101880D01"},{"code":"K58-T81","name":"Wave 110i 2017-2018","group":"gear","sizeKb":64,"bin":"lib/K58-T81/base.bin","xdf":"lib/K58-T81/def.xdf","id":"0102B90D01"},{"code":"K58-TC0","name":"Wave 110i LED 2019","group":"gear","sizeKb":64,"bin":"lib/K58-TC0/base.bin","xdf":"lib/K58-TC0/def.xdf","id":"0102B90D01"},{"code":"K58-TC2","name":"Wave 110i LED 2020","group":"gear","sizeKb":64,"bin":"lib/K58-TC2/base.bin","xdf":"lib/K58-TC2/def.xdf","id":"01034C0D01"},{"code":"K58M-TC1","name":"Wave 110i (64K) K58M-TC1","group":"gear","sizeKb":64,"bin":"lib/K58M-TC1/base.bin","xdf":"lib/K58M-TC1/def.xdf","id":"01034C0D11"},{"code":"K2J-T01","name":"Wave 110i LED 2021-2022","group":"gear","sizeKb":64,"bin":"lib/K2J-T01/base.bin","xdf":"lib/K2J-T01/def.xdf","id":"01040F0D01"},{"code":"K2J-TH1","name":"Wave 110i 2024","group":"gear","sizeKb":64,"bin":"lib/K2J-TH1/base.bin","xdf":"lib/K2J-TH1/def.xdf","id":"0105550D01"},{"code":"KYZ-T03","name":"Wave 125i 2012 (48K)","group":"gear","sizeKb":48,"bin":"lib/KYZ-T03/base.bin","xdf":"lib/KYZ-T03/def.xdf","id":"01010E0D01"},{"code":"KYZ-T41","name":"Wave 125i (64K) KYZ-T41","group":"gear","sizeKb":64,"bin":"lib/KYZ-T41/base.bin","xdf":"lib/KYZ-T41/def.xdf","id":"0101B30D01"},{"code":"K73-T32","name":"Wave 125i 2017","group":"gear","sizeKb":64,"bin":"lib/K73-T32/base.bin","xdf":"lib/K73-T32/def.xdf","id":"0102580D01"},{"code":"K73-M62","name":"Wave 125i LED 2019","group":"gear","sizeKb":64,"bin":"lib/K73-M62/base.bin","xdf":"lib/K73-M62/def.xdf","id":"01034F1801"},{"code":"K73-TC2","name":"Wave 125i LED","group":"gear","sizeKb":64,"bin":"lib/K73-TC2/base.bin","xdf":"lib/K73-TC2/def.xdf","id":"01034F1801"},{"code":"K3F-T01","name":"Wave 125i LED 2023","group":"gear","sizeKb":64,"bin":"lib/K3F-T01/base.bin","xdf":"lib/K3F-T01/def.xdf","id":"01047B0D01"},{"code":"K90-V03","name":"รถนอก","group":"gear","sizeKb":64,"bin":"lib/K90-V03/base.bin","xdf":"lib/K90-V03/def.xdf","id":"0102580D01"},{"code":"KZV-A61","name":"Dream 110i 2017","group":"gear","sizeKb":64,"bin":"lib/KZV-A61/base.bin","xdf":"lib/KZV-A61/def.xdf","id":"0101BA0D01"},{"code":"K76-T61","name":"Dream 110i LED 2019","group":"gear","sizeKb":64,"bin":"lib/K76-T61/base.bin","xdf":"lib/K76-T61/def.xdf","id":"0101880D01"},{"code":"K1M-T01","name":"Super Cub / Dream 110i 2020-2021","group":"gear","sizeKb":64,"bin":"lib/K1M-T01/base.bin","xdf":"lib/K1M-T01/def.xdf","id":"0103FA0D01"},{"code":"K26-901","name":"MSX125 2013 (48K)","group":"gear","sizeKb":48,"bin":"lib/K26-901/base.bin","xdf":"lib/K26-901/def.xdf","id":"0101350D01"},{"code":"K26-911","name":"MSX125 2014 (48K)","group":"gear","sizeKb":48,"bin":"lib/K26-911/base.bin","xdf":"lib/K26-911/def.xdf","id":"0101350D01"},{"code":"K26-B02","name":"MSX125 2016","group":"gear","sizeKb":64,"bin":"lib/K26-B02/base.bin","xdf":"lib/K26-B02/def.xdf","id":"0102130D01"},{"code":"K26-B13","name":"MSX125 2017-2019","group":"gear","sizeKb":64,"bin":"lib/K26-B13/base.bin","xdf":"lib/K26-B13/def.xdf","id":"0102130501"},{"code":"KPP-T03","name":"CBR150R (56K)","group":"gear","sizeKb":56,"bin":"lib/KPP-T03/base.bin","xdf":"lib/KPP-T03/def.xdf","id":"0100C50D02"},{"code":"K94-T02","name":"CBR150R / CB150R (96K)","group":"gear","sizeKb":96,"bin":"lib/K94-T02/base.bin","xdf":"lib/K94-T02/def.xdf","id":"0102A00D01"},{"code":"KVB-S53","name":"Click 110i (48K)","group":"auto","sizeKb":48,"bin":"lib/KVB-S53/base.bin","xdf":"lib/KVB-S53/def.xdf"},{"code":"KYT-901","name":"Scoopy i (56K)","group":"auto","sizeKb":56,"bin":"lib/KYT-901/base.bin","xdf":"lib/KYT-901/def.xdf","id":"0100890D01"},{"code":"K20J-T21","name":"Zoomer-X 2015-2017","group":"auto","sizeKb":256,"bin":"lib/K20J-T21/base.bin","xdf":"lib/K20J-T21/def.xdf","id":"0101FF"},{"code":"K60F-T01","name":"Click125i 2014-2015","group":"auto","sizeKb":384,"bin":"lib/K60F-T01/base.bin","xdf":"lib/K60F-T01/def.xdf","id":"0101D0"},{"code":"K60S-T71","name":"Click125i 2016-2017","group":"auto","sizeKb":384,"bin":"lib/K60S-T71/base.bin","xdf":"lib/K60S-T71/def.xdf","id":"01030A"},{"code":"K59K-T11","name":"Click150i 2018-2020","group":"auto","sizeKb":384,"bin":"lib/K59K-T11/base.bin","xdf":"lib/K59K-T11/def.xdf","id":"010307"},{"code":"K36F-T01","name":"PCX150 2014-2015","group":"auto","sizeKb":384,"bin":"lib/K36F-T01/base.bin","xdf":"lib/K36F-T01/def.xdf","id":"010199"},{"code":"K36S-T31","name":"PCX150 2016-2017","group":"auto","sizeKb":384,"bin":"lib/K36S-T31/base.bin","xdf":"lib/K36S-T31/def.xdf","id":"010218"},{"code":"K97F-T01","name":"PCX150 2017-2019","group":"auto","sizeKb":384,"bin":"lib/K97F-T01/base.bin","xdf":"lib/K97F-T01/def.xdf","id":"010299"},{"code":"K0WF-T01","name":"ADV150 2017-2019","group":"auto","sizeKb":384,"bin":"lib/K0WF-T01/base.bin","xdf":"lib/K0WF-T01/def.xdf","id":"01037C"},{"code":"K1ZF-T01","name":"PCX160 2020-2021 (T01)","group":"auto","sizeKb":384,"bin":"lib/K1ZF-T01/base.bin","xdf":"lib/K1ZF-T01/def.xdf","id":"0103D0"},{"code":"K1ZF-T11","name":"PCX160 2020-2021 (T11)","group":"auto","sizeKb":384,"bin":"lib/K1ZF-T11/base.bin","xdf":"lib/K1ZF-T11/def.xdf","id":"0103CF"},{"code":"K1ZP-T51","name":"PCX160 2023","group":"auto","sizeKb":384,"bin":"lib/K1ZP-T51/base.bin","xdf":"lib/K1ZP-T51/def.xdf","id":"010505"},{"code":"K1ZP-T71","name":"PCX160 2023 ABS","group":"auto","sizeKb":384,"bin":"lib/K1ZP-T71/base.bin","xdf":"lib/K1ZP-T71/def.xdf","id":"010504"},{"code":"K1ZT-TC1","name":"PCX160 2025 ABS","group":"auto","sizeKb":384,"bin":"lib/K1ZT-TC1/base.bin","xdf":"lib/K1ZT-TC1/def.xdf","id":"0105B3"},{"code":"K1ZT-TF1","name":"PCX160 2025 CBS","group":"auto","sizeKb":384,"bin":"lib/K1ZT-TF1/base.bin","xdf":"lib/K1ZT-TF1/def.xdf","id":"0105B4"},{"code":"K2TA-T02","name":"Lead 125 4V","group":"auto","sizeKb":256,"bin":"lib/K2TA-T02/base.bin","xdf":"lib/K2TA-T02/def.xdf","id":"010478"},{"code":"K2TG-T21","name":"Lead 125 2025","group":"auto","sizeKb":256,"bin":"lib/K2TG-T21/base.bin","xdf":"lib/K2TG-T21/def.xdf","id":"010595"},{"code":"K3MF-T01","name":"Giorno 125","group":"auto","sizeKb":256,"bin":"lib/K3MF-T01/base.bin","xdf":"lib/K3MF-T01/def.xdf","id":"01052A"},{"code":"K1T-T01","name":"CRF (96K) K1T-T01","group":"crf","sizeKb":96,"bin":"lib/K1T-T01/base.bin","xdf":"lib/K1T-T01/def.xdf"},{"code":"KZZJ-J01","name":"CRF (96K) KZZJ-J01","group":"crf","sizeKb":96,"bin":"lib/KZZJ-J01/base.bin","xdf":"lib/KZZJ-J01/def.xdf"},{"code":"K33-951","name":"CBR300F","group":"crf","sizeKb":128,"bin":"lib/K33-951/base.bin","xdf":"lib/K33-951/def.xdf"},{"code":"KZZ-902","name":"CRF250 KZZ-902","group":"crf","sizeKb":128,"bin":"lib/KZZ-902/base.bin","xdf":"lib/KZZ-902/def.xdf"},{"code":"KZZ-903","name":"CRF250 KZZ-903","group":"crf","sizeKb":128,"bin":"lib/KZZ-903/base.bin","xdf":"lib/KZZ-903/def.xdf","id":"01011A0D02"},{"code":"KZZ-A22","name":"CRF250 KZZ-A22","group":"crf","sizeKb":128,"bin":"lib/KZZ-A22/base.bin","xdf":"lib/KZZ-A22/def.xdf","id":"01015B0D01"}]};
   let toastT = null;
-  function toast(msg) { let el = $('tnToast'); if (!el) { el = document.createElement('div'); el.id = 'tnToast'; el.className = 'tn-toast'; document.body.appendChild(el); } el.textContent = msg; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2200); }
+  function toast(msg, ms) { let el = $('tnToast'); if (!el) { el = document.createElement('div'); el.id = 'tnToast'; el.className = 'tn-toast'; document.body.appendChild(el); } el.textContent = msg; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms || 2200); }
   // table categories for the XDF-style tree (label, colour, matcher)
   const CATS = [
     { k: 'fuel', name: 'น้ำมัน', c: '#39b6ff', re: /น้ำมัน|Injection|fuel/i },
@@ -3176,7 +3269,7 @@ function shDetectECU(bin) {
     // best-effort refresh in the background so a newer list (if we ship one) is picked up without blocking.
     // "rev" guards the other direction: right after an app update the previous version's offline cache can still
     // answer this request with its older list, which must not replace the one built into this page.
-    fetchTimeout('lib/manifest.json?v=59', 8000).then(r => r.ok ? r.json() : null).then(m => { if (m && m.models && m.models.length && (m.rev || 0) >= LIB_MANIFEST.rev) { TN.man = m; renderLib($('tnSearch') ? $('tnSearch').value : ''); } }).catch(() => {});
+    fetchTimeout('lib/manifest.json?v=60', 8000).then(r => r.ok ? r.json() : null).then(m => { if (m && m.models && m.models.length && (m.rev || 0) >= LIB_MANIFEST.rev) { TN.man = m; renderLib($('tnSearch') ? $('tnSearch').value : ''); } }).catch(() => {});
   }
   window.tuneInit = async function () {
     if (TN.inited) return; TN.inited = true;
@@ -3234,17 +3327,21 @@ function shDetectECU(bin) {
     });
     if (!any) box.innerHTML = '<div class="tn-empty">ไม่พบรุ่นที่ค้นหา</div>';
   }
-  async function loadModel(m) {
-    $('tnModelName').textContent = 'กำลังโหลด ' + m.code + '…'; $('tnModelSub').textContent = m.name;
+  // own = { bytes, name }: a file from the file library takes the place of the model's base file (the model gives the XDF)
+  async function loadModel(m, own) {
+    $('tnModelName').textContent = 'กำลังโหลด ' + m.code + '…'; $('tnModelSub').textContent = own ? own.name : m.name;
     try {
-      const [br, xr] = await Promise.all([fetchTimeout(m.bin, 15000), fetchTimeout(m.xdf, 15000)]);
-      if (!br.ok || !xr.ok) throw new Error('HTTP ' + br.status + '/' + xr.status);
-      const [bb, xx] = await Promise.all([br.arrayBuffer(), xr.text()]);
-      TN.orig = new Uint8Array(bb); TN.work = TN.orig.slice(); TN.xdf = parseXdf(xx); TN.model = m;
-    } catch (e) { $('tnModelName').textContent = 'โหลดรุ่นไม่ได้'; $('tnModelSub').textContent = (e.name === 'AbortError' ? 'เน็ตช้า — แตะรุ่นอีกครั้ง' : e.message); return; }
+      if (own && own.bytes.length !== m.sizeKb * 1024) throw new Error('ขนาดไฟล์ไม่ตรงกับรุ่น ' + m.code);
+      const [br, xr] = await Promise.all([own ? null : fetchTimeout(m.bin, 15000), fetchTimeout(m.xdf, 15000)]);
+      if ((br && !br.ok) || !xr.ok) throw new Error('HTTP ' + (br ? br.status : '-') + '/' + xr.status);
+      const [bb, xx] = await Promise.all([br ? br.arrayBuffer() : null, xr.text()]);
+      const xdf = parseXdf(xx);
+      TN.orig = own ? own.bytes : new Uint8Array(bb); TN.work = TN.orig.slice(); TN.xdf = xdf;
+      TN.model = own ? Object.assign({}, m, { name: 'ไฟล์ ' + own.name, file: own.name }) : m;
+    } catch (e) { $('tnModelName').textContent = 'โหลดรุ่นไม่ได้'; $('tnModelSub').textContent = (e.name === 'AbortError' ? 'เน็ตช้า — แตะรุ่นอีกครั้ง' : e.message); return false; }
     TN.undo = []; TN.shadow.clear(); TN.sel.clear(); TN.proT = null; TN.sideView = 'tree'; afterLoad();
     document.querySelectorAll('#tnLib .tn-m').forEach(x => x.classList.toggle('on', x.querySelector('b').textContent === m.code));
-    libFold(true);
+    libFold(true); return true;
   }
   function is2D(t) { const g = geom(t); return g && g.rc > 1 && g.cc > 1; }
   function afterLoad() {
@@ -3649,7 +3746,10 @@ function shDetectECU(bin) {
   }
 
   // ---------- hand the edited buffer to the existing flash panel ----------
-  function tunedName() { return (TN.model ? TN.model.code : 'zar') + '_tuned.bin'; }
+  function tunedName() {                                   // a file opened from the file library keeps its own name
+    const f = TN.model && TN.model.file ? TN.model.file.replace(/\.bin$/i, '') : '';
+    return (f ? (/_tuned( \(\d+\))?$/i.test(f) ? f : f + '_tuned') : (TN.model ? TN.model.code : 'zar') + '_tuned') + '.bin';
+  }
   function sendToFlash() {
     if (!TN.work) { toast('ยังไม่มีไฟล์ — เลือกรุ่นก่อน'); return; }
     const buf = TN.work.slice();
@@ -3661,33 +3761,40 @@ function shDetectECU(bin) {
     // portrait: make sure the file row/picker is in view
     requestAnimationFrame(() => { const el = $('rFile') ? $('rFile').closest('.fl-panel') || document.querySelector('.fl-file') : null; if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
   }
-  // ---- Save .bin As (download, user names it) ----
+  // ---- Save .bin: named in the page, kept in the file library; "export" also hands it to the phone / computer ----
   function u8b64(u8) { let s = ''; const CH = 0x8000; for (let i = 0; i < u8.length; i += CH) s += String.fromCharCode.apply(null, u8.subarray(i, i + CH)); return btoa(s); }
   function b64u8(b) { const s = atob(b), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
   function saveBin() {
     if (!TN.work) { toast('ยังไม่มีไฟล์ — เลือกรุ่นก่อน'); return; }
     const buf = TN.work.slice(); try { detectBin(buf); } catch (e) {}       // apply the maker checksum, same as flashing
-    let name = prompt('ตั้งชื่อไฟล์ .bin', tunedName());
-    if (name == null) return; name = (name || tunedName()).trim(); if (!/\.bin$/i.test(name)) name += '.bin';
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([buf], { type: 'application/octet-stream' })); a.download = name; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 3000); toast('บันทึกไฟล์ ' + name + ' แล้ว');
+    const extra = { code: TN.model ? TN.model.code : '', base: TN.model ? (TN.model.file || TN.model.name || '') : '', edits: diffBytes() };
+    FL.list().then(l => l, () => null).then(list => {
+      const keep = !!list;                                                  // no storage in this browser (private mode...): export is all there is
+      libAsk({ title: 'บันทึกไฟล์จูน', name: tunedName().replace(/\.bin$/i, ''), keep,
+        hint: keep ? 'เก็บเข้าคลังไฟล์ = เปิดดู ส่งไปอัด หรือแก้ต่อได้ที่แท็บ "คลังไฟล์" · ส่งออกไฟล์ = ' + (IS_IOS ? 'หน้าต่างแชร์ของ iPhone (บันทึกลง "ไฟล์" / ส่งต่อ)' : 'ดาวน์โหลดลงเครื่องด้วย')
+                    : 'เบราว์เซอร์นี้ไม่ให้เก็บไฟล์ไว้ในแอป — ส่งออกเป็นไฟล์ได้อย่างเดียว' }, (typed, how) => {
+        const name = keep ? lbUnique(typed, list) : typed;
+        if (how === 'out' || !keep) exportBin(buf, name);                   // first, while this is still the tap: a share sheet opens only from one
+        if (keep) libAdd(buf, name, 'tune', extra).then(m => { if (how !== 'out') toast('เก็บเข้าคลังไฟล์แล้ว · ' + m.name, 3200); }, () => toast('เก็บเข้าคลังไฟล์ไม่ได้ — ใช้ "ส่งออกไฟล์" แทน', 4200));
+      });
+    });
   }
   // ---- per-model draft (so edits survive closing the app) ----
   function draftKey() { return 'zarTuneDraft'; }
   function saveDraft(silent) {
     if (!TN.work) { toast('ยังไม่มีไฟล์'); return; }
-    try { localStorage.setItem(draftKey(), JSON.stringify({ code: TN.model ? TN.model.code : 'own', size: TN.work.length, data: u8b64(TN.work), t: Date.now() })); }
+    try { localStorage.setItem(draftKey(), JSON.stringify({ code: TN.model ? TN.model.code : 'own', file: (TN.model && TN.model.file) || '', size: TN.work.length, data: u8b64(TN.work), t: Date.now() })); }
     catch (e) { toast('บันทึกร่างไม่ได้ (พื้นที่เต็ม)'); return; }
     updateRestore(); if (!silent) toast('บันทึกแล้ว · ' + (TN.proT ? TN.proT.title : 'ตาราง') + ' · รวมแก้ ' + diffBytes() + ' ไบต์');
   }
   function getDraft() { try { return JSON.parse(localStorage.getItem(draftKey()) || 'null'); } catch (e) { return null; } }
   function updateRestore() {
     const el = $('tnRestore'); if (!el) return; const d = getDraft();
-    const ok = d && TN.model && d.code === TN.model.code && d.size === (TN.orig ? TN.orig.length : 0);
+    const ok = d && TN.model && d.code === TN.model.code && (d.file || '') === (TN.model.file || '') && d.size === (TN.orig ? TN.orig.length : 0);
     el.hidden = !ok;
   }
   function restoreDraft() {
-    const d = getDraft(); if (!d || !TN.orig || d.size !== TN.orig.length) return;
+    const d = getDraft(); if (!d || !TN.orig || d.size !== TN.orig.length || (d.file || '') !== ((TN.model && TN.model.file) || '')) return;
     const u = b64u8(d.data); if (u.length !== TN.work.length) return;
     pushUndo(); TN.shadow.clear(); TN.work.set(u); if (TN.mode === 'pro') renderGrid(); else buildEasy(); refreshEdits(); toast('กู้ร่างที่บันทึกไว้แล้ว');
   }
@@ -3804,6 +3911,235 @@ function shDetectECU(bin) {
     }
   }
   requestAnimationFrame(rtTick);
+
+  // ================= FILE LIBRARY (คลังไฟล์) =================
+  // The .bin files made or read here are kept inside this browser (IndexedDB "zarFiles"): a phone browser cannot be
+  // counted on to put a "download" where its owner finds it again (iPhone browsers other than Safari often drop it).
+  //   kind 'tune' = saved from the tune page · 'dump' = read from a box, stored exactly as read · 'file' = brought in from the phone
+  const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const FL = (() => {
+    let dbp = null;
+    const open = () => {
+      if (dbp) return dbp;
+      const p = new Promise((res, rej) => {
+        let rq; try { rq = indexedDB.open('zarFiles', 1); } catch (e) { rej(e); return; }
+        rq.onupgradeneeded = () => { const db = rq.result; if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'id' }); if (!db.objectStoreNames.contains('data')) db.createObjectStore('data'); };
+        rq.onsuccess = () => { const db = rq.result; db.onversionchange = () => { try { db.close(); } catch (e) {} dbp = null; }; res(db); };
+        rq.onerror = () => rej(rq.error || new Error('indexedDB')); rq.onblocked = () => rej(new Error('indexedDB blocked'));
+      });
+      dbp = p; p.catch(() => { if (dbp === p) dbp = null; });
+      return p;
+    };
+    const run = (stores, mode, fn) => open().then(db => new Promise((res, rej) => {
+      let out, t; try { t = db.transaction(stores, mode); } catch (e) { rej(e); return; }
+      t.oncomplete = () => res(out); t.onerror = () => rej(t.error || new Error('indexedDB')); t.onabort = () => rej(t.error || new Error('indexedDB abort'));
+      try { fn(t, v => { out = v; }); } catch (e) { try { t.abort(); } catch (_) {} rej(e); }
+    }));
+    return {
+      list: () => run(['meta'], 'readonly', (t, set) => { const rq = t.objectStore('meta').getAll(); rq.onsuccess = () => set(rq.result || []); }).then(a => (a || []).sort((x, y) => y.t - x.t)),
+      get: id => run(['data'], 'readonly', (t, set) => { const rq = t.objectStore('data').get(id); rq.onsuccess = () => set(rq.result); }).then(b => b ? new Uint8Array(b) : null),
+      put: (meta, bytes) => run(['meta', 'data'], 'readwrite', t => { t.objectStore('meta').put(meta); t.objectStore('data').put(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), meta.id); }),
+      patch: (id, ch) => run(['meta'], 'readwrite', (t, set) => { const st = t.objectStore('meta'), rq = st.get(id); rq.onsuccess = () => { const m = rq.result; if (!m) return; Object.assign(m, ch); st.put(m); set(m); }; }),
+      del: id => run(['meta', 'data'], 'readwrite', t => { t.objectStore('meta').delete(id); t.objectStore('data').delete(id); }),
+    };
+  })();
+  const LB = { inited: false, list: null, open: null, bytes: null, kind: '', q: '', edit: false, pick: false, arm: 0, armT: 0 };
+  const LB_KIND = { tune: 'จูน', dump: 'ดูด', file: 'นำเข้า' };
+  const LB_MAX = 4 * 1024 * 1024;                                 // nothing a Honda box holds is bigger
+  // a name that is safe as a file name everywhere, always ending in .bin
+  const lbName = n => { n = String(n == null ? '' : n).replace(/[\u0000-\u001f\\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/\.bin$/i, '').replace(/[. ]+$/, '').slice(0, 80).trim(); return (n || 'zar') + '.bin'; };
+  const lbUnique = (name, list, skipId) => {
+    const has = n => (list || []).some(m => m.id !== skipId && String(m.name).toLowerCase() === n.toLowerCase());
+    if (!has(name)) return name; const stem = name.replace(/\.bin$/i, '');
+    for (let i = 2; i < 1000; i++) { const n = stem + ' (' + i + ').bin'; if (!has(n)) return n; }
+    return stem + ' ' + Date.now() + '.bin';
+  };
+  function lbDescribe(bytes) {                                    // what the file is, read without changing it
+    const o = { fid: '', part: '', maker: '', chip: '' };
+    try { const fid = findBinId(bytes); if (fid) { o.fid = fid; const inf = ecuLookup(fid); if (inf) o.part = inf.part; } } catch (e) {}
+    try { const d = detectBin(bytes.slice()); o.maker = d.maker; o.chip = d.chip || ''; } catch (e) {}     // detectBin rewrites the checksum of what it is given: it gets a copy
+    return o;
+  }
+  async function libAdd(bytes, name, kind, extra) {
+    const list = await FL.list();
+    const m = Object.assign({ id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8), name: lbUnique(lbName(name), list), kind, size: bytes.length, t: Date.now(),
+      crc: rdCrc32(bytes).toString(16).toUpperCase().padStart(8, '0') }, lbDescribe(bytes), extra || {});
+    await FL.put(m, bytes);
+    try { if (!store.get('zar.lbPersist', 0) && navigator.storage && navigator.storage.persist) { store.set('zar.lbPersist', 1); navigator.storage.persist().catch(() => {}); } } catch (e) {}   // ask the browser not to clear it on its own
+    if (LB.inited && !$('vFiles').hidden) libRender();
+    return m;
+  }
+  // Hand a .bin to the phone / computer. Has to run inside a tap. iPhone / iPad: the share sheet ("Save to Files", AirDrop,
+  // LINE...) - the way out of a browser there that also works outside Safari. Everywhere else: an ordinary download.
+  function exportBin(bytes, name) {
+    const blob = new Blob([bytes], { type: 'application/octet-stream' });
+    const dl = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 3000); };
+    if (IS_IOS && navigator.share && navigator.canShare) {
+      let f = null, can = false;
+      try { f = new File([blob], name, { type: 'application/octet-stream' }); can = navigator.canShare({ files: [f] }); } catch (e) {}
+      if (can) {
+        navigator.share({ files: [f] }).then(() => toast('ส่งออก ' + name + ' แล้ว', 3000),
+          e => { if (e && e.name === 'AbortError') return; dl(); toast('เปิดหน้าต่างแชร์ไม่ได้ — สั่งดาวน์โหลดแทนแล้ว ถ้าไม่พบไฟล์ ให้ส่งออกจากคลังไฟล์อีกครั้ง', 5000); });
+        return 'share';
+      }
+    }
+    dl();
+    toast(IS_IOS ? 'สั่งดาวน์โหลด ' + name + ' แล้ว — ถ้าไม่พบในแอป "ไฟล์" แปลว่าเบราว์เซอร์นี้ไม่รับดาวน์โหลด' : 'ดาวน์โหลด ' + name + ' แล้ว (โฟลเดอร์ดาวน์โหลดของเครื่อง)', IS_IOS ? 5000 : 3000);
+    return 'download';
+  }
+  // ---- "name it" sheet ----
+  let lbAskCb = null;
+  function libAsk(o, cb) {
+    lbAskCb = cb; $('lbAskT').textContent = o.title; $('lbAskName').value = o.name; $('lbAskHint').textContent = o.hint || '';
+    $('lbAskKeep').hidden = !o.keep; $('lbAskOut').textContent = o.keep ? 'เก็บ + ส่งออกไฟล์' : 'ส่งออกไฟล์'; $('lbAskOut').classList.toggle('main', !o.keep);
+    $('lbAsk').hidden = false;
+    if (window.matchMedia('(pointer: fine)').matches) { $('lbAskName').focus(); $('lbAskName').select(); }      // on a phone the keyboard stays down until the name is tapped
+  }
+  function lbAskDone(how) {
+    const cb = lbAskCb; lbAskCb = null; if ($('lbAsk').hidden) return;
+    $('lbAsk').hidden = true; try { $('lbAskName').blur(); } catch (e) {}
+    if (cb && how) cb(lbName($('lbAskName').value), how);
+  }
+  $('lbAskNo').addEventListener('click', () => lbAskDone(null));
+  $('lbAskKeep').addEventListener('click', () => lbAskDone('keep'));
+  $('lbAskOut').addEventListener('click', () => lbAskDone('out'));
+  $('lbAsk').addEventListener('click', e => { if (e.target === $('lbAsk')) lbAskDone(null); });
+  $('lbAskName').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); lbAskDone($('lbAskKeep').hidden ? 'out' : 'keep'); } else if (e.key === 'Escape') lbAskDone(null); });
+  // ---- a finished read goes in by itself ----
+  function libKeepDump(note) {
+    const el = $('rdLib'); el.textContent = ''; el.className = 'rd-lib';
+    if (!RD.buf || !RD.done) return;
+    libAdd(new Uint8Array(RD.buf), RD.name, 'dump', { note: String(note || '').replace(/^\s*·\s*/, ''), box: RD.ecuId || '' })       // a copy of exactly what the box returned
+      .then(() => { el.textContent = '📁 เก็บเข้าคลังไฟล์แล้ว — แตะเพื่อเปิดคลังไฟล์'; },
+            () => { el.className = 'rd-lib bad'; el.textContent = '⚠️ เบราว์เซอร์นี้เก็บเข้าคลังไฟล์ไม่ได้ — กด "บันทึกไฟล์ .bin" ตอนนี้ ไม่อย่างนั้นปิดหน้านี้แล้วไฟล์หาย'; });
+  }
+  // ---- use a kept file ----
+  function libToFlash(m, bytes) {
+    if (S.rm.busy) { toast('กำลังอัดไฟล์อยู่ — รอให้เสร็จก่อน'); return; }
+    const buf = bytes.slice();                                   // the library keeps its copy as stored; the flash page gets its own (the checksum is set on that one, as for a picked file)
+    S.rm.file = detectBin(buf); S.rm.file.name = m.name;
+    S.rm.file.fid = findBinId(buf); S.rm.file.fits = ecuFits(S.rm.file.fid);
+    rmSetFile(); rmVerdict(); show('remap');
+    $('rFlashMsg').textContent = 'ไฟล์จากคลังไฟล์พร้อมแล้ว — ตรวจรุ่นให้ตรงกล่องแล้วกดอัด';
+    requestAnimationFrame(() => { const el = document.querySelector('.fl-file'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+  }
+  // library models whose XDF fits a file: the model it was tuned from, otherwise every model whose own base file carries
+  // the same ECM ID (and has the same size). No match = no XDF offered: a wrong XDF would edit the wrong bytes.
+  function lbXdfFor(m) {
+    const all = (TN.man || LIB_MANIFEST).models, kb = m.size / 1024;
+    if (m.kind === 'tune' && m.code) { const own = all.filter(x => x.code === m.code && x.sizeKb === kb); if (own.length) return own; }
+    return m.fid ? all.filter(x => x.id && x.id === m.fid && x.sizeKb === kb) : [];
+  }
+  async function libToTune(m, bytes, model) {
+    show('tune'); if (window.tuneInit) await window.tuneInit();
+    if (await loadModel(model, { bytes: bytes.slice(), name: m.name })) toast('เปิด ' + m.name + ' ด้วย XDF ' + model.code, 3000);
+  }
+  // ---- the list ----
+  const lbDate = t => { const d = new Date(t); return isNaN(d) ? '' : d.toLocaleString('th-TH', { day: '2-digit', month: 'short', year: '2-digit', hour: '2-digit', minute: '2-digit' }); };
+  const lbKb = n => (n % 1024 ? (n / 1024).toFixed(1) : String(n / 1024)) + ' KB';
+  const lbEl = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  function libRender() {
+    FL.list().then(list => { LB.list = list; lbPaint(); }, () => { LB.list = null; lbPaint(); });
+  }
+  function lbPaint() {
+    const box = $('lbList'), list = LB.list; box.textContent = '';
+    if (!list) { $('lbCount').textContent = ''; box.appendChild(lbEl('div', 'lb-empty', 'เบราว์เซอร์นี้ไม่ให้เว็บเก็บไฟล์ไว้ในเครื่อง (โหมดส่วนตัว หรือปิดการเก็บข้อมูลเว็บ) — คลังไฟล์ใช้ไม่ได้ที่นี่ ไฟล์ออกได้ทาง "ส่งออกไฟล์" อย่างเดียว')); return; }
+    $('lbCount').textContent = list.length ? ' · ' + list.length + ' ไฟล์ · ' + lbKb(list.reduce((a, m) => a + m.size, 0)) : '';
+    if (!list.some(m => m.id === LB.open)) { LB.open = null; LB.bytes = null; }
+    const q = LB.q.trim().toLowerCase(), qn = q.replace(/[\s-]/g, '');
+    const hit = m => (!LB.kind || m.kind === LB.kind) && (!q || [m.name, m.part, m.code, m.fid, m.crc, m.base].some(x => x && (String(x).toLowerCase().includes(q) || String(x).toLowerCase().replace(/[\s-]/g, '').includes(qn))));
+    const shown = list.filter(hit);
+    if (!shown.length) {
+      const e = lbEl('div', 'lb-empty');
+      if (list.length) e.textContent = 'ไม่พบไฟล์ที่ค้นหา';
+      else { e.appendChild(lbEl('b', '', 'ยังไม่มีไฟล์ในคลัง')); e.appendChild(document.createElement('br'));
+        e.appendChild(document.createTextNode('ไฟล์จะมาอยู่ที่นี่เมื่อ: กด "บันทึก .bin" ในหน้าจูน · ดูดไฟล์จากกล่องเสร็จ · หรือกด "นำเข้า .bin" ด้านบน')); }
+      box.appendChild(e); return;
+    }
+    shown.forEach(m => box.appendChild(lbCard(m)));
+  }
+  function lbCard(m) {
+    const open = LB.open === m.id, it = lbEl('div', 'lb-item' + (open ? ' open' : '')); it.dataset.id = m.id;
+    const row = lbEl('button', 'lb-row'); row.type = 'button'; row.setAttribute('aria-expanded', open);
+    row.appendChild(lbEl('i', 'lb-kind k-' + m.kind, LB_KIND[m.kind] || 'ไฟล์'));
+    const main = lbEl('span', 'lb-main'); main.appendChild(lbEl('b', '', m.name));
+    main.appendChild(lbEl('small', '', [lbKb(m.size), m.part || (m.kind === 'tune' ? m.code : ''), lbDate(m.t)].filter(Boolean).join(' · ')));
+    row.appendChild(main); row.appendChild(lbEl('u', '', '▾'));
+    row.addEventListener('click', () => lbToggle(m.id));
+    it.appendChild(row);
+    if (open) it.appendChild(lbBody(m));
+    return it;
+  }
+  function lbToggle(id) {
+    clearTimeout(LB.armT); LB.arm = 0; LB.edit = false; LB.pick = false; LB.bytes = null;
+    LB.open = LB.open === id ? null : id; lbPaint();
+    if (LB.open) FL.get(id).then(b => { if (LB.open !== id) return; LB.bytes = b; lbPaint(); }, () => {});      // in memory before any button is pressed: the share sheet has to open inside the tap
+  }
+  function lbBody(m) {
+    const body = lbEl('div', 'lb-body'), ready = !!LB.bytes, xdfs = lbXdfFor(m);
+    const info = lbEl('div', 'lb-info'), line = (label, val, cls) => { const d = lbEl('div', cls || ''); d.appendChild(document.createTextNode(label)); if (val != null) d.appendChild(lbEl('b', '', val)); info.appendChild(d); };
+    if (m.kind === 'tune') line('ไฟล์จูนจาก ', (m.code || '—') + (m.base ? ' · ' + m.base : ''));
+    else if (m.kind === 'dump') line('ดูดจากกล่อง' + (m.box ? ' ' : ''), m.box ? hexSp(m.box) : null);
+    else line('นำเข้าจากเครื่อง');
+    if (m.kind === 'tune' && m.edits != null) line('แก้จากไฟล์ตั้งต้น ', m.edits + ' ไบต์');
+    if (m.note) line(m.note, null, /⚠️/.test(m.note) ? 'warn' : '');
+    line('รหัสกล่องในไฟล์ ', m.fid ? hexSp(m.fid) + (m.part ? ' · ' + m.part : '') : 'อ่านไม่ได้');
+    line('ชนิด ', (MK[m.maker] || '—') + (m.chip ? ' ' + m.chip : '') + ' · CRC32 ' + m.crc);
+    line(xdfs.length ? 'XDF ในคลังรุ่นที่ใช้เปิดจูนได้: ' : 'ยังไม่มี XDF ของกล่องนี้ในคลังรุ่น — เปิดจูนจากคลังไฟล์ไม่ได้', xdfs.length ? xdfs.map(x => x.code).join(', ') : null);
+    body.appendChild(info);
+    if (LB.edit) {                                               // rename, in the page
+      const ed = lbEl('div', 'lb-edit'), inp = document.createElement('input'); inp.type = 'text'; inp.maxLength = 80; inp.value = m.name.replace(/\.bin$/i, ''); inp.autocomplete = 'off'; inp.spellcheck = false; inp.setAttribute('autocapitalize', 'off'); inp.setAttribute('aria-label', 'ชื่อไฟล์ใหม่');
+      const ok = lbEl('button', 'lb-act main', 'ตกลง'), no = lbEl('button', 'lb-act', 'ยกเลิก'); ok.type = no.type = 'button';
+      const done = () => { const name = lbUnique(lbName(inp.value), LB.list, m.id); LB.edit = false; if (name === m.name) { lbPaint(); return; } FL.patch(m.id, { name }).then(libRender, () => { toast('เปลี่ยนชื่อไม่ได้'); libRender(); }); };
+      ok.addEventListener('click', done); no.addEventListener('click', () => { LB.edit = false; lbPaint(); });
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); done(); } else if (e.key === 'Escape') { LB.edit = false; lbPaint(); } });
+      ed.appendChild(inp); ed.appendChild(ok); ed.appendChild(no); body.appendChild(ed);
+      setTimeout(() => { try { inp.focus(); inp.select(); } catch (e) {} }, 0);
+      return body;
+    }
+    if (LB.pick) {                                               // more than one library model carries this ECM ID: the user says which XDF
+      const pk = lbEl('div', 'lb-pick', 'กล่องนี้มี XDF ในคลังรุ่นมากกว่า 1 ตัว — เลือกตัวที่ตรงกับรถ');
+      xdfs.forEach(x => { const b = lbEl('button', 'lb-act', 'XDF ' + x.code + ' · ' + (x.name.replace(x.code, '').trim() || x.name)); b.type = 'button'; b.addEventListener('click', () => { if (LB.bytes) libToTune(m, LB.bytes, x); }); pk.appendChild(b); });
+      const no = lbEl('button', 'lb-act', 'ยกเลิก'); no.type = 'button'; no.addEventListener('click', () => { LB.pick = false; lbPaint(); }); pk.appendChild(no);
+      body.appendChild(pk); return body;
+    }
+    const acts = lbEl('div', 'lb-acts'), act = (key, cls, txt, fn, off) => { const b = lbEl('button', 'lb-act' + (cls ? ' ' + cls : ''), txt); b.type = 'button'; b.dataset.a = key; b.disabled = !ready || !!off; b.addEventListener('click', fn); acts.appendChild(b); return b; };
+    act('flash', 'main', '⚡ ส่งไปหน้าอัด', () => libToFlash(m, LB.bytes));
+    act('tune', '', '🎛 เปิดในตารางจูน', () => { if (xdfs.length === 1) libToTune(m, LB.bytes, xdfs[0]); else { LB.pick = true; lbPaint(); } }, !xdfs.length);
+    act('export', '', IS_IOS ? '⬆ ส่งออก / แชร์' : '⬇ ดาวน์โหลด', () => exportBin(LB.bytes, m.name));
+    act('rename', '', '✏ เปลี่ยนชื่อ', () => { LB.edit = true; lbPaint(); });
+    const armed = LB.arm === m.id;
+    const del = act('del', 'danger' + (armed ? ' arm' : ''), armed ? 'กดอีกครั้งเพื่อลบ' : '🗑 ลบ', () => {
+      if (LB.arm !== m.id) { LB.arm = m.id; clearTimeout(LB.armT); LB.armT = setTimeout(() => { LB.arm = 0; lbPaint(); }, 4000); lbPaint(); return; }     // two taps: one stray tap must not lose a customer's original file
+      clearTimeout(LB.armT); LB.arm = 0; FL.del(m.id).then(() => { toast('ลบ ' + m.name + ' แล้ว'); libRender(); }, () => { toast('ลบไม่ได้'); libRender(); });
+    });
+    del.disabled = false;
+    body.appendChild(acts);
+    return body;
+  }
+  async function lbImport(files) {
+    let ok = 0, bad = 0;
+    for (const f of files) {
+      if (!f.size || f.size > LB_MAX) { bad++; continue; }
+      try { await libAdd(new Uint8Array(await f.arrayBuffer()), f.name, 'file', {}); ok++; } catch (e) { bad++; }
+    }
+    toast((ok ? 'นำเข้า ' + ok + ' ไฟล์แล้ว' : 'นำเข้าไม่ได้') + (bad ? ' · ข้าม ' + bad + ' ไฟล์ (ว่าง ใหญ่เกิน 4 MB หรือเก็บไม่ได้)' : ''), bad ? 4200 : 2600);
+    libRender();
+  }
+  window.filesInit = function () {
+    if (!LB.inited) {
+      LB.inited = true;
+      $('lbSearch').addEventListener('input', e => { LB.q = e.target.value; lbPaint(); });
+      $('lbChips').addEventListener('click', e => { const c = e.target.closest('.tn-gchip'); if (!c) return; LB.kind = c.dataset.k; document.querySelectorAll('#lbChips .tn-gchip').forEach(x => x.classList.toggle('on', x === c)); lbPaint(); });
+      $('lbImport').addEventListener('change', e => { const fs = Array.from(e.target.files || []); e.target.value = ''; if (fs.length) lbImport(fs); });
+    }
+    libRender();
+  };
+  $('bFromLib').addEventListener('click', () => show('files'));
+  $('tnFromLib').addEventListener('click', () => show('files'));
+  $('rdLib').addEventListener('click', () => { LB.kind = 'dump'; document.querySelectorAll('#lbChips .tn-gchip').forEach(x => x.classList.toggle('on', x.dataset.k === 'dump')); show('files'); });
+  // the app reopens on the tab it was left on, and that show() runs before this part exists (same as the tune page)
+  setTimeout(() => { if (!$('vFiles').hidden) window.filesInit(); }, 0);
 })();
 
 // offline / installable app (sw.js)

@@ -1,6 +1,6 @@
 {
  "generated": "2026-11-30",
- "rev": 2,
+ "rev": 3,
  "models": [
   {
    "code": "KWW-642",
@@ -20,7 +20,8 @@
    "tables": 35,
    "flags": 2,
    "bin": "lib/KWW-643/base.bin",
-   "xdf": "lib/KWW-643/def.xdf"
+   "xdf": "lib/KWW-643/def.xdf",
+   "id": "0100CE0D02"
   },
   {
    "code": "K03-T61",
@@ -30,7 +31,8 @@
    "tables": 36,
    "flags": 2,
    "bin": "lib/K03-T61/base.bin",
-   "xdf": "lib/K03-T61/def.xdf"
+   "xdf": "lib/K03-T61/def.xdf",
+   "id": "0101610D01"
   },
   {
    "code": "K03-H01",
@@ -40,7 +42,8 @@
    "tables": 35,
    "flags": 5,
    "bin": "lib/K03-H01/base.bin",
-   "xdf": "lib/K03-H01/def.xdf"
+   "xdf": "lib/K03-H01/def.xdf",
+   "id": "0101880D01"
   },
   {
    "code": "K58-T81",
@@ -50,7 +53,8 @@
    "tables": 34,
    "flags": 5,
    "bin": "lib/K58-T81/base.bin",
-   "xdf": "lib/K58-T81/def.xdf"
+   "xdf": "lib/K58-T81/def.xdf",
+   "id": "0102B90D01"
   },
   {
    "code": "K58-TC0",
@@ -60,7 +64,8 @@
    "tables": 35,
    "flags": 5,
    "bin": "lib/K58-TC0/base.bin",
-   "xdf": "lib/K58-TC0/def.xdf"
+   "xdf": "lib/K58-TC0/def.xdf",
+   "id": "0102B90D01"
   },
   {
    "code": "K58-TC2",
@@ -70,7 +75,8 @@
    "tables": 35,
    "flags": 5,
    "bin": "lib/K58-TC2/base.bin",
-   "xdf": "lib/K58-TC2/def.xdf"
+   "xdf": "lib/K58-TC2/def.xdf",
+   "id": "01034C0D01"
   },
   {
    "code": "K58M-TC1",
@@ -80,7 +86,8 @@
    "tables": 36,
    "flags": 5,
    "bin": "lib/K58M-TC1/base.bin",
-   "xdf": "lib/K58M-TC1/def.xdf"
+   "xdf": "lib/K58M-TC1/def.xdf",
+   "id": "01034C0D11"
   },
   {
    "code": "K2J-T01",
@@ -90,7 +97,8 @@
    "tables": 39,
    "flags": 3,
    "bin": "lib/K2J-T01/base.bin",
-   "xdf": "lib/K2J-T01/def.xdf"
+   "xdf": "lib/K2J-T01/def.xdf",
+   "id": "01040F0D01"
   },
   {
    "code": "K2J-TH1",
@@ -100,7 +108,8 @@
    "tables": 32,
    "flags": 3,
    "bin": "lib/K2J-TH1/base.bin",
-   "xdf": "lib/K2J-TH1/def.xdf"
+   "xdf": "lib/K2J-TH1/def.xdf",
+   "id": "0105550D01"
   },
   {
    "code": "KYZ-T03",
@@ -110,7 +119,8 @@
    "tables": 35,
    "flags": 2,
    "bin": "lib/KYZ-T03/base.bin",
-   "xdf": "lib/KYZ-T03/def.xdf"
+   "xdf": "lib/KYZ-T03/def.xdf",
+   "id": "01010E0D01"
   },
   {
    "code": "KYZ-T41",
@@ -120,7 +130,8 @@
    "tables": 35,
    "flags": 5,
    "bin": "lib/KYZ-T41/base.bin",
-   "xdf": "lib/KYZ-T41/def.xdf"
+   "xdf": "lib/KYZ-T41/def.xdf",
+   "id": "0101B30D01"
   },
   {
    "code": "K73-T32",
@@ -130,7 +141,8 @@
    "tables": 35,
    "flags": 5,
    "bin": "lib/K73-T32/base.bin",
-   "xdf": "lib/K73-T32/def.xdf"
+   "xdf": "lib/K73-T32/def.xdf",
+   "id": "0102580D01"
   },
   {
    "code": "K73-M62",
@@ -140,7 +152,8 @@
    "tables": 35,
    "flags": 4,
    "bin": "lib/K73-M62/base.bin",
-   "xdf": "lib/K73-M62/def.xdf"
+   "xdf": "lib/K73-M62/def.xdf",
+   "id": "01034F1801"
   },
   {
    "code": "K73-TC2",
@@ -150,7 +163,8 @@
    "tables": 35,
    "flags": 5,
    "bin": "lib/K73-TC2/base.bin",
-   "xdf": "lib/K73-TC2/def.xdf"
+   "xdf": "lib/K73-TC2/def.xdf",
+   "id": "01034F1801"
   },
   {
    "code": "K3F-T01",
@@ -160,7 +174,8 @@
    "tables": 17,
    "flags": 5,
    "bin": "lib/K3F-T01/base.bin",
-   "xdf": "lib/K3F-T01/def.xdf"
+   "xdf": "lib/K3F-T01/def.xdf",
+   "id": "01047B0D01"
   },
   {
    "code": "K90-V03",
@@ -170,7 +185,8 @@
    "tables": 35,
    "flags": 5,
    "bin": "lib/K90-V03/base.bin",
-   "xdf": "lib/K90-V03/def.xdf"
+   "xdf": "lib/K90-V03/def.xdf",
+   "id": "0102580D01"
   },
   {
    "code": "KZV-A61",
@@ -180,7 +196,8 @@
    "tables": 35,
    "flags": 5,
    "bin": "lib/KZV-A61/base.bin",
-   "xdf": "lib/KZV-A61/def.xdf"
+   "xdf": "lib/KZV-A61/def.xdf",
+   "id": "0101BA0D01"
   },
   {
    "code": "K76-T61",
@@ -190,7 +207,8 @@
    "tables": 35,
    "flags": 5,
    "bin": "lib/K76-T61/base.bin",
-   "xdf": "lib/K76-T61/def.xdf"
+   "xdf": "lib/K76-T61/def.xdf",
+   "id": "0101880D01"
   },
   {
    "code": "K1M-T01",
@@ -200,7 +218,8 @@
    "tables": 18,
    "flags": 11,
    "bin": "lib/K1M-T01/base.bin",
-   "xdf": "lib/K1M-T01/def.xdf"
+   "xdf": "lib/K1M-T01/def.xdf",
+   "id": "0103FA0D01"
   },
   {
    "code": "K26-901",
@@ -210,7 +229,8 @@
    "tables": 34,
    "flags": 2,
    "bin": "lib/K26-901/base.bin",
-   "xdf": "lib/K26-901/def.xdf"
+   "xdf": "lib/K26-901/def.xdf",
+   "id": "0101350D01"
   },
   {
    "code": "K26-911",
@@ -220,7 +240,8 @@
    "tables": 33,
    "flags": 2,
    "bin": "lib/K26-911/base.bin",
-   "xdf": "lib/K26-911/def.xdf"
+   "xdf": "lib/K26-911/def.xdf",
+   "id": "0101350D01"
   },
   {
    "code": "K26-B02",
@@ -230,7 +251,8 @@
    "tables": 34,
    "flags": 4,
    "bin": "lib/K26-B02/base.bin",
-   "xdf": "lib/K26-B02/def.xdf"
+   "xdf": "lib/K26-B02/def.xdf",
+   "id": "0102130D01"
   },
   {
    "code": "K26-B13",
@@ -240,7 +262,8 @@
    "tables": 34,
    "flags": 5,
    "bin": "lib/K26-B13/base.bin",
-   "xdf": "lib/K26-B13/def.xdf"
+   "xdf": "lib/K26-B13/def.xdf",
+   "id": "0102130501"
   },
   {
    "code": "KPP-T03",
@@ -250,7 +273,8 @@
    "tables": 14,
    "flags": 0,
    "bin": "lib/KPP-T03/base.bin",
-   "xdf": "lib/KPP-T03/def.xdf"
+   "xdf": "lib/KPP-T03/def.xdf",
+   "id": "0100C50D02"
   },
   {
    "code": "K94-T02",
@@ -260,7 +284,8 @@
    "tables": 32,
    "flags": 0,
    "bin": "lib/K94-T02/base.bin",
-   "xdf": "lib/K94-T02/def.xdf"
+   "xdf": "lib/K94-T02/def.xdf",
+   "id": "0102A00D01"
   },
   {
    "code": "KVB-S53",
@@ -280,7 +305,8 @@
    "tables": 11,
    "flags": 0,
    "bin": "lib/KYT-901/base.bin",
-   "xdf": "lib/KYT-901/def.xdf"
+   "xdf": "lib/KYT-901/def.xdf",
+   "id": "0100890D01"
   },
   {
    "code": "K20J-T21",
@@ -290,7 +316,8 @@
    "tables": 19,
    "flags": 11,
    "bin": "lib/K20J-T21/base.bin",
-   "xdf": "lib/K20J-T21/def.xdf"
+   "xdf": "lib/K20J-T21/def.xdf",
+   "id": "0101FF"
   },
   {
    "code": "K60F-T01",
@@ -300,7 +327,8 @@
    "tables": 15,
    "flags": 11,
    "bin": "lib/K60F-T01/base.bin",
-   "xdf": "lib/K60F-T01/def.xdf"
+   "xdf": "lib/K60F-T01/def.xdf",
+   "id": "0101D0"
   },
   {
    "code": "K60S-T71",
@@ -310,7 +338,8 @@
    "tables": 21,
    "flags": 14,
    "bin": "lib/K60S-T71/base.bin",
-   "xdf": "lib/K60S-T71/def.xdf"
+   "xdf": "lib/K60S-T71/def.xdf",
+   "id": "01030A"
   },
   {
    "code": "K59K-T11",
@@ -320,7 +349,8 @@
    "tables": 25,
    "flags": 14,
    "bin": "lib/K59K-T11/base.bin",
-   "xdf": "lib/K59K-T11/def.xdf"
+   "xdf": "lib/K59K-T11/def.xdf",
+   "id": "010307"
   },
   {
    "code": "K36F-T01",
@@ -330,7 +360,8 @@
    "tables": 34,
    "flags": 13,
    "bin": "lib/K36F-T01/base.bin",
-   "xdf": "lib/K36F-T01/def.xdf"
+   "xdf": "lib/K36F-T01/def.xdf",
+   "id": "010199"
   },
   {
    "code": "K36S-T31",
@@ -340,7 +371,8 @@
    "tables": 39,
    "flags": 15,
    "bin": "lib/K36S-T31/base.bin",
-   "xdf": "lib/K36S-T31/def.xdf"
+   "xdf": "lib/K36S-T31/def.xdf",
+   "id": "010218"
   },
   {
    "code": "K97F-T01",
@@ -350,7 +382,8 @@
    "tables": 36,
    "flags": 17,
    "bin": "lib/K97F-T01/base.bin",
-   "xdf": "lib/K97F-T01/def.xdf"
+   "xdf": "lib/K97F-T01/def.xdf",
+   "id": "010299"
   },
   {
    "code": "K0WF-T01",
@@ -360,7 +393,8 @@
    "tables": 17,
    "flags": 15,
    "bin": "lib/K0WF-T01/base.bin",
-   "xdf": "lib/K0WF-T01/def.xdf"
+   "xdf": "lib/K0WF-T01/def.xdf",
+   "id": "01037C"
   },
   {
    "code": "K1ZF-T01",
@@ -370,7 +404,8 @@
    "tables": 34,
    "flags": 12,
    "bin": "lib/K1ZF-T01/base.bin",
-   "xdf": "lib/K1ZF-T01/def.xdf"
+   "xdf": "lib/K1ZF-T01/def.xdf",
+   "id": "0103D0"
   },
   {
    "code": "K1ZF-T11",
@@ -380,7 +415,8 @@
    "tables": 34,
    "flags": 13,
    "bin": "lib/K1ZF-T11/base.bin",
-   "xdf": "lib/K1ZF-T11/def.xdf"
+   "xdf": "lib/K1ZF-T11/def.xdf",
+   "id": "0103CF"
   },
   {
    "code": "K1ZP-T51",
@@ -390,7 +426,8 @@
    "tables": 40,
    "flags": 11,
    "bin": "lib/K1ZP-T51/base.bin",
-   "xdf": "lib/K1ZP-T51/def.xdf"
+   "xdf": "lib/K1ZP-T51/def.xdf",
+   "id": "010505"
   },
   {
    "code": "K1ZP-T71",
@@ -400,7 +437,8 @@
    "tables": 40,
    "flags": 11,
    "bin": "lib/K1ZP-T71/base.bin",
-   "xdf": "lib/K1ZP-T71/def.xdf"
+   "xdf": "lib/K1ZP-T71/def.xdf",
+   "id": "010504"
   },
   {
    "code": "K1ZT-TC1",
@@ -410,7 +448,8 @@
    "tables": 34,
    "flags": 12,
    "bin": "lib/K1ZT-TC1/base.bin",
-   "xdf": "lib/K1ZT-TC1/def.xdf"
+   "xdf": "lib/K1ZT-TC1/def.xdf",
+   "id": "0105B3"
   },
   {
    "code": "K1ZT-TF1",
@@ -420,7 +459,8 @@
    "tables": 35,
    "flags": 17,
    "bin": "lib/K1ZT-TF1/base.bin",
-   "xdf": "lib/K1ZT-TF1/def.xdf"
+   "xdf": "lib/K1ZT-TF1/def.xdf",
+   "id": "0105B4"
   },
   {
    "code": "K2TA-T02",
@@ -430,7 +470,8 @@
    "tables": 45,
    "flags": 27,
    "bin": "lib/K2TA-T02/base.bin",
-   "xdf": "lib/K2TA-T02/def.xdf"
+   "xdf": "lib/K2TA-T02/def.xdf",
+   "id": "010478"
   },
   {
    "code": "K2TG-T21",
@@ -440,7 +481,8 @@
    "tables": 32,
    "flags": 3,
    "bin": "lib/K2TG-T21/base.bin",
-   "xdf": "lib/K2TG-T21/def.xdf"
+   "xdf": "lib/K2TG-T21/def.xdf",
+   "id": "010595"
   },
   {
    "code": "K3MF-T01",
@@ -450,7 +492,8 @@
    "tables": 45,
    "flags": 24,
    "bin": "lib/K3MF-T01/base.bin",
-   "xdf": "lib/K3MF-T01/def.xdf"
+   "xdf": "lib/K3MF-T01/def.xdf",
+   "id": "01052A"
   },
   {
    "code": "K1T-T01",
@@ -500,7 +543,8 @@
    "tables": 30,
    "flags": 0,
    "bin": "lib/KZZ-903/base.bin",
-   "xdf": "lib/KZZ-903/def.xdf"
+   "xdf": "lib/KZZ-903/def.xdf",
+   "id": "01011A0D02"
   },
   {
    "code": "KZZ-A22",
@@ -510,7 +554,8 @@
    "tables": 30,
    "flags": 0,
    "bin": "lib/KZZ-A22/base.bin",
-   "xdf": "lib/KZZ-A22/def.xdf"
+   "xdf": "lib/KZZ-A22/def.xdf",
+   "id": "01015B0D01"
   }
  ]
 }
