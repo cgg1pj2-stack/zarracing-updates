@@ -711,7 +711,7 @@ button.tn-own { width: 100%; background: none; text-align: left; font: inherit; 
 <div class="app">
   <header class="bar">
     <div class="logo"><b>ZAR</b> RACING</div>
-    <span class="ver" id="appVer">v64</span>
+    <span class="ver" id="appVer">v65</span>
     <div class="chips">
       <span class="chip bad" id="cBle"><span class="dot"></span><span>BT OFF</span></span>
       <span class="chip" id="cEcu"><span class="dot"></span><span>ECU</span></span>
@@ -3250,7 +3250,7 @@ function shDetectECU(bin) {
   setTheme(store.get('zar.theme', 0));
   rmSetFile();                                            // hide the file rows until a .bin is picked
   histRender();                                           // paint the flash history
-  try { $('appVer').textContent = 'v64'; } catch (e) {}
+  try { $('appVer').textContent = 'v65'; } catch (e) {}
   syncGpsSource();
   (function loop() { drawTach(); requestAnimationFrame(loop); })();
   paintTiles(); paintDrag(); paintDragLive();
@@ -3632,7 +3632,8 @@ function shDetectECU(bin) {
     if (a.labels && a.labels.length && a.labels.some(v => v !== a.labels[0])) return a.labels;      // labels left at their default (all the same) are not an axis; a label may be a word (HIGH / LOW)
     return null;
   }
-  const axLab = v => typeof v === 'number' ? tnFmt(v) : String(v == null ? '' : v);
+  // axis points as TunerPro shows them: whole numbers from 100 up (840 rpm), one decimal below (0.5 %, 12.5 %)
+  const axLab = v => typeof v === 'number' ? (!isFinite(v) ? '' : Math.abs(v) >= 100 ? String(Math.round(v)) : String(Math.round(v * 10) / 10)) : String(v == null ? '' : v);
   function axisNum(t, which) { const a = axisVals(t, which); return a && a.every(v => typeof v === 'number' && isFinite(v)) ? a : null; }
   function axName(t, which, dflt) { const u = ((t.ax[which] && t.ax[which].units) || '').trim(); return u && u.length <= 8 && /[A-Za-z฀-๿]/.test(u) ? u.toUpperCase() : dflt; }
   function heat(t01) {
