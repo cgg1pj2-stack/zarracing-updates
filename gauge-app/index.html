@@ -698,6 +698,9 @@ button.tn-own { width: 100%; background: none; text-align: left; font: inherit; 
 .tn-cednote.warn { color: var(--amber); }
 .tn-table td.ced { outline: 2px solid #fff; outline-offset: -2px; }
 @media (max-height: 560px) and (orientation: landscape) { #prType .tn-tl { display: none; } #prType { min-width: 40px; } }
+
+/* working logs are kept off every page (still collected in the page for debugging, never shown) */
+#rTrace, #rdTrace, #skTrace, #bReadLog, #bSkLog { display: none !important; }
 </style>
 </head>
 <body>
@@ -707,7 +710,7 @@ button.tn-own { width: 100%; background: none; text-align: left; font: inherit; 
 <div class="app">
   <header class="bar">
     <div class="logo"><b>ZAR</b> RACING</div>
-    <span class="ver" id="appVer">v62</span>
+    <span class="ver" id="appVer">v63</span>
     <div class="chips">
       <span class="chip bad" id="cBle"><span class="dot"></span><span>BT OFF</span></span>
       <span class="chip" id="cEcu"><span class="dot"></span><span>ECU</span></span>
@@ -1163,7 +1166,7 @@ button.tn-own { width: 100%; background: none; text-align: left; font: inherit; 
 <div class="tn-ced" id="prCed" hidden>
   <div class="tn-cedbox" role="dialog" aria-label="พิมพ์ค่า">
     <div class="tn-cedhd"><span id="cedWhere"></span><span id="cedWas" style="flex:none"></span></div>
-    <div class="tn-cedrow"><input id="cedNum" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-label="ค่าใหม่"><button id="cedSign" type="button" title="สลับบวก/ลบ">+/−</button><button id="cedOk" type="button">ตั้งค่า</button><button id="cedNext" type="button">ถัดไป →</button><button id="cedX" type="button" aria-label="ปิด">✕</button></div>
+    <div class="tn-cedrow"><input id="cedNum" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-label="ค่าใหม่"><button id="cedSign" type="button" title="สลับบวก/ลบ">+/−</button><button id="cedOk" type="button">ใส่ค่า</button><button id="cedNext" type="button">ถัดไป →</button><button id="cedX" type="button" aria-label="ปิด">✕</button></div>
     <div class="tn-cednote" id="cedNote"></div>
   </div>
 </div>
@@ -3246,7 +3249,7 @@ function shDetectECU(bin) {
   setTheme(store.get('zar.theme', 0));
   rmSetFile();                                            // hide the file rows until a .bin is picked
   histRender();                                           // paint the flash history
-  try { $('appVer').textContent = 'v62'; } catch (e) {}
+  try { $('appVer').textContent = 'v63'; } catch (e) {}
   syncGpsSource();
   (function loop() { drawTach(); requestAnimationFrame(loop); })();
   paintTiles(); paintDrag(); paintDragLive();
