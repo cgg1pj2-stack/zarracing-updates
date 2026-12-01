@@ -679,6 +679,25 @@ button.tn-own { width: 100%; background: none; text-align: left; font: inherit; 
 .lb-askbtns #lbAskNo { flex: 0 1 90px; border-color: var(--line); background: none; color: var(--muted); }
 .lb-askbox small { color: var(--muted); font-size: 12.5px; line-height: 1.55; }
 @media (max-height: 560px) and (orientation: landscape) { .lb-askbox { margin-top: 0; padding: 10px 12px; gap: 7px; } .lb-askbox small { display: none; } }
+
+/* ---------- pro table: type a value (cell editor) ---------- */
+.tn-ced { position: fixed; left: 0; right: 0; top: 0; z-index: 30; display: flex; justify-content: center; padding: 8px max(8px, env(safe-area-inset-right, 0px)) 8px max(8px, env(safe-area-inset-left, 0px)); pointer-events: none; }
+.tn-ced[hidden] { display: none; }
+.tn-cedbox { pointer-events: auto; width: 100%; max-width: 560px; background: #0a0e14; border: 1.5px solid var(--acc); border-radius: 11px; padding: 9px 10px; display: grid; gap: 7px; box-shadow: 0 12px 30px -8px #000, 0 0 18px -6px var(--glow); }
+.tn-cedhd { display: flex; gap: 8px; align-items: baseline; font-size: 12.5px; color: var(--muted); line-height: 1.4; min-width: 0; }
+.tn-cedhd b { color: var(--fg); font-family: var(--f-num); font-weight: 700; }
+.tn-cedhd span { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tn-cedrow { display: flex; gap: 6px; align-items: stretch; }
+.tn-cedrow input { flex: 1 1 0; width: 0; min-width: 0; background: rgba(4,6,9,.95); border: 1px solid var(--acc); border-radius: 8px; color: var(--fg); padding: 8px 10px; font-family: var(--f-num); font-size: 20px; font-weight: 700; }
+.tn-cedrow input:focus { outline: none; box-shadow: 0 0 0 2px rgba(var(--acc-rgb), .35); }
+.tn-cedrow button { flex: none; min-width: 52px; border-radius: 8px; border: 1px solid rgba(var(--acc-rgb), .6); background: rgba(var(--acc-rgb), .1); color: var(--fg); font: inherit; font-size: 14px; padding: 0 10px; cursor: pointer; }
+.tn-cedrow #cedOk { background: rgba(var(--acc-rgb), .28); border-color: var(--acc); font-weight: 700; }
+.tn-cedrow #cedNext { font-weight: 700; }
+.tn-cedrow #cedX { min-width: 40px; border-color: var(--line); background: none; color: var(--muted); }
+.tn-cednote { font-size: 12px; color: var(--muted); min-height: 1em; }
+.tn-cednote.warn { color: var(--amber); }
+.tn-table td.ced { outline: 2px solid #fff; outline-offset: -2px; }
+@media (max-height: 560px) and (orientation: landscape) { #prType .tn-tl { display: none; } #prType { min-width: 40px; } }
 </style>
 </head>
 <body>
@@ -688,7 +707,7 @@ button.tn-own { width: 100%; background: none; text-align: left; font: inherit; 
 <div class="app">
   <header class="bar">
     <div class="logo"><b>ZAR</b> RACING</div>
-    <span class="ver" id="appVer">v61</span>
+    <span class="ver" id="appVer">v62</span>
     <div class="chips">
       <span class="chip bad" id="cBle"><span class="dot"></span><span>BT OFF</span></span>
       <span class="chip" id="cEcu"><span class="dot"></span><span>ECU</span></span>
@@ -890,7 +909,7 @@ button.tn-own { width: 100%; background: none; text-align: left; font: inherit; 
                   <div class="tn-viewtog" id="prView"><button class="on" data-v="grid" type="button">ตาราง</button><button data-v="g3d" type="button">3D</button></div>
                   <div class="tn-tools" id="prTools">
                     <div class="tn-zoom" id="prZoom"><button data-z="out" type="button" title="ย่อ">－</button><button data-z="fit" type="button" title="พอดีจอ">⤢</button><button data-z="in" type="button" title="ขยาย">＋</button></div>
-                    <button class="tn-chip" id="prRange" type="button" title="แตะช่องแรก แล้วแตะช่องสุดท้าย">เลือกช่วง</button><button class="tn-chip" id="prSelRow" type="button">ทั้งแถว</button><button class="tn-chip" id="prSelCol" type="button">ทั้งคอลัมน์</button><button class="tn-chip" id="prSelAll" type="button">ทั้งตาราง</button>
+                    <button class="tn-chip" id="prType" type="button" title="พิมพ์ตัวเลขลงช่องที่เลือก (หรือแตะช่องเดิมซ้ำ)" aria-label="พิมพ์ค่า">✎<span class="tn-tl"> พิมพ์ค่า</span></button><button class="tn-chip" id="prRange" type="button" title="แตะช่องแรก แล้วแตะช่องสุดท้าย">เลือกช่วง</button><button class="tn-chip" id="prSelRow" type="button">ทั้งแถว</button><button class="tn-chip" id="prSelCol" type="button">ทั้งคอลัมน์</button><button class="tn-chip" id="prSelAll" type="button">ทั้งตาราง</button>
                     <button class="tn-chip" id="prRT" type="button">⚡ เรียลไทม์</button><label class="tn-chip tn-cmp"><input type="checkbox" id="prCmp">เทียบไฟล์เดิม</label>
                     <button class="tn-chip" id="prSaveT" type="button">💾 บันทึกตาราง</button><button class="tn-chip" id="prResetT" type="button">คืนตารางนี้</button>
                   </div>
@@ -1138,6 +1157,14 @@ button.tn-own { width: 100%; background: none; text-align: left; font: inherit; 
     <div class="lb-askrow"><input id="lbAskName" type="text" maxlength="80" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="ชื่อไฟล์"><span>.bin</span></div>
     <div class="lb-askbtns"><button class="lb-act" id="lbAskNo" type="button">ยกเลิก</button><button class="lb-act main" id="lbAskKeep" type="button">💾 เก็บเข้าคลังไฟล์</button><button class="lb-act" id="lbAskOut" type="button">เก็บ + ส่งออกไฟล์</button></div>
     <small id="lbAskHint"></small>
+  </div>
+</div>
+
+<div class="tn-ced" id="prCed" hidden>
+  <div class="tn-cedbox" role="dialog" aria-label="พิมพ์ค่า">
+    <div class="tn-cedhd"><span id="cedWhere"></span><span id="cedWas" style="flex:none"></span></div>
+    <div class="tn-cedrow"><input id="cedNum" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-label="ค่าใหม่"><button id="cedSign" type="button" title="สลับบวก/ลบ">+/−</button><button id="cedOk" type="button">ตั้งค่า</button><button id="cedNext" type="button">ถัดไป →</button><button id="cedX" type="button" aria-label="ปิด">✕</button></div>
+    <div class="tn-cednote" id="cedNote"></div>
   </div>
 </div>
 
@@ -3192,7 +3219,7 @@ function shDetectECU(bin) {
   $('bFull').addEventListener('click', async () => {
     try { if (!document.fullscreenElement) { await document.documentElement.requestFullscreen(); try { await screen.orientation.lock('landscape'); } catch (e) {} } else await document.exitFullscreen(); } catch (e) {}
   });
-  function show(tab) {
+  function show(tab) { if (ced && ced.open) cedClose();
     const v = { gauge: 'vGauge', drag: 'vDrag', log: 'vLog', tune: 'vTune', remap: 'vRemap', read: 'vRead', files: 'vFiles', dtc: 'vDtc', smk: 'vSmk' }, t = { gauge: 'tGauge', drag: 'tDrag', log: 'tLog', tune: 'tTune', remap: 'tRemap', read: 'tRead', files: 'tFiles', dtc: 'tDtc', smk: 'tSmk' };
     if (!v[tab]) tab = 'gauge';
     for (const k in v) { $(v[k]).hidden = k !== tab; $(t[k]).setAttribute('aria-selected', k === tab); }
@@ -3219,7 +3246,7 @@ function shDetectECU(bin) {
   setTheme(store.get('zar.theme', 0));
   rmSetFile();                                            // hide the file rows until a .bin is picked
   histRender();                                           // paint the flash history
-  try { $('appVer').textContent = 'v61'; } catch (e) {}
+  try { $('appVer').textContent = 'v62'; } catch (e) {}
   syncGpsSource();
   (function loop() { drawTach(); requestAnimationFrame(loop); })();
   paintTiles(); paintDrag(); paintDragLive();
@@ -3390,7 +3417,7 @@ function shDetectECU(bin) {
       const el = document.querySelector('.tn-main'); if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     }
   }
-  function setMode(md) {
+  function setMode(md) { if (ced && ced.open) cedClose();
     TN.mode = md; document.querySelectorAll('#tnModes .tn-mode').forEach(b => b.classList.toggle('on', b.dataset.md === md));
     const have = !!TN.model;
     if (!have) { $('tnPick').hidden = false; $('tnEasy').hidden = true; $('tnPro').hidden = true; const w0 = document.querySelector('#vTune .tnwrap'); if (w0) w0.classList.remove('promode'); updateSide(); return; }
@@ -3605,7 +3632,7 @@ function shDetectECU(bin) {
   }
   // builds the table once per table / view change; paintCells() then refreshes values in place (scroll position,
   // selection and the finger's grip on a cell survive an adjustment)
-  function renderGrid() {
+  function renderGrid() { if (ced && ced.open) cedClose();
     const t = TN.proT, grid = $('prGrid'); grid.innerHTML = ''; if (!t) { $('prTName').textContent = '—'; $('prHandle').hidden = true; return; }
     const g = geom(t), eq = compileEq(g.eq), cmp = $('prCmp').checked, two = g.rc > 1 && g.cc > 1;
     $('prTName').textContent = t.title + ' · ' + g.rc + '×' + g.cc;
@@ -3703,7 +3730,9 @@ function shDetectECU(bin) {
         const cell = { r: +td.dataset.r, c: +td.dataset.c };
         if (TN.range === 1 && selAnchor) { TN.range = 0; selApply(selAnchor, cell); }     // "เลือกช่วง": this tap is the last cell of the block
         else if (TN.range === 2) { TN.range = 1; selAnchor = cell; selApply(cell, cell); }  // ... and this one the first
-        else if (e.shiftKey && selAnchor) selApply(selAnchor, cell); else { TN.range = 0; selAnchor = cell; selApply(cell, cell); }
+        else if (e.shiftKey && selAnchor) selApply(selAnchor, cell);
+        else if (TN.sel.size === 1 && TN.sel.has(cell.r * g.cc + cell.c) && !$('prCmp').checked) cedOpen();   // tapped the chosen cell again: type its value
+        else { TN.range = 0; selAnchor = cell; selApply(cell, cell); }
         return;
       }
       if (!th) return; TN.range = 0;
@@ -3745,6 +3774,71 @@ function shDetectECU(bin) {
     const d = sum - osum, was = Math.abs(d) > 1e-9 ? ' · เดิม ' + tnFmt(osum / n) + (Math.abs(osum) > 1e-9 ? ' (' + (d > 0 ? '+' : '') + (100 * d / Math.abs(osum)).toFixed(1) + '%)' : '') : '';
     el.innerHTML = (where.length ? where.join(' · ') + ' · ' : '') + val + was;
   }
+  // ---- type a value: the box sits at the top of the screen, so the phone keyboard never covers it ----
+  var ced = { open: false };
+  const cedNumIn = () => parseFloat(String($('cedNum').value).trim().replace(',', '.').replace('−', '-'));
+  function cedFill(note, warn) {
+    const g = curG(); if (!g || !TN.sel.size) { cedClose(); return; }
+    const eq = compileEq(g.eq), keys = [...TN.sel], k0 = keys[0], r = Math.floor(k0 / g.cc), c = k0 % g.cc, o = coff(g, r, c);
+    const t = TN.proT, xs = axisVals(t, 'x'), ys = axisVals(t, 'y'), two = g.rc > 1 && g.cc > 1, w = [];
+    if (g.rc > 1) w.push(ys ? (two ? escH(axName(t, 'y', 'RPM')) + ' ' : '') + '<b>' + escH(axLab(ys[r])) + '</b>' : 'แถว <b>' + (r + 1) + '</b>');
+    if (g.cc > 1) w.push(xs ? (two ? escH(axName(t, 'x', 'TPS')) + ' ' : '') + '<b>' + escH(axLab(xs[c])) + '</b>' : 'ช่อง <b>' + (c + 1) + '</b>');
+    $('cedWhere').innerHTML = keys.length > 1 ? 'ใส่ค่าเดียวกันทั้ง <b>' + keys.length + ' ช่อง</b>' : (w.join(' · ') || escH(t.title));
+    const cur = eq.fwd(rawAt(TN.work, g, o)), was = eq.fwd(rawAt(TN.orig, g, o));
+    $('cedWas').innerHTML = keys.length > 1 ? '' : 'เดิม <b>' + tnFmt(was) + '</b>';
+    const inp = $('cedNum'); inp.value = keys.length > 1 ? '' : tnFmt(cur); inp.placeholder = keys.length > 1 ? 'ค่าใหม่' : '';
+    $('cedNext').hidden = keys.length > 1;
+    const nt = $('cedNote'); nt.textContent = note || ''; nt.className = 'tn-cednote' + (warn ? ' warn' : '');
+    document.querySelectorAll('#prGrid td.ced').forEach(x => x.classList.remove('ced'));
+    if (keys.length === 1) { const td = $('prGrid').tBodies[0] && $('prGrid').tBodies[0].rows[r] && $('prGrid').tBodies[0].rows[r].cells[c + 1]; if (td) { td.classList.add('ced'); cedShow(td); } }
+    try { inp.focus(); inp.select(); } catch (e) {}
+  }
+  function cedShow(td) {                                         // keep the cell visible below the box
+    const wrap = $('prWrap'), wr = wrap.getBoundingClientRect(), cr = td.getBoundingClientRect(), top = $('prCed').firstElementChild.getBoundingClientRect().bottom + 6;
+    if (cr.left < wr.left + 40 || cr.right > wr.right) wrap.scrollLeft += cr.left - wr.left - wrap.clientWidth / 2;
+    if (cr.top < Math.max(wr.top, top) + 26 || cr.bottom > wr.bottom) wrap.scrollTop += cr.top - Math.max(wr.top, top) - 40;
+    const r2 = td.getBoundingClientRect();
+    if (r2.top < top) window.scrollBy(0, r2.top - top - 8);
+  }
+  function cedOpen() {
+    const g = curG(); if (!g) return;
+    if ($('prCmp').checked) { toast('กำลังดูไฟล์เดิม — ปิด "เทียบไฟล์เดิม" ก่อนแก้ค่า'); return; }
+    if (!TN.sel.size) { toast('แตะเลือกช่องก่อน แล้วกด ✎ พิมพ์ค่า (หรือแตะช่องเดิมซ้ำ)'); return; }
+    ced.open = true; $('prCed').hidden = false; cedPlace(); cedFill();
+  }
+  function cedClose() {
+    if (!ced.open) return; ced.open = false; $('prCed').hidden = true;
+    document.querySelectorAll('#prGrid td.ced').forEach(x => x.classList.remove('ced'));
+    try { $('cedNum').blur(); } catch (e) {} setTimeout(fitPro, 250);
+  }
+  function cedPlace() {                                          // iPhone: with the keyboard up the page is scrolled under a fixed box: follow the visible area
+    const vv = window.visualViewport; $('prCed').style.top = vv ? Math.max(0, vv.offsetTop) + 'px' : '0';
+  }
+  if (window.visualViewport) { visualViewport.addEventListener('resize', () => { if (ced.open) cedPlace(); }); visualViewport.addEventListener('scroll', () => { if (ced.open) cedPlace(); }); }
+  // set the typed value; returns false when nothing could be set
+  function cedSet() {
+    const v = cedNumIn(); if (isNaN(v)) { const nt = $('cedNote'); nt.textContent = 'พิมพ์ตัวเลขก่อน'; nt.className = 'tn-cednote warn'; return false; }
+    const g = curG(), eq = compileEq(g.eq), k0 = [...TN.sel][0], o = coff(g, Math.floor(k0 / g.cc), k0 % g.cc);
+    const prev = TN.adj; TN.adj = 'set'; applyAdj(v); TN.adj = prev;
+    updateSelInfo(g, eq);
+    const got = eq.fwd(rawAt(TN.work, g, o)), lim = rawLim(g), a = eq.fwd(lim[0]), b = eq.fwd(lim[1]);
+    return { v, got, out: v < Math.min(a, b) - 1e-9 || v > Math.max(a, b) + 1e-9, exact: tnFmt(got) === tnFmt(v) };
+  }
+  function cedNextCell() {
+    const g = curG(), k0 = [...TN.sel][0]; let r = Math.floor(k0 / g.cc), c = k0 % g.cc + 1;
+    if (c >= g.cc) { c = 0; r++; } if (r >= g.rc) return false;
+    selAnchor = { r, c }; selApply(selAnchor, selAnchor); return true;
+  }
+  const cedNote = res => !res || res.exact ? '' : res.out ? 'เกินขีดจำกัดของตารางนี้ — ได้ ' + tnFmt(res.got) : 'ตารางนี้เก็บได้เป็นขั้น ๆ — ได้ ' + tnFmt(res.got) + ' (ใกล้ ' + tnFmt(res.v) + ' ที่สุด)';
+  $('cedOk').addEventListener('click', () => { const res = cedSet(); if (!res) return; if (!res.exact && !res.out) toast(cedNote(res), 3500); cedClose(); });   // over the limit: applyAdj has already said so
+  const goNext = () => { const res = cedSet(); if (!res) return; const n = cedNote(res); if (TN.sel.size > 1) { cedClose(); return; }
+    if (cedNextCell()) cedFill(n, !!n); else { if (n) toast(n, 3500); cedClose(); toast('ช่องสุดท้ายของตารางแล้ว'); } };
+  $('cedNext').addEventListener('click', goNext);
+  $('cedX').addEventListener('click', cedClose);
+  $('cedSign').addEventListener('click', () => { const el = $('cedNum'), v = el.value.trim().replace('−', '-'); el.value = v.charAt(0) === '-' ? v.slice(1) : '-' + v; el.focus(); });
+  $('cedNum').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (TN.sel.size > 1) $('cedOk').click(); else goNext(); } else if (e.key === 'Escape') cedClose(); });
+  $('prType').addEventListener('click', cedOpen);
+
   function pushUndo() { TN.undo.push(TN.work.slice()); if (TN.undo.length > 12) TN.undo.shift(); }
   function applyAdj(v) {
     if (!TN.proT) return;
