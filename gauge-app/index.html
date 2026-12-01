@@ -696,7 +696,8 @@ button.tn-own { width: 100%; background: none; text-align: left; font: inherit; 
 .tn-cedrow #cedX { min-width: 40px; border-color: var(--line); background: none; color: var(--muted); }
 .tn-cednote { font-size: 12px; color: var(--muted); min-height: 1em; }
 .tn-cednote.warn { color: var(--amber); }
-.tn-table td.ced { outline: 2px solid #fff; outline-offset: -2px; }
+.tn-table td.ced, .tn-table th.ced { outline: 2px solid #fff; outline-offset: -2px; }
+.tn-table th.axed { color: #ffd34d; }
 @media (max-height: 560px) and (orientation: landscape) { #prType .tn-tl { display: none; } #prType { min-width: 40px; } }
 
 /* working logs are kept off every page (still collected in the page for debugging, never shown) */
@@ -710,7 +711,7 @@ button.tn-own { width: 100%; background: none; text-align: left; font: inherit; 
 <div class="app">
   <header class="bar">
     <div class="logo"><b>ZAR</b> RACING</div>
-    <span class="ver" id="appVer">v63</span>
+    <span class="ver" id="appVer">v64</span>
     <div class="chips">
       <span class="chip bad" id="cBle"><span class="dot"></span><span>BT OFF</span></span>
       <span class="chip" id="cEcu"><span class="dot"></span><span>ECU</span></span>
@@ -3249,7 +3250,7 @@ function shDetectECU(bin) {
   setTheme(store.get('zar.theme', 0));
   rmSetFile();                                            // hide the file rows until a .bin is picked
   histRender();                                           // paint the flash history
-  try { $('appVer').textContent = 'v63'; } catch (e) {}
+  try { $('appVer').textContent = 'v64'; } catch (e) {}
   syncGpsSource();
   (function loop() { drawTach(); requestAnimationFrame(loop); })();
   paintTiles(); paintDrag(); paintDragLive();
@@ -3618,9 +3619,16 @@ function shDetectECU(bin) {
     fitPro();
   }
   function tnFmt(v) { const a = Math.abs(v); return a === 0 ? '0' : a < 1 ? v.toFixed(3) : a < 100 ? v.toFixed(2) : Math.round(v).toString(); }
-  function axisVals(t, which) {
+  // the table an axis is linked to in the file (the only kind of axis that can be edited)
+  function axisRef(t, which) {
+    const a = t && t.ax[which]; if (!a || !a.embed || !a.embed.linkobjid) return null;
+    const lt = TN.xdf.byId[a.embed.linkobjid], g = lt ? geom(lt) : null; return g ? { lt, g, eq: compileEq(g.eq), n: g.rc * g.cc } : null;
+  }
+  const axOff = (A, i) => coff(A.g, Math.floor(i / A.g.cc), i % A.g.cc);
+  function axisVals(t, which, src) {
     const a = t.ax[which]; if (!a) return null;
-    if (a.embed && a.embed.linkobjid) { const lt = TN.xdf.byId[a.embed.linkobjid], g = lt ? geom(lt) : null; if (g) { const eq = compileEq(g.eq), out = []; const n = g.rc * g.cc; for (let i = 0; i < n; i++) out.push(eq.fwd(rawAt(TN.orig, g, coff(g, Math.floor(i / g.cc), i % g.cc)))); return out; } }
+    src = src || (TN.work && !($('prCmp') && $('prCmp').checked) ? TN.work : TN.orig);
+    const A = axisRef(t, which); if (A) { const out = []; for (let i = 0; i < A.n; i++) out.push(A.eq.fwd(rawAt(src, A.g, axOff(A, i)))); return out; }
     if (a.labels && a.labels.length && a.labels.some(v => v !== a.labels[0])) return a.labels;      // labels left at their default (all the same) are not an axis; a label may be a word (HIGH / LOW)
     return null;
   }
@@ -3655,10 +3663,21 @@ function shDetectECU(bin) {
     paintCells(g, eq, true); renderQuick();
     lastRC = -1; rtHide();                                    // reset live cursor for the new table
   }
+  function paintAxes(t, g, src) {
+    const grid = $('prGrid'); if (!grid.tHead || !grid.tBodies.length) return;
+    for (const which of ['x', 'y']) {
+      const A = axisRef(t, which); if (!A) continue;
+      const cells = which === 'x' ? [...grid.tHead.rows[0].cells].slice(1) : [...grid.tBodies[0].rows].map(r => r.cells[0]);
+      cells.forEach((th, i) => { if (i >= A.n) return; const o = axOff(A, i), txt = axLab(A.eq.fwd(rawAt(src, A.g, o)));
+        if (th.textContent !== txt) th.textContent = txt;
+        th.classList.toggle('axed', src === TN.work && (TN.work[o] !== TN.orig[o] || (A.g.bytes === 2 && TN.work[o + 1] !== TN.orig[o + 1]))); });
+    }
+  }
   function paintCells(g, eq, fresh) {
     const t = TN.proT, grid = $('prGrid'); if (!t) return; if (!grid.tBodies.length) { renderGrid(); return; }
     g = g || geom(t); eq = eq || compileEq(g.eq);
     const cmp = $('prCmp').checked, src = cmp ? TN.orig : TN.work, rows = grid.tBodies[0].rows;
+    paintAxes(t, g, src);
     let vmin = Infinity, vmax = -Infinity;
     if (g.rc * g.cc > 2) for (let r = 0; r < g.rc; r++) for (let c = 0; c < g.cc; c++) { const v = eq.fwd(rawAt(src, g, coff(g, r, c))); if (v < vmin) vmin = v; if (v > vmax) vmax = v; }
     const span = vmax - vmin, heatOn = span > 1e-9; let flashed = 0;
@@ -3740,8 +3759,12 @@ function shDetectECU(bin) {
       }
       if (!th) return; TN.range = 0;
       if (th.classList.contains('corner')) { selAnchor = { r: 0, c: 0 }; selApply(selAnchor, { r: g.rc - 1, c: g.cc - 1 }); }
-      else if (th.parentNode.parentNode.tagName === 'THEAD') { const c = th.cellIndex - 1; selAnchor = { r: 0, c: e.shiftKey && selAnchor ? selAnchor.c : c }; selApply(selAnchor, { r: g.rc - 1, c }); }
-      else { const r = th.parentNode.rowIndex - 1; selAnchor = { r: e.shiftKey && selAnchor ? selAnchor.r : r, c: 0 }; selApply(selAnchor, { r, c: g.cc - 1 }); }
+      else if (th.parentNode.parentNode.tagName === 'THEAD') { const c = th.cellIndex - 1;
+        if (!e.shiftKey && lineChosen(g, 'col', c)) { cedOpenAxis('x', c); return; }
+        selAnchor = { r: 0, c: e.shiftKey && selAnchor ? selAnchor.c : c }; selApply(selAnchor, { r: g.rc - 1, c }); }
+      else { const r = th.parentNode.rowIndex - 1;
+        if (!e.shiftKey && lineChosen(g, 'row', r)) { cedOpenAxis('y', r); return; }
+        selAnchor = { r: e.shiftKey && selAnchor ? selAnchor.r : r, c: 0 }; selApply(selAnchor, { r, c: g.cc - 1 }); }
     });
   }
   function placeHandle(g, b) {
@@ -3778,9 +3801,42 @@ function shDetectECU(bin) {
     el.innerHTML = (where.length ? where.join(' · ') + ' · ' : '') + val + was;
   }
   // ---- type a value: the box sits at the top of the screen, so the phone keyboard never covers it ----
-  var ced = { open: false };
+  var ced = { open: false, ax: null };
+  const lineChosen = (g, kind, k) => { const n = kind === 'col' ? g.rc : g.cc; if (TN.sel.size !== n) return false;
+    for (let i = 0; i < n; i++) if (!TN.sel.has(kind === 'col' ? i * g.cc + k : k * g.cc + i)) return false; return true; };
+  function axisTh(which, i) { const grid = $('prGrid'); return which === 'x' ? grid.tHead && grid.tHead.rows[0].cells[i + 1] : grid.tBodies[0] && grid.tBodies[0].rows[i] && grid.tBodies[0].rows[i].cells[0]; }
+  function cedOpenAxis(which, i) {
+    const t = TN.proT; if (!t) return;
+    if ($('prCmp').checked) { toast('กำลังดูไฟล์เดิม — ปิด "เทียบไฟล์เดิม" ก่อนแก้ค่า'); return; }
+    const A = axisRef(t, which);
+    if (!A || i >= A.n) { toast('แกนนี้เป็นแค่ป้ายชื่อใน XDF — แก้ได้เฉพาะแกนที่ผูกกับตารางในไฟล์', 3500); return; }
+    ced.ax = { which, i }; ced.open = true; $('prCed').hidden = false; cedPlace(); cedFill();
+  }
+  function cedFillAxis(note, warn) {
+    const t = TN.proT, A = axisRef(t, ced.ax.which), i = ced.ax.i, o = axOff(A, i), g = curG();
+    const nm = axName(t, ced.ax.which, ced.ax.which === 'x' ? 'TPS' : 'RPM');
+    $('cedWhere').innerHTML = 'แกน <b>' + escH(g && g.rc > 1 && g.cc > 1 ? nm : A.lt.title) + '</b> ช่อง <b>' + (i + 1) + '/' + A.n + '</b> <small>(ใช้ร่วมทุกตารางที่ผูกแกนนี้)</small>';
+    $('cedWas').innerHTML = 'เดิม <b>' + tnFmt(A.eq.fwd(rawAt(TN.orig, A.g, o))) + '</b>';
+    const inp = $('cedNum'); inp.value = tnFmt(A.eq.fwd(rawAt(TN.work, A.g, o))); inp.placeholder = ''; $('cedNext').hidden = false;
+    const nt = $('cedNote'); nt.textContent = note || ''; nt.className = 'tn-cednote' + (warn ? ' warn' : '');
+    document.querySelectorAll('#prGrid .ced').forEach(x => x.classList.remove('ced'));
+    const th = axisTh(ced.ax.which, i); if (th) { th.classList.add('ced'); cedShow(th); }
+    try { inp.focus(); inp.select(); } catch (e) {}
+  }
+  function cedSetAxis() {
+    const v = cedNumIn(); if (isNaN(v)) { const nt = $('cedNote'); nt.textContent = 'พิมพ์ตัวเลขก่อน'; nt.className = 'tn-cednote warn'; return false; }
+    const t = TN.proT, A = axisRef(t, ced.ax.which), i = ced.ax.i, o = axOff(A, i);
+    const lim = rawLim(A.g), lo = A.eq.fwd(lim[0]), hi = A.eq.fwd(lim[1]), out = v < Math.min(lo, hi) - 1e-9 || v > Math.max(lo, hi) + 1e-9;
+    pushUndo(); TN.shadow.clear(); setRaw(TN.work, A.g, o, A.eq.inv(v));
+    paintCells(); refreshEdits(); updateSelInfo(curG(), compileEq(curG().eq));
+    const got = A.eq.fwd(rawAt(TN.work, A.g, o)), at = k => A.eq.fwd(rawAt(TN.work, A.g, axOff(A, k)));
+    const order = (i > 0 && got < at(i - 1) - 1e-9) || (i < A.n - 1 && got > at(i + 1) + 1e-9);
+    return { v, got, out, exact: tnFmt(got) === tnFmt(v), order };
+  }
+
   const cedNumIn = () => parseFloat(String($('cedNum').value).trim().replace(',', '.').replace('−', '-'));
   function cedFill(note, warn) {
+    if (ced.ax) { cedFillAxis(note, warn); return; }
     const g = curG(); if (!g || !TN.sel.size) { cedClose(); return; }
     const eq = compileEq(g.eq), keys = [...TN.sel], k0 = keys[0], r = Math.floor(k0 / g.cc), c = k0 % g.cc, o = coff(g, r, c);
     const t = TN.proT, xs = axisVals(t, 'x'), ys = axisVals(t, 'y'), two = g.rc > 1 && g.cc > 1, w = [];
@@ -3807,11 +3863,11 @@ function shDetectECU(bin) {
     const g = curG(); if (!g) return;
     if ($('prCmp').checked) { toast('กำลังดูไฟล์เดิม — ปิด "เทียบไฟล์เดิม" ก่อนแก้ค่า'); return; }
     if (!TN.sel.size) { toast('แตะเลือกช่องก่อน แล้วกด ✎ พิมพ์ค่า (หรือแตะช่องเดิมซ้ำ)'); return; }
-    ced.open = true; $('prCed').hidden = false; cedPlace(); cedFill();
+    ced.ax = null; ced.open = true; $('prCed').hidden = false; cedPlace(); cedFill();
   }
   function cedClose() {
-    if (!ced.open) return; ced.open = false; $('prCed').hidden = true;
-    document.querySelectorAll('#prGrid td.ced').forEach(x => x.classList.remove('ced'));
+    if (!ced.open) return; ced.open = false; ced.ax = null; $('prCed').hidden = true;
+    document.querySelectorAll('#prGrid .ced').forEach(x => x.classList.remove('ced'));
     try { $('cedNum').blur(); } catch (e) {} setTimeout(fitPro, 250);
   }
   function cedPlace() {                                          // iPhone: with the keyboard up the page is scrolled under a fixed box: follow the visible area
@@ -3820,6 +3876,7 @@ function shDetectECU(bin) {
   if (window.visualViewport) { visualViewport.addEventListener('resize', () => { if (ced.open) cedPlace(); }); visualViewport.addEventListener('scroll', () => { if (ced.open) cedPlace(); }); }
   // set the typed value; returns false when nothing could be set
   function cedSet() {
+    if (ced.ax) return cedSetAxis();
     const v = cedNumIn(); if (isNaN(v)) { const nt = $('cedNote'); nt.textContent = 'พิมพ์ตัวเลขก่อน'; nt.className = 'tn-cednote warn'; return false; }
     const g = curG(), eq = compileEq(g.eq), k0 = [...TN.sel][0], o = coff(g, Math.floor(k0 / g.cc), k0 % g.cc);
     const prev = TN.adj; TN.adj = 'set'; applyAdj(v); TN.adj = prev;
@@ -3828,18 +3885,19 @@ function shDetectECU(bin) {
     return { v, got, out: v < Math.min(a, b) - 1e-9 || v > Math.max(a, b) + 1e-9, exact: tnFmt(got) === tnFmt(v) };
   }
   function cedNextCell() {
+    if (ced.ax) { const A = axisRef(TN.proT, ced.ax.which); if (ced.ax.i + 1 >= A.n) return false; ced.ax.i++; return true; }
     const g = curG(), k0 = [...TN.sel][0]; let r = Math.floor(k0 / g.cc), c = k0 % g.cc + 1;
     if (c >= g.cc) { c = 0; r++; } if (r >= g.rc) return false;
     selAnchor = { r, c }; selApply(selAnchor, selAnchor); return true;
   }
-  const cedNote = res => !res || res.exact ? '' : res.out ? 'เกินขีดจำกัดของตารางนี้ — ได้ ' + tnFmt(res.got) : 'ตารางนี้เก็บได้เป็นขั้น ๆ — ได้ ' + tnFmt(res.got) + ' (ใกล้ ' + tnFmt(res.v) + ' ที่สุด)';
-  $('cedOk').addEventListener('click', () => { const res = cedSet(); if (!res) return; if (!res.exact && !res.out) toast(cedNote(res), 3500); cedClose(); });   // over the limit: applyAdj has already said so
-  const goNext = () => { const res = cedSet(); if (!res) return; const n = cedNote(res); if (TN.sel.size > 1) { cedClose(); return; }
-    if (cedNextCell()) cedFill(n, !!n); else { if (n) toast(n, 3500); cedClose(); toast('ช่องสุดท้ายของตารางแล้ว'); } };
+  const cedNote = res => !res ? '' : res.order ? 'แกนกลับลำดับ — ค่าต้องไม่น้อยกว่าช่องก่อนหน้า และไม่มากกว่าช่องถัดไป' + (res.exact ? '' : ' · ได้ ' + tnFmt(res.got)) : res.exact ? '' : res.out ? 'เกินขีดจำกัดของตารางนี้ — ได้ ' + tnFmt(res.got) : 'ตารางนี้เก็บได้เป็นขั้น ๆ — ได้ ' + tnFmt(res.got) + ' (ใกล้ ' + tnFmt(res.v) + ' ที่สุด)';
+  $('cedOk').addEventListener('click', () => { const res = cedSet(); if (!res) return; if (res.order || (!res.exact && !(res.out && !ced.ax))) toast(cedNote(res), 4000); cedClose(); });   // over the limit: applyAdj has already said so
+  const goNext = () => { const isAx = !!ced.ax, res = cedSet(); if (!res) return; const n = cedNote(res); if (!isAx && TN.sel.size > 1) { cedClose(); return; }
+    if (cedNextCell()) cedFill(n, !!n); else { if (n) toast(n, 3500); cedClose(); toast(isAx ? 'ช่องสุดท้ายของแกนแล้ว' : 'ช่องสุดท้ายของตารางแล้ว'); } };
   $('cedNext').addEventListener('click', goNext);
   $('cedX').addEventListener('click', cedClose);
   $('cedSign').addEventListener('click', () => { const el = $('cedNum'), v = el.value.trim().replace('−', '-'); el.value = v.charAt(0) === '-' ? v.slice(1) : '-' + v; el.focus(); });
-  $('cedNum').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (TN.sel.size > 1) $('cedOk').click(); else goNext(); } else if (e.key === 'Escape') cedClose(); });
+  $('cedNum').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (!ced.ax && TN.sel.size > 1) $('cedOk').click(); else goNext(); } else if (e.key === 'Escape') cedClose(); });
   $('prType').addEventListener('click', cedOpen);
 
   function pushUndo() { TN.undo.push(TN.work.slice()); if (TN.undo.length > 12) TN.undo.shift(); }
