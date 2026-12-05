@@ -702,6 +702,14 @@ button.tn-own { width: 100%; background: none; text-align: left; font: inherit; 
 
 /* working logs are kept off every page (still collected in the page for debugging, never shown) */
 #rTrace, #rdTrace, #skTrace, #bReadLog, #bSkLog { display: none !important; }
+
+/* switches (XDF flags) in the table list */
+.tn-flag u { flex: none; width: 34px; height: 19px; border-radius: 10px; background: #2a3038; border: 1px solid var(--line); position: relative; transition: background .15s; }
+.tn-flag u::after { content: ''; position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #8a94a3; transition: left .15s, background .15s; }
+.tn-flag.fon u { background: rgba(255,176,32,.35); border-color: #ffb020; }
+.tn-flag.fon u::after { left: 17px; background: #ffd34d; }
+.tn-flag i { font-size: 11.5px; }
+.tn-flag.fon i { color: #ffd34d; }
 </style>
 </head>
 <body>
@@ -711,7 +719,7 @@ button.tn-own { width: 100%; background: none; text-align: left; font: inherit; 
 <div class="app">
   <header class="bar">
     <div class="logo"><b>ZAR</b> RACING</div>
-    <span class="ver" id="appVer">v65</span>
+    <span class="ver" id="appVer">v66</span>
     <div class="chips">
       <span class="chip bad" id="cBle"><span class="dot"></span><span>BT OFF</span></span>
       <span class="chip" id="cEcu"><span class="dot"></span><span>ECU</span></span>
@@ -3250,7 +3258,7 @@ function shDetectECU(bin) {
   setTheme(store.get('zar.theme', 0));
   rmSetFile();                                            // hide the file rows until a .bin is picked
   histRender();                                           // paint the flash history
-  try { $('appVer').textContent = 'v65'; } catch (e) {}
+  try { $('appVer').textContent = 'v66'; } catch (e) {}
   syncGpsSource();
   (function loop() { drawTach(); requestAnimationFrame(loop); })();
   paintTiles(); paintDrag(); paintDragLive();
@@ -3279,7 +3287,15 @@ function shDetectECU(bin) {
       for (let k = 0; k < ax.length; k++) { const a = ax[k], e = _ca(a, 'EMBEDDEDDATA'), m = a.getElementsByTagName('MATH')[0], ei = _ca(a, 'embedinfo'); const labels = [], ls = a.getElementsByTagName('LABEL'); for (let j = 0; j < ls.length; j++) { const lv = ls[j].getAttribute('value'), ln = Number(lv); labels.push(lv !== null && lv.trim() !== '' && !isNaN(ln) ? ln : thaiFix(String(lv || '')).trim()); } o.ax[a.getAttribute('id')] = { eq: m ? m.getAttribute('equation') : null, e, embed: ei, labels, units: thaiFix(_ct(a, 'units')) }; }
       tables.push(o); byId[o.id] = o;
     }
-    return { tables, byId };
+    // single values (XDFCONSTANT) become 1x1 tables; switches (XDFFLAG: one bit/mask of a byte) are kept apart
+    const cs = root.getElementsByTagName('XDFCONSTANT');
+    for (let i = 0; i < cs.length; i++) { const c = cs[i], e = _ca(c, 'EMBEDDEDDATA'); if (!e || e.mmedaddress == null) continue; const m = c.getElementsByTagName('MATH')[0];
+      const o = { id: c.getAttribute('uniqueid'), title: thaiFix(_ct(c, 'title')), ax: { z: { eq: m ? m.getAttribute('equation') : null, e, embed: null, labels: [], units: '' } }, isConst: true };
+      tables.push(o); byId[o.id] = o; }
+    const flags = [], fl = root.getElementsByTagName('XDFFLAG');
+    for (let i = 0; i < fl.length; i++) { const f = fl[i], e = _ca(f, 'EMBEDDEDDATA'); if (!e || e.mmedaddress == null) continue;
+      flags.push({ id: f.getAttribute('uniqueid'), title: thaiFix(_ct(f, 'title')).trim() || 'สวิตช์', addr: tnum(e.mmedaddress, 0), bytes: Math.max(1, (tnum(e.mmedelementsizebits, 8) || 8) / 8), le: !!(tnum(e.mmedtypeflags, 0) & 2), mask: tnum(_ct(f, 'mask'), 1) || 1 }); }
+    return { tables, byId, flags };
   }
   // Table geometry, read the way TunerPro does (same rules as ZarTune in the Windows tool):
   //  - mmedtypeflags: 0x01 signed, 0x02 LSB first (no 0x02 = MSB first: the 56K H8 boxes, and a few single tables
@@ -3434,7 +3450,7 @@ function shDetectECU(bin) {
   function diffBytes() { let n = 0; const a = TN.orig, b = TN.work; if (!a) return 0; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) n++; return n; }
   function refreshEdits() { const n = diffBytes(); const e = $('tnEdits'); e.hidden = !TN.model; $('tnBytes').textContent = n; e.style.opacity = n ? 1 : .55; markTree(); }
   function tableChanged(t) { const g = geom(t); if (!g || !TN.orig) return false; for (let r = 0; r < g.rc; r++) for (let c = 0; c < g.cc; c++) { const o = coff(g, r, c); if (TN.work[o] !== TN.orig[o]) return true; if (g.bytes === 2 && TN.work[o + 1] !== TN.orig[o + 1]) return true; } return false; }
-  function markTree() { if (!TN.xdf) return; document.querySelectorAll('#tnTree .tn-t').forEach(b => { const t = TN.xdf.byId[b.dataset.id]; b.classList.toggle('tuned', !!(t && tableChanged(t))); }); if (TN.proT) $('prTName').classList.toggle('tuned', tableChanged(TN.proT)); }
+  function markTree() { if (!TN.xdf) return; document.querySelectorAll('#tnTree .tn-t:not(.tn-flag)').forEach(b => { const t = TN.xdf.byId[b.dataset.id]; b.classList.toggle('tuned', !!(t && tableChanged(t))); }); if (TN.proT) $('prTName').classList.toggle('tuned', tableChanged(TN.proT)); }
 
   // ---------- EASY MODE ----------
   function bandRows(g) { const rc = g.rc, a = Math.floor(rc / 3), b = Math.floor(2 * rc / 3); return { lo: [0, a], mid: [a, b], hi: [b, rc] }; }
@@ -3500,7 +3516,7 @@ function shDetectECU(bin) {
     $('prSign').addEventListener('click', () => { const el = $('prNum'), v = el.value.trim().replace('−', '-'); el.value = v.charAt(0) === '-' ? v.slice(1) : '-' + v; });
     $('prCustom').addEventListener('click', () => { TN.custom = !TN.custom; renderQuick(); });
     $('prCmp').addEventListener('change', renderGrid);
-    $('prUndo').addEventListener('click', () => { if (!TN.undo.length) return; TN.shadow.clear(); TN.work.set(TN.undo.pop()); paintCells(); refreshEdits(); });
+    $('prUndo').addEventListener('click', () => { if (!TN.undo.length) return; TN.shadow.clear(); TN.work.set(TN.undo.pop()); paintCells(); refreshEdits(); paintFlags(); });
     $('prResetT').addEventListener('click', () => { if (!TN.proT) return; pushUndo(); TN.shadow.clear(); const g = geom(TN.proT); for (let r = 0; r < g.rc; r++) for (let c = 0; c < g.cc; c++) { const o = coff(g, r, c); TN.work[o] = TN.orig[o]; if (g.bytes === 2) TN.work[o + 1] = TN.orig[o + 1]; } paintCells(); refreshEdits(); });
     $('prSelAll').addEventListener('click', () => { const g = curG(); if (!g) return; TN.range = 0; selAnchor = { r: 0, c: 0 }; selApply(selAnchor, { r: g.rc - 1, c: g.cc - 1 }); });
     $('prSelRow').addEventListener('click', () => selLine('row'));
@@ -3584,9 +3600,34 @@ function shDetectECU(bin) {
     buildTree(''); renderGrid();
   }
   // grouped XDF-style table tree in the left panel
+  // ---- switches (XDF flags), checked the way TunerPro does: all bits of the mask set ----
+  const flagRaw = (buf, f) => f.bytes === 1 ? buf[f.addr] : f.le ? buf[f.addr] | (buf[f.addr + 1] << 8) : (buf[f.addr] << 8) | buf[f.addr + 1];
+  const flagOn = (buf, f) => buf && f.addr + f.bytes <= buf.length && (flagRaw(buf, f) & f.mask) === f.mask;
+  function flagSet(f, on) {
+    const v = on ? flagRaw(TN.work, f) | f.mask : flagRaw(TN.work, f) & ~f.mask & 0xFFFF;
+    if (f.bytes === 1) TN.work[f.addr] = v & 0xFF; else if (f.le) { TN.work[f.addr] = v & 0xFF; TN.work[f.addr + 1] = (v >> 8) & 0xFF; } else { TN.work[f.addr] = (v >> 8) & 0xFF; TN.work[f.addr + 1] = v & 0xFF; }
+  }
+  function paintFlags() {
+    const cmp = $('prCmp') && $('prCmp').checked;
+    document.querySelectorAll('#tnTree .tn-flag').forEach(b => { const f = (TN.xdf.flags || []).find(x => x.id === b.dataset.fid); if (!f) return;
+      const on = flagOn(cmp ? TN.orig : TN.work, f), changed = flagOn(TN.work, f) !== flagOn(TN.orig, f);
+      b.classList.toggle('fon', on); b.classList.toggle('tuned', changed); b.setAttribute('aria-checked', on); b.querySelector('i').textContent = on ? 'เปิด' : 'ปิด'; });
+  }
   function buildTree(q) {
     q = (q || '').trim();
     const box = $('tnTree'); if (!box) return; box.innerHTML = '';
+    const fls = (TN.xdf.flags || []).filter(f => f.addr + f.bytes <= TN.work.length && (!q || f.title.includes(q)));
+    if (fls.length) {
+      const h = document.createElement('div'); h.className = 'tn-tg'; h.style.setProperty('--c', '#ffb020'); h.textContent = 'สวิตช์ / ปลด · ' + fls.length; box.appendChild(h);
+      fls.forEach(f => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tn-t tn-flag'; b.style.setProperty('--c', '#ffb020'); b.dataset.fid = f.id; b.setAttribute('role', 'switch');
+        const sp = document.createElement('span'); sp.textContent = f.title; const st = document.createElement('i'); b.appendChild(sp); b.appendChild(st); b.appendChild(document.createElement('u'));
+        b.addEventListener('click', () => {
+          if ($('prCmp').checked) { toast('กำลังดูไฟล์เดิม — ปิด "เทียบไฟล์เดิม" ก่อนแก้ค่า'); return; }
+          const on = !flagOn(TN.work, f); pushUndo(); flagSet(f, on); refreshEdits(); paintFlags(); $('prUndo').disabled = false;
+          toast(f.title + ' → ' + (on ? 'เปิด ✓' : 'ปิด'), 1800);
+        });
+        box.appendChild(b); });
+    }
     const all = TN.xdf.tables.filter(geom).filter(t => !q || t.title.includes(q));
     const groups = {};
     all.forEach(t => { const c = catOf(t); (groups[c.name] = groups[c.name] || { c: c.c, items: [] }).items.push(t); });
@@ -3603,7 +3644,8 @@ function shDetectECU(bin) {
         box.appendChild(b);
       });
     });
-    if (!any) box.innerHTML = '<div class="tn-empty">ไม่พบตาราง</div>';
+    if (!any && !fls.length) box.innerHTML = '<div class="tn-empty">ไม่พบตาราง</div>';
+    paintFlags();
   }
   function renderQuick() {
     const q = $('prQuick'), set = TN.adj === 'set'; q.innerHTML = '';
