@@ -1221,10 +1221,11 @@ button.tn-own { width: 100%; background: none; text-align: left; font: inherit; 
       bat: f0 & 8 ? dv.getUint8(6) / 10 : null,
       tps: f0 & 16 ? dv.getUint8(7) : null,
       ign: f0 & 32 ? (dv.getUint8(8) - 128) / 2 : null,
-      // 8.0 is the end of the AFR scale, not a mixture reading: gauge firmware before FIX9 pins a cold / dead O2
-      // sensor there (TunerPro shows the same bytes as -25.5 ...). FIX9 on sends no AFR and sets byte 1 bit 7.
-      afr: (f0 & 64) && dv.getUint8(9) > 80 ? dv.getUint8(9) / 10 : null,
-      o2off: !!(f1 & 128) || (!!(f0 & 64) && dv.getUint8(9) <= 80),
+      afr: f0 & 64 ? dv.getUint8(9) / 10 : null,
+      // FIX9 firmware on: the O2 sensor gives no mixture reading (cold / unplugged) - no AFR is sent, this bit is set.
+      // An 8.0 from older firmware stays a number: on the gauges from before 21 Nov 2026 it is what their own AFR
+      // curve shows for 0.95 V and up (a working sensor, rich), on FIX6-FIX8 a byte past the scale - no telling here.
+      o2off: !!(f1 & 128),
       mode: (f1 >> 4) & 7 || null,                                  // ZAR remap fuel MODE 1-4
       shift: !!(f0 & 128),
       gps: !!(f1 & 1), fix: !!(f1 & 2), ecu: !!(f1 & 4), ecuSpd: f1 & 8 ? dv.getUint8(13) : null,
