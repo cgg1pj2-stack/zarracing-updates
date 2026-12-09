@@ -329,6 +329,7 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
 .sk-renew { border: 1px solid #5a4a1e !important; background: rgba(255,176,32,.1) !important; color: var(--amber) !important; box-shadow: none !important; }
 .legend { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
 .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 2px; vertical-align: -2px; margin-right: 6px; }
+.legend .lgfuel { margin-top: 6px; padding-top: 8px; border-top: 1px dashed var(--line); line-height: 1.75; }
 
 @media (max-width: 760px) {
   .dash { grid-template-columns: 1fr 1fr; }
@@ -1384,7 +1385,7 @@ button.tn-own { width: 100%; background: none; text-align: left; font: inherit; 
   function paintTiles() {
     const d = S.live || {};
     setTile('kTps', d.tps, v => v.toFixed(0), { pct: d.tps });
-    setTile('kAfr', d.afr, v => v.toFixed(1), { pct: d.afr == null ? 0 : (d.afr - 8) / 12 * 100, warn: d.afr != null && d.afr < 13.8, cold: d.afr != null && d.afr > 15.2 });
+    setTile('kAfr', d.afr, v => v.toFixed(1), { pct: d.afr == null ? 0 : (d.afr - 8) / 12 * 100, warn: d.afr != null && d.afr < 11, cold: d.afr != null && d.afr >= 14 });   // rich / lean: same limits as the AF log (AFR_RICH / AFR_LEAN)
     { const off = d.afr == null && !!d.o2off, el = $('kAfr').querySelector('.lbl span:last-child'); el.textContent = off ? 'O2 ไม่ทำงาน' : 'O2'; el.classList.toggle('o2off', off); }
     setTile('kIgn', d.ign, v => v.toFixed(1));
     setTile('kMode', d.mode, v => String(v));
@@ -3096,6 +3097,9 @@ function shDetectECU(bin) {
   const LOG_TPS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16, 18, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 71, 73];
   const NR = LOG_RPM.length, NC = LOG_TPS.length;
   const CHN = { inj: 'INJ', afr: 'AFR', ign: 'IGT' };
+  // Rich / lean on this AFR scale, as the owner reads it: 9-10 rich, 11-12-13 right, 14-15-16 lean (the right value
+  // still depends on the fuel and on the bike: the legend says so). Same limits in the gauge firmware (FIX10 on).
+  const AFR_RICH = 11, AFR_LEAN = 14;                  // below 11.0 = rich, 14.0 and up = lean
   const LG = { cells: new Array(NR * NC).fill(null), cur: null, rec: true, pts: 0, inj: null, follow: true, sel: null, arm: 0,
                ch: store.get('zar.lgch', 'afr') };
   { const sv = store.get('zar.log', null); if (sv && sv.nr === NR && sv.nc === NC && Array.isArray(sv.cells)) { LG.cells = sv.cells; LG.pts = sv.pts || 0; } }
@@ -3104,7 +3108,7 @@ function shDetectECU(bin) {
   const mix = (a, b, t) => { t = Math.max(0, Math.min(1, t)); const p = x => [x >> 16 & 255, x >> 8 & 255, x & 255];
     const A = p(a), B = p(b); return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',') + ')'; };
   function cellColor(ch, v) {                      // same colours as the gauge (src/ui/datalog_ui.cpp)
-    if (ch === 'afr') return v < 12 ? '#ff4a3a' : v < 13 ? '#ff9a2a' : v < 13.8 ? '#c8e83c' : v < 15 ? '#46e06a' : '#3cb4ff';
+    if (ch === 'afr') return v < AFR_RICH ? '#ff4a3a' : v < AFR_LEAN ? '#46e06a' : '#3cb4ff';
     if (ch === 'ign') return mix(0x46e06a, 0xffd228, v / 40);
     return mix(0x5cc8ff, 0xc28cff, v / 10);
   }
@@ -3155,10 +3159,11 @@ function shDetectECU(bin) {
       `<span>IGN °BTDC</span><b>${f(k.ign, 1)}</b><span>INJ ms</span><b>${f(k.inj, 2)}</b><span>จำนวนครั้ง</span><b>${k.n || 0}</b>`;
   }
   function lgLegend() {
-    const L = { afr: [['#ff4a3a', 'หนามาก < 12.0'], ['#ff9a2a', 'หนา 12.0–13.0'], ['#c8e83c', 'กำลัง 13.0–13.8'], ['#46e06a', 'ปกติ 13.8–15.0'], ['#3cb4ff', 'บาง > 15.0']],
+    const L = { afr: [['#ff4a3a', 'หนา 9–10 (ต่ำกว่า 11)'], ['#46e06a', 'พอดี 11–12–13'], ['#3cb4ff', 'บาง 14–15–16 (14 ขึ้นไป)']],
                 ign: [[mix(0x46e06a, 0xffd228, 0), '0°'], [mix(0x46e06a, 0xffd228, .5), '20°'], [mix(0x46e06a, 0xffd228, 1), '40°+']],
                 inj: [[mix(0x5cc8ff, 0xc28cff, 0), '0 ms'], [mix(0x5cc8ff, 0xc28cff, .5), '5 ms'], [mix(0x5cc8ff, 0xc28cff, 1), '10 ms+']] }[LG.ch];
-    $('lgLegend').innerHTML = '<span>สีของ ' + CHN[LG.ch] + '</span>' + L.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join('');
+    $('lgLegend').innerHTML = '<span>สีของ ' + CHN[LG.ch] + '</span>' + L.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join('') +
+      (LG.ch === 'afr' ? '<span class="lgfuel">ค่าพอดีขึ้นอยู่กับน้ำมันที่ใช้<br>🍇 E85 = 8 / 9 / 10<br>🍏 E20 = 11.8–12.5<br>🍑 91–95 = 12–13<br>ต้องดูอาการรถควบคู่ไปด้วย ขึ้นอยู่กับแต่ละคัน</span>' : '');
   }
   function lgPaintStatus() {
     const d = S.live || {};
