@@ -1,4 +1,5 @@
-version=3.1.8.0
+version=3.1.9.0
 url=https://raw.githubusercontent.com/cgg1pj2-stack/zarracing-updates/main/releases/ZarRacing_latest.zip
-sha256=0000000000000000000000000000000000000000000000000000000000000000
-notes=เวอร์ชันล่าสุด
+sha256=03F95791112540B323DB5DD19296B4DF14350888995D41246269B187CC4678A9
+notes=แก้คีย์หลุดเวลาเปลี่ยนเน็ต
+force=1
