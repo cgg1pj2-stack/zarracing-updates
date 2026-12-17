@@ -393,6 +393,17 @@ table.cells { border-collapse: separate; border-spacing: 0; font-family: var(--f
 .tn-cur small { display: block; color: var(--muted); font-size: 12px; }
 .tn-cur button { flex: none; background: rgba(6,9,13,.7); border: 1px solid var(--line); border-radius: 7px; color: var(--fg); padding: 8px 12px; font-size: 13px; }
 #tnLibPanel.folded .tn-cur { display: flex; }
+.tn-detect { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 13px; line-height: 1.45; background: rgba(6,9,13,.6); color: var(--muted); }
+.tn-detect.ok { border-color: #3fe06b; color: var(--fg); }
+.tn-detect.warn { border-color: #ffb020; color: var(--fg); }
+.tn-detect .dh { color: var(--fg); margin-bottom: 2px; }
+.tn-detect .dh b { color: var(--acc); font-size: 14px; }
+.tn-detect .dh small { color: var(--muted); font-size: 11px; margin-left: 4px; }
+.tn-detect .dchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.tn-detect .dchips button { background: rgba(var(--acc-rgb), .12); border: 1px solid var(--acc); border-radius: 7px; color: var(--fg); padding: 6px 10px; font-size: 14px; font-weight: 700; text-align: left; }
+.tn-detect .dchips button small { display: block; font-weight: 400; font-size: 11px; color: var(--muted); }
+.tn-detect .dchips button.on { background: var(--acc); color: #06090d; }
+.tn-detect .dchips button.on small { color: #06090d; }
 #tnLibPanel.folded .tn-search, #tnLibPanel.folded .tn-chips, #tnLibPanel.folded #tnLib, #tnLibPanel.folded .tn-own { display: none; }
 .tn-grp { font-size: 11px; letter-spacing: 1px; color: var(--muted); margin: 8px 2px 2px; text-transform: uppercase; }
 .tn-m { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left; background: rgba(6,9,13,.6); border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; color: var(--fg); }
@@ -725,7 +736,7 @@ button.tn-own { width: 100%; background: none; text-align: left; font: inherit; 
 <div class="app">
   <header class="bar">
     <div class="logo"><b>ZAR</b> RACING</div>
-    <span class="ver" id="appVer">v70</span>
+    <span class="ver" id="appVer">v71</span>
     <div class="chips">
       <span class="chip bad" id="cBle"><span class="dot"></span><span>BT OFF</span></span>
       <span class="chip" id="cEcu"><span class="dot"></span><span>ECU</span></span>
@@ -868,6 +879,7 @@ button.tn-own { width: 100%; background: none; text-align: left; font: inherit; 
           <button class="tn-collapse" id="tnCollapse" type="button" title="ย่อแผงนี้">«</button>
           <div id="tnLibPanel">
             <div class="tn-sec">คลังรุ่น · BIN + XDF</div>
+            <div class="tn-detect" id="tnDetect"></div>
             <div class="tn-cur" id="tnCur"><span><b id="tnCurCode">—</b><small id="tnCurName"></small></span><button type="button" id="tnChange">เปลี่ยนรุ่น ▾</button></div>
             <input class="tn-search" id="tnSearch" type="search" placeholder="พิมพ์รหัสกล่อง เช่น K03, K1ZF, PCX" autocomplete="off" autocapitalize="characters" spellcheck="false">
             <div class="tn-chips" id="tnChips"><button type="button" class="tn-gchip on" data-g="">ทั้งหมด</button><button type="button" class="tn-gchip" data-g="gear">เกียร์</button><button type="button" class="tn-gchip" data-g="auto">ออโต้</button><button type="button" class="tn-gchip" data-g="crf">CRF</button></div>
@@ -1325,6 +1337,7 @@ button.tn-own { width: 100%; background: none; text-align: left; font: inherit; 
     if (cls !== 'ok') { S.ecu = null; S.dtc = null; }
     if (typeof rmSetState === 'function') rmSetState();
     if (typeof dtcRender === 'function') dtcRender();
+    if (window.tnDetect) window.tnDetect();
   }
   async function keepAwake() {
     try { if ('wakeLock' in navigator && !wake) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } } catch (e) {}
@@ -2349,6 +2362,7 @@ function shDetectECU(bin) {
       rmSetState();
       if (typeof rdSetState === 'function') rdSetState();
       dtcRender();
+      if (window.tnDetect) window.tnDetect();
     } else if (u8[0] === 0xE2) {                      // fault codes: [state, count, codes...]
       if (Date.now() - dtcSentAt < 1500 && (u8[1] === 0 || u8[1] === 2)) return;   // old result still in flight right after a button press
       const n = Math.min(u8[2] | 0, u8.length - 3);
@@ -3258,7 +3272,7 @@ function shDetectECU(bin) {
     if (tab === 'read') rdSetState();
     if (tab === 'dtc' && typeof dtcRender === 'function') dtcRender();
     if (tab === 'smk') skSetState();
-    if (tab === 'tune' && window.tuneInit) window.tuneInit();
+    if (tab === 'tune' && window.tuneInit) { window.tuneInit(); if (window.tnDetect) window.tnDetect(); }
     if (tab === 'files' && window.filesInit) window.filesInit();
   }
   $('tGauge').addEventListener('click', () => show('gauge'));
@@ -3275,7 +3289,7 @@ function shDetectECU(bin) {
   setTheme(store.get('zar.theme', 0));
   rmSetFile();                                            // hide the file rows until a .bin is picked
   histRender();                                           // paint the flash history
-  try { $('appVer').textContent = 'v70'; } catch (e) {}
+  try { $('appVer').textContent = 'v71'; } catch (e) {}
   syncGpsSource();
   (function loop() { drawTach(); requestAnimationFrame(loop); })();
   paintTiles(); paintDrag(); paintDragLive();
@@ -3387,6 +3401,7 @@ function shDetectECU(bin) {
       if (smallScreen()) requestAnimationFrame(() => { try { $('tnSide').scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (_) {} });
     });
     bindEasy(); bindPro();
+    window.tnDetect();
   };
   // The app reopens on the tab it was left on, and that show() runs before tuneInit exists: left on this tab,
   // the library stayed empty until the tab was tapped again. Catch up once the rest of this script has run.
@@ -3422,6 +3437,57 @@ function shDetectECU(bin) {
     });
     if (!any) box.innerHTML = '<div class="tn-empty">ไม่พบรุ่นที่ค้นหา</div>';
   }
+  // ---------- box code from the gauge -> base file ----------
+  // The gauge sends the ECM ID every 2 s (the same packet the flash page uses). A base file matches when its own ID
+  // is the same (Keihin: 5 bytes; Shindengen files carry 3 bytes = the first 6 hex of the gauge's ID); else when the
+  // ID table names a part code that is in the library; else Keihin files with the same first 3 bytes are offered as
+  // "close" (never opened by themselves).
+  function tnCodeOf(part) { const p = String(part || '').toUpperCase().replace(/^38770-/, '').split(/[\s-]+/); return p.length >= 2 && /^K/.test(p[0]) ? p[0] + p[1] : null; }
+  function tnMatches(idHex) {
+    const ms = (TN.man || LIB_MANIFEST).models, id = String(idHex || '').toUpperCase();
+    const exact = ms.filter(m => m.id && (m.id === id || (m.id.length === 6 && id.slice(0, 6) === m.id)));
+    if (exact.length) return { exact, near: [] };
+    const info = ecuLookup(id), k = info && info.exact ? tnCodeOf(info.part) : null;
+    const byName = k ? ms.filter(m => m.code.replace(/-/g, '') === k) : [];
+    if (byName.length) return { exact: byName, near: [] };
+    return { exact: [], near: ms.filter(m => m.id && m.id.length === 10 && m.id.slice(0, 6) === id.slice(0, 6)) };
+  }
+  async function tnOpenDetected(m, auto) {
+    if (TN.detBusy) return;
+    if (!auto && TN.model && diffBytes() && TN.model.code !== m.code && !confirm('ไฟล์ที่แก้ไว้ยังไม่ได้ส่งอัด — เปิด ' + m.code + ' แทนไหม?')) return;
+    TN.detBusy = true;
+    try { if (await loadModel(m)) { TN.detCode = m.code; toast((auto ? 'เจอรหัสกล่อง → เปิดไฟล์เบส ' : 'เปิดไฟล์เบส ') + m.code, 3000); } }
+    finally { TN.detBusy = false; window.tnDetect(); }
+  }
+  window.tnDetect = function () {
+    const el = $('tnDetect'); if (!el) return;
+    const paint = (cls, html, onPick) => {
+      const key = cls + '|' + html;
+      if (el._k !== key) { el._k = key; el.className = 'tn-detect' + (cls ? ' ' + cls : ''); el.innerHTML = html; }
+      el.querySelectorAll('[data-c]').forEach(b => { b.onclick = () => onPick && onPick(b.dataset.c); });
+    };
+    if (S.link !== 'ok') return paint('', '🔎 เชื่อมเกจ + เปิดกุญแจรถ แล้วหน้านี้จะหารุ่นจากรหัสกล่องและเปิดไฟล์ให้เอง');
+    if (!chFlash) return paint('warn', '⚠️ เกจตัวนี้ไม่ส่งรหัสกล่องมา — เฟิร์มแวร์เกจเก่า ต้องอัปเฟิร์มแวร์ (ถ้าเพิ่งอัป ให้ปิด-เปิดบลูทูธแล้วต่อใหม่)');
+    const e = S.ecu;
+    if (!e || (!e.live && e.state !== 2)) return paint('', '🔎 เปิดกุญแจรถ · รออ่านรหัสกล่อง…');
+    if (e.state !== 2) return paint('', '🔎 กำลังอ่านรหัสกล่อง…');
+    const idS = e.idHex.replace(/(..)/g, '$1 ').trim();
+    if (/0000$/.test(e.idHex)) return paint('warn', '⚠️ กล่องอยู่โหมด Recovery (' + idS + ') อ่านรุ่นไม่ได้ — เลือกรุ่นเองด้านล่าง');
+    const r = tnMatches(e.idHex), part = e.info && e.info.exact ? e.info.part : '';
+    const head = '<div class="dh">กล่องที่ต่อ: <b>' + (part || idS) + '</b>' + (part ? '<small>' + idS + '</small>' : '') + '</div>';
+    const chips = list => '<div class="dchips">' + list.map(m => '<button type="button" data-c="' + m.code + '"' + (TN.model && TN.model.code === m.code && !TN.model.file ? ' class="on"' : '') + '>' + m.code + '<small>' + (m.name.replace(m.code, '').trim() || m.name) + ' · ' + m.sizeKb + 'K</small></button>').join('') + '</div>';
+    const pick = code => { const m = r.exact.concat(r.near).find(x => x.code === code); if (m) tnOpenDetected(m, false); };
+    if (r.exact.length === 1) {
+      const m = r.exact[0], isOpen = TN.model && TN.model.code === m.code && !TN.model.file;
+      paint('ok', head + (isOpen ? '✓ เปิดไฟล์เบส <b>' + m.code + '</b> ตรงกับกล่องแล้ว' : 'ไฟล์เบสที่ตรงกับกล่อง:' + chips([m])), pick);
+      // open it by itself once per box: only on this tab, and never over a file the user opened or edited
+      const free = !TN.model || (TN.model.code === TN.detCode && !TN.model.file && !diffBytes());
+      if (!isOpen && TN.detId !== e.idHex && free && TN.inited && !$('vTune').hidden && !TN.detBusy) { TN.detId = e.idHex; tnOpenDetected(m, true); }
+      else if (isOpen) TN.detId = e.idHex;
+    } else if (r.exact.length > 1) paint('ok', head + 'กล่องนี้ใช้ไฟล์เบสได้ ' + r.exact.length + ' รุ่น — แตะเลือก' + chips(r.exact), pick);
+    else if (r.near.length) paint('warn', head + 'ไม่มีไฟล์ที่ตรงเป๊ะ · รุ่นใกล้เคียง (เช็กก่อนใช้)' + chips(r.near), pick);
+    else paint('warn', head + 'ยังไม่มีไฟล์เบสของกล่องนี้ในคลัง — เลือกรุ่นเองหรือเปิดไฟล์เอง');
+  };
   // own = { bytes, name }: a file from the file library takes the place of the model's base file (the model gives the XDF)
   async function loadModel(m, own) {
     $('tnModelName').textContent = 'กำลังโหลด ' + m.code + '…'; $('tnModelSub').textContent = own ? own.name : m.name;
